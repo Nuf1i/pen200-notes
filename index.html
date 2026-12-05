@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEN-200 / OSCP — ملاحظات نوري</title>
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#121820; --panel:#161b22; --panel2:#1c232d;
+    --border:#283040; --text:#d6dee8; --muted:#8a95a5; --dim:#5a6372;
+    --accent:#39d353; --accent2:#2ea043; --link:#58a6ff;
+    --code-bg:#0a0e14; --code-border:#1f2733; --warn:#f0a020; --danger:#f85149;
+    --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,'Courier New',monospace;
+    --sans:-apple-system,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans Arabic','Tahoma',sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--text); font-family:var(--sans);
+    line-height:1.9; font-size:16px;
+    background-image:radial-gradient(circle at 15% 0%,rgba(57,211,83,.06),transparent 40%),
+                     radial-gradient(circle at 85% 10%,rgba(88,166,255,.05),transparent 45%);
+  }
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Layout */
+  .layout{display:flex;min-height:100vh}
+  .sidebar{
+    width:300px;flex-shrink:0;background:var(--panel);border-inline-start:1px solid var(--border);
+    position:sticky;top:0;height:100vh;overflow-y:auto;padding:0;
+  }
+  .content{flex:1;min-width:0;padding:32px 40px 120px;max-width:980px;margin:0 auto}
+
+  /* Sidebar header */
+  .brand{
+    padding:20px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;
+    background:var(--panel);z-index:5;
+  }
+  .brand .logo{font-family:var(--mono);color:var(--accent);font-weight:700;font-size:1.15rem;letter-spacing:.5px}
+  .brand .logo::before{content:"> ";color:var(--accent2)}
+  .brand .sub{color:var(--muted);font-size:.8rem;margin-top:4px}
+
+  /* Module nav list */
+  .navlist{list-style:none;margin:0;padding:10px 0}
+  .navlist li{margin:0}
+  .navlist a, .navlist span.disabled{
+    display:flex;align-items:center;gap:8px;padding:7px 18px;font-size:.88rem;
+    color:var(--muted);border-inline-start:3px solid transparent;transition:.15s;
+  }
+  .navlist a{color:var(--text)}
+  .navlist a:hover{background:var(--panel2);text-decoration:none;border-inline-start-color:var(--accent2)}
+  .navlist a.active{background:var(--panel2);border-inline-start-color:var(--accent);color:var(--accent)}
+  .navlist span.disabled{color:var(--dim);cursor:not-allowed}
+  .num{font-family:var(--mono);font-size:.78rem;min-width:26px;color:var(--dim);text-align:center;
+    background:var(--bg2);border-radius:5px;padding:1px 0}
+  .navlist a .num{color:var(--accent)}
+  .soon{font-family:var(--mono);font-size:.62rem;background:#241c0a;color:var(--warn);
+    border:1px solid #3a2d0e;border-radius:4px;padding:0 5px;margin-inline-start:auto}
+  .subnav{list-style:none;margin:2px 0 6px;padding:0;background:var(--bg2)}
+  .subnav a{display:block;padding:5px 18px 5px 42px;font-size:.8rem;color:var(--muted);border:0}
+  .subnav a::before{content:"– ";color:var(--dim)}
+  .subnav a:hover{color:var(--accent);background:transparent}
+
+  /* Headings */
+  h1{font-size:1.9rem;line-height:1.4;margin:0 0 6px;border-bottom:1px solid var(--border);padding-bottom:14px}
+  h1 .mnum{font-family:var(--mono);color:var(--accent);font-size:1.3rem}
+  h2{font-size:1.35rem;margin:46px 0 14px;color:#fff;scroll-margin-top:20px;
+    padding-inline-start:12px;border-inline-start:4px solid var(--accent)}
+  h3{font-size:1.08rem;margin:26px 0 10px;color:var(--accent)}
+  .lead{color:var(--muted);font-size:1.02rem;margin:0 0 10px}
+
+  p{margin:10px 0}
+  ul,ol{padding-inline-start:26px}
+  li{margin:7px 0}
+  strong{color:#fff}
+
+  /* Code blocks — LTR */
+  code{font-family:var(--mono);font-size:.9em;background:var(--code-bg);border:1px solid var(--code-border);
+    border-radius:5px;padding:1px 6px;color:#e6c07b;direction:ltr;unicode-bidi:embed}
+  .cmd{
+    position:relative;direction:ltr;text-align:left;background:var(--code-bg);
+    border:1px solid var(--code-border);border-radius:9px;margin:12px 0;overflow:hidden;
+  }
+  .cmd pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:.86rem;
+    line-height:1.7;color:#c9d1d9}
+  .cmd pre code{background:none;border:0;padding:0;color:inherit;font-size:1em}
+  .cmd .copy{
+    position:absolute;top:8px;right:8px;background:var(--panel2);color:var(--muted);
+    border:1px solid var(--border);border-radius:6px;font-family:var(--mono);font-size:.72rem;
+    padding:3px 9px;cursor:pointer;transition:.15s;z-index:2;
+  }
+  .cmd .copy:hover{color:var(--accent);border-color:var(--accent2)}
+  .cmd .copy.done{color:var(--accent);border-color:var(--accent)}
+  /* syntax-ish coloring */
+  .tok-cmd{color:var(--accent)}
+  .tok-flag{color:#79c0ff}
+  .tok-var{color:#ff7b72}
+  .tok-str{color:#a5d6ff}
+  .tok-cmt{color:#6a7988;font-style:italic}
+
+  /* Callouts */
+  .box{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:16px 0;background:var(--panel)}
+  .box.tip{border-inline-start:4px solid var(--accent);background:linear-gradient(90deg,rgba(57,211,83,.07),transparent 60%)}
+  .box.warn{border-inline-start:4px solid var(--warn);background:linear-gradient(90deg,rgba(240,160,32,.08),transparent 60%)}
+  .box.danger{border-inline-start:4px solid var(--danger);background:linear-gradient(90deg,rgba(248,81,73,.08),transparent 60%)}
+  .box .tag{font-family:var(--mono);font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:4px}
+  .box.tip .tag{color:var(--accent)}
+  .box.warn .tag{color:var(--warn)}
+  .box.danger .tag{color:var(--danger)}
+
+  /* Tables */
+  .tablewrap{overflow-x:auto;margin:16px 0}
+  table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:420px}
+  th,td{border:1px solid var(--border);padding:9px 12px;text-align:start}
+  th{background:var(--panel2);color:#fff;font-weight:600}
+  td code{white-space:nowrap}
+  tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+
+  /* key-term pill */
+  .pill{display:inline-block;font-family:var(--mono);font-size:.78rem;background:var(--bg2);
+    border:1px solid var(--border);border-radius:20px;padding:2px 10px;margin:2px;color:var(--link)}
+
+  /* module card (future) */
+  .section{display:none}
+  .section.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .placeholder{text-align:center;padding:90px 20px;color:var(--muted)}
+  .placeholder .big{font-family:var(--mono);font-size:3rem;color:var(--dim)}
+  .placeholder h2{border:0;display:inline-block;color:var(--muted)}
+
+  /* footer */
+  footer{margin-top:60px;border-top:1px solid var(--border);padding-top:20px;color:var(--muted);font-size:.85rem}
+  footer a{font-family:var(--mono)}
+
+  /* mobile */
+  .menu-btn{display:none;position:fixed;top:12px;inset-inline-start:12px;z-index:50;
+    background:var(--panel);border:1px solid var(--border);color:var(--accent);
+    font-family:var(--mono);border-radius:8px;padding:8px 12px;cursor:pointer}
+  .overlay{display:none}
+  @media(max-width:860px){
+    .menu-btn{display:block}
+    .sidebar{position:fixed;inset-inline-start:0;top:0;z-index:40;transform:translateX(100%);transition:transform .25s}
+    html[dir=rtl] .sidebar{transform:translateX(100%)}
+    .sidebar.open{transform:translateX(0)!important}
+    .content{padding:64px 18px 100px}
+    .overlay.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:35}
+    h1{font-size:1.5rem}
+  }
+</style>
+</head>
+<body>
+<button class="menu-btn" onclick="toggleNav()">☰ الموديولات</button>
+<div class="overlay" id="overlay" onclick="toggleNav()"></div>
+
+<div class="layout">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">PEN-200 / OSCP</div>
+      <div class="sub">ملاحظات نوري — مذاكرة مركّزة للامتحان</div>
+    </div>
+    <ul class="navlist" id="navlist">
+      <!-- filled by JS -->
+    </ul>
+  </aside>
+
+  <!-- ================= CONTENT ================= -->
+  <main class="content" id="content">
+
+    <!-- ---------- MODULE 16 ---------- -->
+    <section class="section active" id="m16">
+      <h1><span class="mnum">16 ·</span> Password Attacks — هجمات الباسورد</h1>
+      <p class="lead">خلاصة مركّزة: كيف تفرّق بين عوائل هجمات الباسورد، تكسر الهاشات بـ hashcat، وتدخل بالهاش مباشرة في ويندوز (Pass-the-Hash).</p>
+
+      <!-- 1 -->
+      <h2 id="m16-idea">1 · الفكرة العامة</h2>
+      <p>هجمات الباسورد تنقسم إلى <strong>3 عوائل</strong> لازم تفرّق بينها، لأن كل عائلة لها أدوات وظروف ومخاطر مختلفة. الخطأ الشائع إنك تخلط بينها فتضيّع وقت أو تقفل حساب في الامتحان.</p>
+      <div class="box tip">
+        <span class="tag">القاعدة الذهبية</span>
+        عالج الـ<code>hash</code> أوفلاين (offline) <strong>قبل</strong> أي هجوم أونلاين — لأن الأونلاين يقفل الحساب (lockout) أو يوقفك ويكشفك.
+      </div>
+
+      <!-- 2 -->
+      <h2 id="m16-families">2 · العوائل الثلاث لهجمات الباسورد</h2>
+
+      <h3>أ) هجمات الشبكة / الأونلاين (Network / Online)</h3>
+      <p>تجريب كلمات سر على <strong>خدمة شغّالة</strong> مثل SSH, RDP, FTP, SMB, HTTP. هذا النوع <strong>بطيء، صاخب (noisy)، وخطر lockout</strong>.</p>
+      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">hydra</span> <span class="tok-flag">-L</span> users.txt <span class="tok-flag">-P</span> wordlist <span class="tok-str">ssh://$target</span> <span class="tok-flag">-t</span> 4</code></pre></div>
+      <p><code>-t 4</code> يقلّل عدد المحاولات المتوازية عشان <strong>تتجنّب القفل</strong>.</p>
+
+      <h3>ب) كسر الباسورد أوفلاين (Password Cracking)</h3>
+      <p>أمسكت <code>hash</code> وتكسره على <strong>جهازك أنت</strong> — أسرع بكثير وأهدى (ما يلمس الخدمة). الأدوات: <span class="pill">hashcat</span><span class="pill">john</span></p>
+
+      <h3>ج) بناء الـ wordlists</h3>
+      <p>نص المعركة قائمة كلمات ذكية. <code>cewl</code> يبني قائمة من كلمات الموقع نفسه:</p>
+      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">cewl</span> <span class="tok-flag">-w</span> wordlist.txt <span class="tok-flag">-d</span> 3 <span class="tok-flag">-m</span> 5 <span class="tok-str">http://$target/</span></code></pre></div>
+      <p><code>-d</code> عمق الزحف، <code>-m</code> أقل طول للكلمة.</p>
+
+      <!-- 3 -->
+      <h2 id="m16-hashcat">3 · Password Cracking بـ hashcat</h2>
+      <ol>
+        <li><strong>حدّد نوع الهاش</strong> — أهم شي. غلط النوع = ما ينكسر أبداً.
+          <div class="tablewrap"><table>
+            <thead><tr><th>الوضع</th><th>النوع</th><th>ملاحظة</th></tr></thead>
+            <tbody>
+              <tr><td><code>-m 0</code></td><td>MD5</td><td>—</td></tr>
+              <tr><td><code>-m 1000</code></td><td>NTLM</td><td>هاش ويندوز</td></tr>
+              <tr><td><code>-m 1800</code></td><td>sha512crypt</td><td>لينكس <code>$6$</code></td></tr>
+              <tr><td><code>-m 5600</code></td><td>NetNTLMv2</td><td>من الشبكة/relay</td></tr>
+            </tbody>
+          </table></div>
+        </li>
+        <li><strong>وضع الهجوم (attack mode):</strong> <code>-a 0</code> wordlist · <code>-a 3</code> brute-force / mask.</li>
+        <li><strong>شغّله مع rules</strong> لتوليد تنويعات.</li>
+      </ol>
+      <p>الأمر النموذجي:</p>
+      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">hashcat</span> <span class="tok-flag">-m</span> 1000 <span class="tok-flag">-a</span> 0 hashes.txt /usr/share/wordlists/rockyou.txt <span class="tok-flag">-r</span> /usr/share/hashcat/rules/best64.rule</code></pre></div>
+      <div class="box tip">
+        <span class="tag">best64.rule</span>
+        يولّد تنويعات ذكية للكلمة (<code>Password</code> → <code>P@ssw0rd</code>) فيكبّر فرص الكسر بدون ما تكبّر الـwordlist.
+      </div>
+      <p><strong>لمعرفة نوع الهاش:</strong> <code>hashid</code> أو <code>hash-identifier</code>، وبالنظر لـ <strong>شكل الهاش والبادئة (prefix)</strong>.</p>
+
+      <!-- 4 -->
+      <h2 id="m16-linux">4 · هاشات لينكس</h2>
+      <p>تعرف النوع من <strong>بادئة</strong> السطر في <code>/etc/shadow</code>:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>البادئة</th><th>النوع</th><th>hashcat</th><th>ملاحظة</th></tr></thead>
+        <tbody>
+          <tr><td><code>$6$</code></td><td>sha512crypt</td><td><code>-m 1800</code></td><td>الأشيع</td></tr>
+          <tr><td><code>$5$</code></td><td>sha256crypt</td><td><code>-m 7400</code></td><td>—</td></tr>
+          <tr><td><code>$1$</code></td><td>md5crypt</td><td><code>-m 500</code></td><td>قديم</td></tr>
+          <tr><td><code>$y$</code> / <code>$2b$</code></td><td>yescrypt / bcrypt</td><td>—</td><td>أصعب بكثير</td></tr>
+        </tbody>
+      </table></div>
+      <p>دمج <code>passwd</code> + <code>shadow</code>:</p>
+      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">unshadow</span> /etc/passwd /etc/shadow &gt; crack.txt</code></pre></div>
+      <div class="box tip">
+        <span class="tag">متى تستخدم unshadow</span>
+        أصلاً لـ <code>john</code>. الـ<code>hashcat</code> يكسر من <code>shadow</code> مباشرة، لكن <code>unshadow</code> يفيد لأنه <strong>يربط اليوزر بالهاش</strong> فتعرف هاش مين كسرت.
+      </div>
+
+      <!-- 5 -->
+      <h2 id="m16-windows">5 · هجمات ويندوز و Pass-the-Hash</h2>
+      <div class="box danger">
+        <span class="tag">أهم فكرة في الموديول</span>
+        مو لازم تكسر الباسورد عشان تدخل — <strong>الهاش يكفي</strong> (Pass-the-Hash).
+      </div>
+      <h3>استخراج NTLM</h3>
+      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmt"># محلياً على الجهاز (mimikatz)</span>
+<span class="tok-cmd">sekurlsa::logonpasswords</span>
+
+<span class="tok-cmt"># عن بُعد</span>
+<span class="tok-cmd">impacket-secretsdump</span> <span class="tok-var">$user</span>:<span class="tok-var">$pass</span>@<span class="tok-var">$ip</span></code></pre></div>
+      <p>شكل هاش NTLM: <code>LMhash:NThash</code> — المهم هو جزء <strong>NT</strong>.</p>
+      <h3>Pass-the-Hash</h3>
+      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">evil-winrm</span> <span class="tok-flag">-i</span> <span class="tok-var">$ip</span> <span class="tok-flag">-u</span> <span class="tok-var">$user</span> <span class="tok-flag">-H</span> <span class="tok-var">$hash</span>
+
+<span class="tok-cmd">impacket-wmiexec</span> <span class="tok-flag">-hashes</span> :<span class="tok-var">$hash</span> Administrator@<span class="tok-var">$ip</span></code></pre></div>
+      <p>لاحظ الفراغ قبل النقطتين <code>:$hash</code> — لأن جزء <strong>LM غالباً غير مهم</strong> فنتركه فاضي.</p>
+      <div class="box warn">
+        <span class="tag">تنبيه NetNTLMv2</span>
+        <strong>NetNTLMv2 ما ينفع معه PtH</strong> — لازم تكسره بـ <code>hashcat -m 5600</code> أو تسوّي <code>relay</code>.
+      </div>
+
+      <!-- 6 -->
+      <h2 id="m16-exam">6 · نقاط الامتحان / خلاصة</h2>
+      <div class="box tip">
+        <span class="tag">المسار السريع</span>
+        امسك الهاش ← لو <strong>NTLM</strong> استخدمه مباشرة (PtH) ← لو <strong>crypt / NetNTLMv2</strong> اكسره بـ <code>hashcat</code>.
+      </div>
+      <ul>
+        <li><strong>ادخل بالهاش مباشرة أسرع من الكسر</strong> — لأن أغلب أدوات <code>impacket</code> و<code>evil-winrm</code> تدعم الهاش، وممكن حتى تكركه لاحقاً لو احتجت.</li>
+        <li>الكسر خيار <strong>احتياطي</strong> لو احتجت الباسورد نفسه (مثلاً لإعادة استخدامه — password reuse).</li>
+        <li><strong>عالج offline قبل online</strong> دائماً — تجنّب القفل والضجيج.</li>
+      </ul>
+      <div class="tablewrap"><table>
+        <thead><tr><th>عندك</th><th>سوِّ</th></tr></thead>
+        <tbody>
+          <tr><td>NTLM hash</td><td>PtH مباشرة (<code>evil-winrm -H</code> / <code>wmiexec -hashes</code>)</td></tr>
+          <tr><td>NetNTLMv2</td><td><code>hashcat -m 5600</code> أو relay</td></tr>
+          <tr><td>لينكس <code>$6$</code></td><td><code>hashcat -m 1800</code> + rockyou + best64</td></tr>
+          <tr><td>تبي الباسورد الأصلي</td><td>اكسره (reuse على خدمات ثانية)</td></tr>
+        </tbody>
+      </table></div>
+
+      <footer>
+        <p>مرجع الـplaybook الخاص بنوري: <a href="https://nufe.app" target="_blank" rel="noopener">nufe.app</a></p>
+        <p style="color:var(--dim)">PEN-200 / OSCP study notes · الموديول 16 فقط مُفعّل حالياً · باقي الموديولات قريباً.</p>
+      </footer>
+    </section>
+
+    <!-- placeholder container -->
+    <section class="section" id="placeholder">
+      <div class="placeholder">
+        <div class="big">{ · · · }</div>
+        <h2 id="ph-title">قريباً</h2>
+        <p>هذا الموديول لسه ما تمت إضافته. حالياً المحتوى متوفر للموديول 16 فقط.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  var MODULES=[
+    "Copyright","General Course Information","Introduction To Cybersecurity",
+    "Effective Learning Strategies","Report Writing for Penetration Testers",
+    "Information Gathering","Vulnerability Scanning","Introduction to Web Application Attacks",
+    "Common Web Application Attacks","SQL Injection Attacks","Phishing Basics",
+    "Client-side Attacks","Locating Public Exploits","Fixing Exploits","Antivirus Evasion",
+    "Password Attacks","Windows Privilege Escalation","Linux Privilege Escalation",
+    "Port Redirection and SSH Tunneling","Tunneling Through Deep Packet Inspection",
+    "The Metasploit Framework","Active Directory Introduction and Enumeration",
+    "Attacking Active Directory Authentication","Lateral Movement in Active Directory",
+    "Enumerating AWS Cloud Infrastructure","Attacking AWS Cloud Infrastructure",
+    "Assembling the Pieces"
+  ];
+  var M16_SUBS=[
+    ["m16-idea","الفكرة العامة"],
+    ["m16-families","العوائل الثلاث لهجمات الباسورد"],
+    ["m16-hashcat","Password Cracking بـ hashcat"],
+    ["m16-linux","هاشات لينكس"],
+    ["m16-windows","هجمات ويندوز و Pass-the-Hash"],
+    ["m16-exam","نقاط الامتحان / خلاصة"]
+  ];
+
+  var nav=document.getElementById('navlist');
+  MODULES.forEach(function(name,i){
+    var n=i+1;
+    var li=document.createElement('li');
+    if(n===16){
+      var a=document.createElement('a');
+      a.href="#m16"; a.className="active"; a.dataset.target="m16";
+      a.innerHTML='<span class="num">16</span><span>'+name+'</span>';
+      li.appendChild(a);
+      var sub=document.createElement('ul'); sub.className="subnav";
+      M16_SUBS.forEach(function(s){
+        var sl=document.createElement('li');
+        sl.innerHTML='<a href="#'+s[0]+'">'+s[1]+'</a>';
+        sub.appendChild(sl);
+      });
+      li.appendChild(sub);
+    } else {
+      var sp=document.createElement('span'); sp.className="disabled";
+      var pad=(n<10?'0':'')+n;
+      sp.innerHTML='<span class="num">'+pad+'</span><span>'+name+'</span><span class="soon">قريباً</span>';
+      li.appendChild(sp);
+    }
+    nav.appendChild(li);
+  });
+
+  // copy buttons
+  document.querySelectorAll('.cmd .copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var code=btn.parentElement.querySelector('code').innerText;
+      navigator.clipboard.writeText(code).then(function(){
+        btn.textContent="تم ✓"; btn.classList.add('done');
+        setTimeout(function(){btn.textContent="نسخ";btn.classList.remove('done');},1400);
+      }).catch(function(){
+        var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);
+        ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);
+        btn.textContent="تم ✓";btn.classList.add('done');
+        setTimeout(function(){btn.textContent="نسخ";btn.classList.remove('done');},1400);
+      });
+    });
+  });
+
+  function toggleNav(){
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('show');
+  }
+  window.toggleNav=toggleNav;
+  // close mobile nav on sub-link click
+  document.querySelectorAll('.subnav a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=860){
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+      }
+    });
+  });
+
+  // highlight active subsection on scroll
+  var heads=M16_SUBS.map(function(s){return document.getElementById(s[0]);});
+  var sublinks=document.querySelectorAll('.subnav a');
+  window.addEventListener('scroll',function(){
+    var pos=window.scrollY+120,cur=0;
+    heads.forEach(function(h,i){if(h&&h.offsetTop<=pos)cur=i;});
+    sublinks.forEach(function(l,i){l.style.color=(i===cur)?'var(--accent)':'';});
+  });
+</script>
+</body>
+</html>

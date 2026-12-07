@@ -148,7 +148,7 @@
 
 - [x] **16.1.3 HTTP POST login form** — أُثري تحت `#m16-1-3` مع الإبقاء على الثلاثة المطلوبة (المسار/الحقول/نص الفشل أو النجاح)، ومثال hydra العام لـ `http-post-form`، وعناصر القائمة `F=`/`S=` (`m16.n5`–`n9`)، وتلميح Burp (`m16.n10`). أُضيف: سير Burp لجمع المعطيات وتفضيل جزء محدد من نص الفشل، وشرح الأجزاء الثلاثة المفصولة بنقطتين رأسيتين، وتنبيه أن الهدف بلا مخطط بروتوكول (بخلاف `ssh://`)، ومثال مختبر بشكل TinyFileManager (`fm_usr`/`fm_pwd`، `Login failed. Invalid`، المستخدم الافتراضي `user` مع rockyou)، وتنبيه WAF/fail2ban/القفل، وجسر جملة واحدة إلى 16.2 دون بدء محتواها. **بهذا اكتملت وحدة التعلّم 16.1.**
   - الرابط: [#m16-1-3](https://nuf1i.github.io/pen200-notes/#m16-1-3)
-  - المصدر: [`docs/sources/module-16.1-notes.md`](./sources/module-16.1-notes.md)
+  - الكومِت: [`00fd871`](https://github.com/Nuf1i/pen200-notes/commit/00fd87122b14abc7b6b00449c1d1a13c431ed1dd) · المصدر: [`docs/sources/module-16.1-notes.md`](./sources/module-16.1-notes.md)
   - i18n: 1163/1163 · تعليق `cmt.303`
 
 - [ ] **16.2–16.4** (لاحقًا قسمًا قسمًا)

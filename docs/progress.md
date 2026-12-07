@@ -122,9 +122,9 @@
 ### 17.3 · استغلال مكوّنات ويندوز الأخرى
 
 - [x] **17.3.1** أُثري تحت `#m17-3-1` مع الإبقاء على الشرط الذهبي وسيناريو أ (SysBackup/backup.bat) وسيناريو ب (مسار غير مقتبس) والتلميحات والمصادر: تشريح المهمة (trigger→action وتبويبات Conditions/Settings/General)، وثلاثة أسئلة حاسمة (principal / المحفّز / الإجراء)، وتوسيع حقول التعداد (Author وNext Run Time)، والسيناريو الرسمي CacheCleanup كـ `steve` على `CLIENTWK220` (`schtasks`، خصائص daveadmin، `icacls` steve:(I)(F)، استبدال `adduser.exe` عبر `iwr` مع `.bak`، تحقق `dave2`)، وخلاصة الربط باختطاف ملف الخدمة 17.2.1.
-- [ ] **17.3.2** Using Exploits — لم يُقارَن بعد
+- [x] **17.3.2** أُثري تحت `#m17-3-2` مع الإبقاء على قائمة اقتراح الاستغلال (systeminfo/wesng/أمثلة OSCP) وصندوق الحذر وAlwaysInstallElevated كاملًا (`msiexec` / `msfvenom` / `Write-UserAddMSI`): ثلاثة أنواع رسمية (Application-based / Kernel / إساءة صلاحيات)، مختبر الكيرنل CVE-2023-29360 كـ `steve` (whoami/priv، systeminfo، Get-CimInstance Security Update، KB5027215 الناقص، exe على Desktop → SYSTEM) مع تحذير RoE، تعليم SeImpersonatePrivilege (الافتراضيون، IIS، صلاحيات أخرى، named pipes)، مختبر SigmaPotato كـ `dave` على 4444 (wget/http.server/iwr، إضافة dave4 إلى Administrators)، وخلاصة الأنواع + مسار Potato. رابط إلى الإضافة `#m17-x-potato`.
 - [ ] **17.4** Wrapping Up — لم يُقارَن بعد
 
-- i18n بعد 17.3.1: 1087/1087 (parity ok)، مفاتيح التعليق `cmt.278`–`cmt.285` (مع تحديث `cmt.60`).
+- i18n بعد 17.3.2: 1124/1124 (parity ok)، مفاتيح التعليق `cmt.286`–`cmt.296`.
 
 

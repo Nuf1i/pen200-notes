@@ -101,7 +101,7 @@
 
 ## موديول 17 · تصعيد صلاحيات ويندوز (مطابقة البوابة)
 
-المصدر: [`sources/module-17.1-portal.md`](./sources/module-17.1-portal.md) (قراءة 17.1 كاملة من البوابة)، و[`sources/module-17.2-portal.md`](./sources/module-17.2-portal.md) (قراءة 17.2.1–17.2.3 من البوابة).
+المصدر: [`sources/module-17.1-portal.md`](./sources/module-17.1-portal.md) (قراءة 17.1 كاملة من البوابة)، و[`sources/module-17.2-portal.md`](./sources/module-17.2-portal.md) (قراءة 17.2.1–17.2.3 من البوابة)، و[`sources/module-17.3-17.4-portal.md`](./sources/module-17.3-17.4-portal.md) (قراءة 17.3–17.4 من البوابة).
 
 - [x] **17.1.1** أُضيف الأساس النظري الرسمي تحت `#m17-1-1` قبل إضافة Potato: الـ SID وتركيب `S-R-X-Y` مع مثال `...-1001` وجدول well-known SIDs، والـ access token (primary مقابل impersonation وربطه بـ SeImpersonate)، والـ MIC بمستوياته الخمسة وطرق التحقق (`whoami /groups`، `icacls`، Process Explorer)، والـ UAC (التوكنان، وAdministrators ≠ high integrity). بقي `whoami` وإضافة Potato كما هي.
 - [x] **17.1.2** أُضيف تحت `#m17-1-2` بعد `systeminfo`/`ipconfig`: قائمة ما يُجمع دائمًا، و`whoami /groups` (helpdesk وRemote Desktop Users `S-1-5-32-555`)، وتعداد المستخدمين والمجموعات (`net user`/`Get-LocalUser`، `net localgroup`/`Get-LocalGroup`، `Get-LocalGroupMember`) مع جدول المجموعات المدمجة وتنبيه Backup Operators مقابل BackupUsers، والمعمارية، و`route print` و`netstat -ano` بجدول الخيارات وقراءة الناتج، والتطبيقات من مفاتيح Uninstall (32/64-bit) مع فحص Program Files وDownloads، و`Get-Process` وربط الـ PID بـ netstat.
@@ -118,3 +118,13 @@
 - [x] **17.2.3** أُثري تحت `#m17-2-3` مع الإبقاء على الفقرة المختصرة والمثال العام وقاعدة التسمية و`wmic` و`sc stop/start`: متى ينطبق المسار، آلية `CreateProcess`/`lpApplicationName`، أي مرشّح واقعي، مسارات GammaService المفسَّرة، تعداد `Get-CimInstance`، مشي `icacls` حتى `Enterprise Apps` (Users:W)، زراعة `Current.exe` من `adduser.exe`، خطأ `Start-Service` مع تحقق `dave2`، واستعادة الملف، وأتمتة PowerUp (`Get-UnquotedService` / `Write-ServiceBinary` → `john`). **Module 17.2 كامل.**
 
 - i18n بعد 17.2.3: 1067/1067 (parity ok)، مفاتيح التعليق `cmt.260`–`cmt.277`.
+
+### 17.3 · استغلال مكوّنات ويندوز الأخرى
+
+- [x] **17.3.1** أُثري تحت `#m17-3-1` مع الإبقاء على الشرط الذهبي وسيناريو أ (SysBackup/backup.bat) وسيناريو ب (مسار غير مقتبس) والتلميحات والمصادر: تشريح المهمة (trigger→action وتبويبات Conditions/Settings/General)، وثلاثة أسئلة حاسمة (principal / المحفّز / الإجراء)، وتوسيع حقول التعداد (Author وNext Run Time)، والسيناريو الرسمي CacheCleanup كـ `steve` على `CLIENTWK220` (`schtasks`، خصائص daveadmin، `icacls` steve:(I)(F)، استبدال `adduser.exe` عبر `iwr` مع `.bak`، تحقق `dave2`)، وخلاصة الربط باختطاف ملف الخدمة 17.2.1.
+- [ ] **17.3.2** Using Exploits — لم يُقارَن بعد
+- [ ] **17.4** Wrapping Up — لم يُقارَن بعد
+
+- i18n بعد 17.3.1: 1087/1087 (parity ok)، مفاتيح التعليق `cmt.278`–`cmt.285` (مع تحديث `cmt.60`).
+
+

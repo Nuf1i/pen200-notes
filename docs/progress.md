@@ -191,3 +191,11 @@
 - [x] **إغلاق مطابقة البوابة لموديول 16:** 16.1 و16.2 و16.3 مكتملان مقابل البوابة؛ 16.4 إغلاق مختصر كما هو.
 
 
+## موديول 19 — Port Redirection and SSH Tunneling
+
+- [x] **19.1 Why port redirection and tunneling?** — قسم مفاهيمي (flat vs segmented، firewall vs DPI، redirection vs tunneling، نطاق SSH فقط)
+  - الروابط: [#m19](https://nuf1i.github.io/pen200-notes/#m19) · [#m19-g1](https://nuf1i.github.io/pen200-notes/#m19-g1)
+  - المصدر: [`docs/sources/module-19.1-portal.md`](./sources/module-19.1-portal.md)
+  - i18n: 1334/1334 · بلا تعليقات أوامر جديدة (القسم بلا أوامر)
+- [ ] **19.2+** — لم يُقرأ / لم يُنشر بعد
+

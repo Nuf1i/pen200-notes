@@ -104,8 +104,8 @@
 المصدر: [`sources/module-17.1-portal.md`](./sources/module-17.1-portal.md) (قراءة 17.1 كاملة من البوابة).
 
 - [x] **17.1.1** أُضيف الأساس النظري الرسمي تحت `#m17-1-1` قبل إضافة Potato: الـ SID وتركيب `S-R-X-Y` مع مثال `...-1001` وجدول well-known SIDs، والـ access token (primary مقابل impersonation وربطه بـ SeImpersonate)، والـ MIC بمستوياته الخمسة وطرق التحقق (`whoami /groups`، `icacls`، Process Explorer)، والـ UAC (التوكنان، وAdministrators ≠ high integrity). بقي `whoami` وإضافة Potato كما هي.
-- [ ] **17.1.2** الوعي بالموقف: تعداد المستخدمين والمجموعات، `netstat -ano`، التطبيقات المثبّتة، العمليات.
+- [x] **17.1.2** أُضيف تحت `#m17-1-2` بعد `systeminfo`/`ipconfig`: قائمة ما يُجمع دائمًا، و`whoami /groups` (helpdesk وRemote Desktop Users `S-1-5-32-555`)، وتعداد المستخدمين والمجموعات (`net user`/`Get-LocalUser`، `net localgroup`/`Get-LocalGroup`، `Get-LocalGroupMember`) مع جدول المجموعات المدمجة وتنبيه Backup Operators مقابل BackupUsers، والمعمارية، و`route print` و`netstat -ano` بجدول الخيارات وقراءة الناتج، والتطبيقات من مفاتيح Uninstall (32/64-bit) مع فحص Program Files وDownloads، و`Get-Process` وربط الـ PID بـ netstat.
 - [ ] **17.1.3** مخبّأ على مرأى: منهجية `Get-ChildItem`، قواعد `runas`.
 - [ ] **17.1.4** PowerShell: Transcription وScript Block Logging، `Clear-History` مقابل PSReadline، `evil-winrm`.
 - [ ] **17.1.5** التعداد الآلي: نقل winPEAS، دليل الألوان، حدود الأداة.
-- i18n: 818/818 (parity ok)، آخر مفتاح `cmt.199`.
+- i18n: 881/881 (parity ok)، آخر مفتاح `cmt.216`.

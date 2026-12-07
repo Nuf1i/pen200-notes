@@ -96,3 +96,16 @@
 - [x] **سيناريو 6** وُسّع بسؤالين: س5 حُكم استغلال النواة (مطابقة الإصدار وخطر الـ panic، آخر خيار بعد SUID/sudo/caps/cron)، وس6 حجب LSM (AppArmor/SELinux) لثنائية GTFOBins سليمة وكيف تكشفه ثم تنتقل. أُضيف إلى الاستطلاع سطرا `uname -a` و`aa-status`/`getenforce`. التنقّل: `#sc-s6-q5` و`#sc-s6-q6`.
 - [x] **سيناريو 7 جديد** `#sc-s7` · من مستخدم عادي إلى root عبر `/etc/passwd` القابل للكتابة (موضوع 18.3). ثلاثة أسئلة: ليش الكتابة = root فوري وأسبقية هاش حقل passwd على shadow، توليد الهاش بـ `openssl passwd` (الافتراضي مقابل `-1`/`-6`) مع مثال `root2`، والحكم passwd مقابل shadow، مع صندوق «فخ شائع».
 - i18n: 780/780 (parity ok)، التنقّل 31/31، آخر مفتاح `cmt.196`.
+
+---
+
+## موديول 17 · تصعيد صلاحيات ويندوز (مطابقة البوابة)
+
+المصدر: [`sources/module-17.1-portal.md`](./sources/module-17.1-portal.md) (قراءة 17.1 كاملة من البوابة).
+
+- [x] **17.1.1** أُضيف الأساس النظري الرسمي تحت `#m17-1-1` قبل إضافة Potato: الـ SID وتركيب `S-R-X-Y` مع مثال `...-1001` وجدول well-known SIDs، والـ access token (primary مقابل impersonation وربطه بـ SeImpersonate)، والـ MIC بمستوياته الخمسة وطرق التحقق (`whoami /groups`، `icacls`، Process Explorer)، والـ UAC (التوكنان، وAdministrators ≠ high integrity). بقي `whoami` وإضافة Potato كما هي.
+- [ ] **17.1.2** الوعي بالموقف: تعداد المستخدمين والمجموعات، `netstat -ano`، التطبيقات المثبّتة، العمليات.
+- [ ] **17.1.3** مخبّأ على مرأى: منهجية `Get-ChildItem`، قواعد `runas`.
+- [ ] **17.1.4** PowerShell: Transcription وScript Block Logging، `Clear-History` مقابل PSReadline، `evil-winrm`.
+- [ ] **17.1.5** التعداد الآلي: نقل winPEAS، دليل الألوان، حدود الأداة.
+- i18n: 818/818 (parity ok)، آخر مفتاح `cmt.199`.

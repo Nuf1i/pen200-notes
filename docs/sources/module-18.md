@@ -16,10 +16,10 @@
 | 18.1 | Enumerating Linux · تعداد لينكس | 18.1.1 فهم صلاحيات الملفات والمستخدمين · 18.1.2 التعداد اليدوي · 18.1.3 التعداد الآلي | قُرئ كاملاً |
 | 18.2 | Exposed confidential information · المعلومات الحساسة المكشوفة | 18.2.1 تفتيش آثار المستخدم · 18.2.2 تفتيش آثار الخدمات | قُرئ كاملاً |
 | 18.3 | Insecure file permissions · الصلاحيات الخاطئة على الملفات | 18.3.1 Abusing cron jobs · **18.3.2 Abusing password authentication** (كتابة `/etc/passwd` وتوليد هاش بـ `openssl passwd`) | **قُرئ كاملاً** (المصدر: [module-18.3-portal.md](./module-18.3-portal.md)) |
-| 18.4 | Insecure system components · مكوّنات النظام غير الآمنة | **18.4.1 Abusing setuid binaries and capabilities** · **18.4.2 Abusing sudo** · **18.4.3 Exploiting kernel vulnerabilities** | **18.4.2 و18.4.3 قُرئا من البوابة ونُشرا** (المصدران `module-18.4.2-portal.md` و`module-18.4.3-portal.md`)؛ 18.4.1 من المذاكرة |
+| 18.4 | Insecure system components · مكوّنات النظام غير الآمنة | **18.4.1 Abusing setuid binaries and capabilities** · **18.4.2 Abusing sudo** · **18.4.3 Exploiting kernel vulnerabilities** | **18.4.1 و18.4.2 و18.4.3 كلها قُرئت من البوابة ونُشرت** (المصادر `module-18.4.1-portal.md` و`module-18.4.2-portal.md` و`module-18.4.3-portal.md`) |
 | 18.5 | Wrap-up · الخلاصة | — | **قُرئ من البوابة ونُشر** (المصدر `module-18.5-portal.md`) |
 
-> **اكتملت قراءة موديول 18 من البوابة:** 18.1 و18.2 و18.3 و18.4.2 و18.4.3 و18.5 كلها قُرئت من البوابة ونُشرت (المصادر في هذا المجلد). يبقى 18.4.1 (SUID وcapabilities) مكتوباً من جلسات المذاكرة فقط.
+> **اكتملت قراءة موديول 18 من البوابة بالكامل:** 18.1–18.5 كلها قُرئت من البوابة ونُشرت (بما فيها 18.4.1 بعد مطابقة المصدر `module-18.4.1-portal.md`). لا يبقى شيء معلّق للقراءة.
 
 ---
 
@@ -200,4 +200,4 @@ sudo tcpdump -i lo -A | grep "pass"
 - **18.4.3** استغلال ثغرات النواة: قُرئ من البوابة ونُشر (المصدر: `module-18.4.3-portal.md`)، وأُضيف في `index.html` عند `#m18-g4-3`.
 - **18.5** الخلاصة: قُرئت من البوابة ونُشرت (المصدر: `module-18.5-portal.md`)، وأُضيفت عند `#m18-g5`.
 
-ملاحظة أمانة المصدر: **18.3** و**18.4.2** قُرئا من البوابة وروجعت ملاحظات الموقع مقابلهما (cron وسكربت `user_backups.sh`، و`/etc/passwd` بـ `openssl passwd`، ومسار sudo عبر `apt-get` مع فخ AppArmor). يبقى جزء **18.4.1** (SUID وcapabilities) مكتوباً من جلسات المذاكرة.
+ملاحظة أمانة المصدر: **18.3** و**18.4.1** و**18.4.2** و**18.4.3** و**18.5** كلها قُرئت من البوابة وروجعت ملاحظات الموقع مقابلها. لـ 18.4.1 أُضيفت من الدرس الرسمي خلفية real مقابل effective UID عبر `passwd` و`/proc/PID/status` (Listings 40–44)، والباقي (اكتشاف SUID، GTFOBins، capabilities/`getcap`/`cap_setuid`) كان موجوداً مسبقاً من المذاكرة.

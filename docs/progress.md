@@ -101,7 +101,7 @@
 
 ## موديول 17 · تصعيد صلاحيات ويندوز (مطابقة البوابة)
 
-المصدر: [`sources/module-17.1-portal.md`](./sources/module-17.1-portal.md) (قراءة 17.1 كاملة من البوابة).
+المصدر: [`sources/module-17.1-portal.md`](./sources/module-17.1-portal.md) (قراءة 17.1 كاملة من البوابة)، و[`sources/module-17.2-portal.md`](./sources/module-17.2-portal.md) (قراءة 17.2.1–17.2.3 من البوابة).
 
 - [x] **17.1.1** أُضيف الأساس النظري الرسمي تحت `#m17-1-1` قبل إضافة Potato: الـ SID وتركيب `S-R-X-Y` مع مثال `...-1001` وجدول well-known SIDs، والـ access token (primary مقابل impersonation وربطه بـ SeImpersonate)، والـ MIC بمستوياته الخمسة وطرق التحقق (`whoami /groups`، `icacls`، Process Explorer)، والـ UAC (التوكنان، وAdministrators ≠ high integrity). بقي `whoami` وإضافة Potato كما هي.
 - [x] **17.1.2** أُضيف تحت `#m17-1-2` بعد `systeminfo`/`ipconfig`: قائمة ما يُجمع دائمًا، و`whoami /groups` (helpdesk وRemote Desktop Users `S-1-5-32-555`)، وتعداد المستخدمين والمجموعات (`net user`/`Get-LocalUser`، `net localgroup`/`Get-LocalGroup`، `Get-LocalGroupMember`) مع جدول المجموعات المدمجة وتنبيه Backup Operators مقابل BackupUsers، والمعمارية، و`route print` و`netstat -ano` بجدول الخيارات وقراءة الناتج، والتطبيقات من مفاتيح Uninstall (32/64-bit) مع فحص Program Files وDownloads، و`Get-Process` وربط الـ PID بـ netstat.
@@ -110,4 +110,11 @@
 - [x] **17.1.5** أُضيف تحت `#m17-1-5` بعد قائمة الأدوات الموجودة (winPEAS/PowerUp/SharpUp/accesschk) وتلميح ثبات الامتحان: سبب الأتمتة (مكمّلة لليدوي لا بديل)، وتنبيه AV (Antivirus Evasion أو Seatbelt/JAWS أو اليدوي)، ونقل winPEAS من حزمة `peass` عبر `python3 -m http.server 80` و`iwr`، وما يغطيه التقرير، وجدول ألوان winPEAS، ودرس «لا تثق بالأداة عمياناً» (Windows 10 Pro مقابل Windows 11 Build 22621، وفوات `asdf.txt` وسجل PSReadline و`transcript01.txt`).
 
 **القسم 17.1 (Enumerating Windows) مكتمل: 17.1.1 إلى 17.1.5 كلها من البوابة.**
-- i18n: 881/881 (parity ok)، آخر مفتاح `cmt.216`.
+
+### 17.2 · استغلال خدمات ويندوز
+
+- [x] **17.2.1** أُثري تحت `#m17-2-1` مسار Weak Binary Permissions الرسمي مع الإبقاء على إضافات Insecure Service Permissions وWeak Registry Permissions: تعداد `Get-CimInstance` وتنبيه WinRM مقابل RDP، وأقنعة `icacls` ومثال httpd (RX) مقابل mysqld (Users:F) وغياب `(I)`، ومثال `adduser.c` مع `x86_64-w64-mingw32-gcc` والنقل والاستبدال، وفشل `net stop` (error 5) و`StartMode Auto` و`SeShutdownPrivilege`/`shutdown /r /t 0` وتحذير إعادة تشغيل الإنتاج، والتحقق بـ `Get-LocalGroupMember`، وPowerUp `Get-ModifiableServiceFile` ودرس فشل `Get-ModifiablePath` مع وسائط المسار.
+- [ ] **17.2.2** اختطاف DLL — لم يُقارن بعد.
+- [ ] **17.2.3** مسارات غير مقتبسة — لم يُقارن بعد.
+
+- i18n بعد 17.2.1: 998/998 (parity ok)، مفاتيح التعليق `cmt.237`–`cmt.250`.

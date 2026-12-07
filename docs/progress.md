@@ -200,6 +200,6 @@
 - [x] **19.2 Port forwarding with Linux tools** (19.2.1–19.2.3) — سيناريو WAN/DMZ، إعداد المختبر، و`socat` (Postgres ثم SSH) مع بدائل `rinetd`/`Netcat`/`iptables`
   - الروابط: [#m19-g2](https://nuf1i.github.io/pen200-notes/#m19-g2) · [#m19-2-1](https://nuf1i.github.io/pen200-notes/#m19-2-1) · [#m19-2-2](https://nuf1i.github.io/pen200-notes/#m19-2-2) · [#m19-2-3](https://nuf1i.github.io/pen200-notes/#m19-2-3)
   - المصدر: [`docs/sources/module-19.2-portal.md`](./sources/module-19.2-portal.md)
-  - i18n: 1370/1370 · تعليقات `cmt.351`–`cmt.359`
+  - الكومِت: [`6bcde78`](https://github.com/Nuf1i/pen200-notes/commit/6bcde789d2c991182846a9cea735c8c622fb3e27) · i18n: 1370/1370 · تعليقات `cmt.351`–`cmt.359`
 - [ ] **19.3+** — لم يُقرأ / لم يُنشر بعد
 

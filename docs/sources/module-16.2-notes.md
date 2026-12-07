@@ -26,5 +26,10 @@ Five steps: (1) extract hashes (2) identify/reformat with hashid/hash-identifier
 - `keepass2john Database.kdbx > keepass.hash`; strip `Database:` prefix. Hashcat `-m 13400`. Crack with rockyou + rockyou-30000.rule.
 
 ## 16.2.5 SSH private key passphrase
-- Steal id_rsa; `ssh2john`; strip filename prefix. Hashcat `-m 22921` may fail on aes-256-ctr ("Token length exception") → use John with custom rules in john.conf (`[List.Rules:…]`).
-- Build rules from user notes/patterns. Example cracked Umbrella137!; then `ssh -i id_rsa -p 2222 dave@host`.
+- Stolen private key is useless until passphrase is cracked.
+- `chmod 600`; try `ssh -i …` first. Plaintext notes beside the key may fail as the passphrase but remain useful for spraying elsewhere / building custom rules.
+- `ssh2john id_rsa > ssh.hash`; strip filename: prefix. `$6$` marker ≈ SHA-512-style OpenSSH private-key hash for John.
+- Hashcat modes for SSH private keys (e.g. `22921`). Modern keys with `aes-256-ctr` often fail Hashcat with "Token length exception / No hashes loaded" → fall back to John.
+- Build custom rules from user notes/patterns (capitalization, digit habits like 137, left-keyboard specials). Example lab crack: `Umbrella137!`.
+- John: add `[List.Rules:name]` block to `john.conf` (append carefully), then `john --wordlist=… --rules=name ssh.hash`; show with `--show`.
+- After crack: `ssh -i id_rsa -p 2222 dave@host` with the passphrase works.

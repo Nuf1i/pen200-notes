@@ -25,7 +25,7 @@
 
 - [x] **18.4.1 SUID + capabilities** — قُرئ من البوابة ورُوجع المنشور مقابل الدرس الرسمي، وأُضيفت خلفية real/effective UID الناقصة  
   - الروابط: [#m18-g4](https://nuf1i.github.io/pen200-notes/#m18-g4) · [#m18-g4-cap](https://nuf1i.github.io/pen200-notes/#m18-g4-cap)  
-  - المصدر: [`docs/sources/module-18.4.1-portal.md`](./sources/module-18.4.1-portal.md)  
+  - الكومِت: [`8301ba3`](https://github.com/Nuf1i/pen200-notes/commit/8301ba3be04d77a2f89b51cf3c171eb63a090b15) · المصدر: [`docs/sources/module-18.4.1-portal.md`](./sources/module-18.4.1-portal.md)  
   - **كان موجوداً من المذاكرة:** مفهوم SUID/SGID، `find -perm -4000`/`-2000`، أنواع الاستغلال (GTFOBins وثنائيات مخصّصة)، أمثلة `find`/`bash -p` وnmap، قسم القدرات كاملاً (`getcap -r /`، معنى `+ep`، استغلال `cap_setuid` عبر python/perl، فخ نسيان القدرات).  
   - **المُضاف من الدرس الرسمي:** «نبني الصورة» لـ real مقابل effective UID عبر مثال `passwd` (Listings 40–43: `ps u -C passwd` ثم `grep Uid /proc/PID/status` → `Uid: 1000 0 0 0`، ومقارنة بـ bash العادي `1000 1000 1000 1000`)، ثم تأكيد علم SUID بـ `ls -asl` و`chmod u+s` (Listing 44). لا خلافات مع المحتوى السابق.
 

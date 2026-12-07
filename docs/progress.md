@@ -17,10 +17,11 @@
 - [x] **18.2 كامل** (18.2.1–18.2.2) من نص البوابة الرسمي  
   - الروابط: [#m18-g2](https://nuf1i.github.io/pen200-notes/#m18-g2) · [#m18-g2-1](https://nuf1i.github.io/pen200-notes/#m18-g2-1) · [#m18-g2-2](https://nuf1i.github.io/pen200-notes/#m18-g2-2)
 
-- [x] **18.3 (مادة cron والملفات القابلة للكتابة)** — من جلسات المذاكرة، قبل قراءة البوابة  
-  - الرابط: [#m18-g3](https://nuf1i.github.io/pen200-notes/#m18-g3)  
-  - يشمل: الكتابة مقابل الملكية، cron + pspy، `/etc/passwd` القابل للكتابة (UID 0 والـ salt)، مثال المجلد مقابل الملف، PATH hijacking.  
-  - **لم يُراجع بعد مقابل درس 18.3.2 الرسمي.**
+- [x] **18.3 كامل** (18.3.1 مهام cron · 18.3.2 مصادقة كلمات المرور) — روجع مقابل درس البوابة الرسمي وأُضيفت أمثلة الدرس  
+  - الروابط: [#m18-g3](https://nuf1i.github.io/pen200-notes/#m18-g3) · [#m18-g3-1](https://nuf1i.github.io/pen200-notes/#m18-g3-1) · [#m18-g3-2](https://nuf1i.github.io/pen200-notes/#m18-g3-2)  
+  - الكومِت: [`aaa1344`](https://github.com/Nuf1i/pen200-notes/commit/aaa13446b75360ce58495d06edff72634332620d) · المصدر: [`docs/sources/module-18.3-portal.md`](./sources/module-18.3-portal.md)  
+  - المحتوى السابق (من المذاكرة) بقي: الكتابة مقابل الملكية، cron + pspy، `/etc/passwd` القابل للكتابة (UID 0 والـ salt)، مثال المجلد مقابل الملف، PATH hijacking.  
+  - **المُضاف من الدرس الرسمي:** تقسيم إلى 18.3.1 و18.3.2 بعناوين فرعية وتنقّل، مثال cron الرسمي (`grep CRON /var/log/syslog` → سكربت `user_backups.sh` بصلاحيات `-rwxrwxrw-` → reverse shell بـ `mkfifo` ومستمع `nc` → `uid=0`)، ومثال `/etc/passwd` الرسمي (`openssl passwd w00t` → `Fdzt.eqJQ4s0g` → سطر `root2` بـ UID 0 → `su root2`)، وتوضيح أن الهاش في `/etc/passwd` **يسبق** `/etc/shadow`.
 
 - [x] **18.4.1 SUID + capabilities** — من جلسات المذاكرة، مع توسيع لاحق لقسم القدرات  
   - الروابط: [#m18-g4](https://nuf1i.github.io/pen200-notes/#m18-g4) · [#m18-g4-cap](https://nuf1i.github.io/pen200-notes/#m18-g4-cap)  
@@ -52,14 +53,14 @@
 
 ### قراءة البوابة ثم مطابقة الموقع
 
-- [ ] **18.3.2** مصادقة كلمات المرور (كتابة `/etc/passwd`، توليد هاش بـ `openssl passwd`، وأمثلة الدرس الرسمية)
 - [ ] **18.4.2** sudo — الدرس الكامل من البوابة (مقارنةً بالمختصر الموجود في `#m18-g4`)
 - [ ] **18.4.3** استغلال ثغرات النواة (`searchsploit` والتصريف، مع تحذير مطابقة الإصدار)
 - [ ] **18.5** خلاصة الموديول
 
+> **عناوين البوابة المؤكّدة (للنشر القادم):** 18.4.1 Abusing setuid binaries and capabilities · 18.4.2 Abusing sudo · 18.4.3 Exploiting kernel vulnerabilities · 18.5 Wrapping up.
+
 ### sequential نشر بعد المطابقة
 
-- [ ] توسيع أو تصحيح 18.3 على الموقع إن وُجد نقص مقابل 18.3.2 الرسمي
 - [ ] توسيع قسم sudo في 18.4 إن وُجد نقص مقابل 18.4.2
 - [ ] إضافة 18.4.3 (نواة) كقسم فرعي إن لم يكن موجوداً
 - [ ] إضافة 18.5 إلى الموقع والتنقّل

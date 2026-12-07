@@ -138,6 +138,7 @@
 
 - [x] **16.1 مقدمة + 16.1.1 SSH** — أُثري تحت `#m16-g1` و`#m16-1-1` مع الإبقاء على مثال hydra العام و`-t 4`: أهداف القسم (SSH/RDP وHTTP POST)، dictionary مقابل brute force، password spraying، تلميح أسماء المستخدمين، صندوق الضجيج/القفل، تلميح سرعة المختبر؛ ثم في SSH: تأكيد الخدمة بـ `nmap -sV`، فك ضغط rockyou، أعلام hydra، مثال مختبر بمنفذ `2222` ومستخدم `george`. لم يُمس 16.1.2 ولا 16.1.3.
   - الروابط: [#m16-g1](https://nuf1i.github.io/pen200-notes/#m16-g1) · [#m16-1-1](https://nuf1i.github.io/pen200-notes/#m16-1-1)
+  - الكومِت: [`bc2b290`](https://github.com/Nuf1i/pen200-notes/commit/bc2b2903c6ff1e602bbbe07b9ab38a249566c57c) · المصدر: [`docs/sources/module-16.1-notes.md`](./sources/module-16.1-notes.md)
   - i18n: 1144/1144 · تعليقات `cmt.297`–`cmt.300`
 
 - [ ] **16.1.2 RDP**

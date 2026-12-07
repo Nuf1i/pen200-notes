@@ -180,7 +180,7 @@
 
 - [x] **16.3 Working with password hashes** (16.3.1–16.3.5) — عُمِّق مقابل نص البوابة الرسمي (قرار المستخدم 2026-12-07 مساءً: أضف الناقص)
   - الروابط: [#m16-g3](https://nuf1i.github.io/pen200-notes/#m16-g3) · [#m16-3-1](https://nuf1i.github.io/pen200-notes/#m16-3-1) · [#m16-3-2](https://nuf1i.github.io/pen200-notes/#m16-3-2) · [#m16-3-3](https://nuf1i.github.io/pen200-notes/#m16-3-3) · [#m16-3-4](https://nuf1i.github.io/pen200-notes/#m16-3-4) · [#m16-3-5](https://nuf1i.github.io/pen200-notes/#m16-3-5)
-  - المصدر: [`docs/sources/module-16.3-portal.md`](./sources/module-16.3-portal.md)
+  - الكومِت: [`1ea8833`](https://github.com/Nuf1i/pen200-notes/commit/1ea8833c2933d43b58991dc5d771150713d6cc4c) · المصدر: [`docs/sources/module-16.3-portal.md`](./sources/module-16.3-portal.md)
   - **كان موجودًا:** شيت مختصر لـ 16.3.1–16.3.3 و16.3.5، وقسم 16.3.4 (ترحيل Net-NTLMv2) مفصّل مسبقًا.
   - **المُضاف:** تعميق 16.3.1 (SAM / Mimikatz / hashcat -m 1000)، 16.3.2 (PtH + UAC remote + smbclient/psexec/wmiexec)، 16.3.3 (Responder + كسر Net-NTLMv2)، و16.3.5 (VBS/VTL/LSAISO + memssp) بنفس أسلوب التدريس.
   - i18n: 1292/1292 · تعليقات `cmt.324`–`cmt.342`

@@ -151,5 +151,11 @@
   - الكومِت: [`00fd871`](https://github.com/Nuf1i/pen200-notes/commit/00fd87122b14abc7b6b00449c1d1a13c431ed1dd) · المصدر: [`docs/sources/module-16.1-notes.md`](./sources/module-16.1-notes.md)
   - i18n: 1163/1163 · تعليق `cmt.303`
 
-- [ ] **16.2–16.4** (لاحقًا قسمًا قسمًا)
+- [x] **16.2.1 Encryption, hashes, and cracking** — أُثري تحت `#m16-2-1` مع الإبقاء على مقدمة الكسر دون اتصال، وجدول أوضاع hashcat، و`-a 0`/`-a 3`، وrules، والأمر النموذجي، وتلميح hashid. أُضيف فوقها: الفكرة الأساسية (تشفير ثنائي الاتجاه مقابل هاش أحادي)، نبني الصورة (AES/RSA وMD5/SHA1/SHA-256)، شرح offline (بلا شبكة/قفل وبالتوازي)، مثال `echo -n | sha256sum` مع تنبيه السطر الجديد، فرق John (CPU) وhashcat (GPU/OpenCL-CUDA مع إمكانية CPU وbcrypt)، معادلة الزمن وفضاء البحث، `hashcat -b` وتقدير تقريبي بـ python3، وصفّي `-m 100` SHA1 و`-m 1400` SHA2-256 في الجدول. قسم `#m16-x-linux` بقي كما هو بعد 16.2.1.
+  - الرابط: [#m16-2-1](https://nuf1i.github.io/pen200-notes/#m16-2-1)
+  - الكومِت: _(يُحدَّث بعد الدفع)_ · المصدر: [`docs/sources/module-16.2-notes.md`](./sources/module-16.2-notes.md)
+  - i18n: 1177/1177 · تعليقات `cmt.304`–`cmt.306`
+
+- [ ] **16.2.2–16.4** (لاحقًا قسمًا قسمًا)
+
 

@@ -196,6 +196,6 @@
 - [x] **19.1 Why port redirection and tunneling?** — قسم مفاهيمي (flat vs segmented، firewall vs DPI، redirection vs tunneling، نطاق SSH فقط)
   - الروابط: [#m19](https://nuf1i.github.io/pen200-notes/#m19) · [#m19-g1](https://nuf1i.github.io/pen200-notes/#m19-g1)
   - المصدر: [`docs/sources/module-19.1-portal.md`](./sources/module-19.1-portal.md)
-  - i18n: 1334/1334 · بلا تعليقات أوامر جديدة (القسم بلا أوامر)
+  - الكومِت: [`abdcb67`](https://github.com/Nuf1i/pen200-notes/commit/abdcb67a0e28ef3a977e37668734844074c5b186) · المصدر أعلاه · i18n: 1334/1334 · بلا تعليقات أوامر جديدة
 - [ ] **19.2+** — لم يُقرأ / لم يُنشر بعد
 

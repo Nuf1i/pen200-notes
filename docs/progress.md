@@ -171,6 +171,13 @@
   - الكومِت: [`3050bca`](https://github.com/Nuf1i/pen200-notes/commit/3050bcaa97d271c0af6d5c200b72c62f1dbc9728) · المصدر: [`docs/sources/module-16.2-notes.md`](./sources/module-16.2-notes.md)
   - i18n: 1219/1219 · تعليق `cmt.313`
 
-- [ ] **16.2.5–16.4** (لاحقًا قسمًا قسمًا)
+- [x] **16.2.5 SSH private key passphrase:** أُثري تحت `#m16-2-5` مع الإبقاء على الفقرة القصيرة (`m16.n15`)، كتلة `ssh2john`/`john`، فقرة ما بعد الكسر (`m16.n16`)، وصندوق CrackStation (`m16.n17`)، و`#m16-x-zip` Extra كما هو. أُضيف: الفكرة الأساسية (المفتاح المسروق بلا فائدة حتى تُكسر عبارة المرور)، نبني الصورة، الخطوات (صلاحيات `chmod 600` وتجربة `ssh -i` أولًا؛ ملاحظات plaintext للرشّ/القواعد؛ `ssh2john` وحذف بادئة اسم الملف وعلامة `$6$`؛ Hashcat `-m 22921` وفخ `aes-256-ctr` / Token length exception ثم الرجوع إلى John؛ قواعد مخصّصة `[List.Rules:sshnotes]` في `john.conf` ثم `--rules` و`--show`؛ الدخول بعد الكسر). لم يُمس 16.2.4 ولا Extra ZIP ولا 16.3.
+  - الرابط: [#m16-2-5](https://nuf1i.github.io/pen200-notes/#m16-2-5)
+  - الكومِت: (يُملأ بعد الدفع) · المصدر: [`docs/sources/module-16.2-notes.md`](./sources/module-16.2-notes.md)
+  - i18n: 1240/1240 · تعليقات `cmt.314`–`cmt.323`
+
+- [x] **Learning Unit 16.2 Password cracking fundamentals:** مكتمل (16.2.1–16.2.5) مقابل المصدر وملاحظات البوابة.
+
+- [ ] **16.3–16.4** (لاحقًا قسمًا قسمًا)
 
 

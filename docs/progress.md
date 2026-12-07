@@ -114,7 +114,7 @@
 ### 17.2 · استغلال خدمات ويندوز
 
 - [x] **17.2.1** أُثري تحت `#m17-2-1` مسار Weak Binary Permissions الرسمي مع الإبقاء على إضافات Insecure Service Permissions وWeak Registry Permissions: تعداد `Get-CimInstance` وتنبيه WinRM مقابل RDP، وأقنعة `icacls` ومثال httpd (RX) مقابل mysqld (Users:F) وغياب `(I)`، ومثال `adduser.c` مع `x86_64-w64-mingw32-gcc` والنقل والاستبدال، وفشل `net stop` (error 5) و`StartMode Auto` و`SeShutdownPrivilege`/`shutdown /r /t 0` وتحذير إعادة تشغيل الإنتاج، والتحقق بـ `Get-LocalGroupMember`، وPowerUp `Get-ModifiableServiceFile` ودرس فشل `Get-ModifiablePath` مع وسائط المسار.
-- [ ] **17.2.2** اختطاف DLL — لم يُقارن بعد.
+- [x] **17.2.2** أُثري تحت `#m17-2-2` مع الإبقاء على فقرة `el87` المختصرة: تعريف الـ DLL وطريقتا الاستبدال/اختطاف ترتيب البحث، ترتيب البحث الستّة مع Safe DLL Search Mode وحالة الـ DLL المفقود، مثال FileZilla 3.63.1 و`TextShaping.dll` (`Get-ItemProperty` + فحص الكتابة)، سير عمل Procmon (فلاتر CreateFile وNAME NOT FOUND)، آلية `DllMain` مع الشيفرة الكاملة، الترجمة بـ `x86_64-w64-mingw32-gcc --shared` والزراعة بـ `iwr`، وتنبيه أن الـ DLL يشتغل بصلاحية من يشغّل التطبيق والتحقق بـ `net user` / `net localgroup administrators` (dave3).
 - [ ] **17.2.3** مسارات غير مقتبسة — لم يُقارن بعد.
 
-- i18n بعد 17.2.1: 998/998 (parity ok)، مفاتيح التعليق `cmt.237`–`cmt.250`.
+- i18n بعد 17.2.2: 1034/1034 (parity ok)، مفاتيح التعليق `cmt.251`–`cmt.259`.

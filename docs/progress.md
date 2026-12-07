@@ -97,7 +97,7 @@
 - [x] **سيناريو 7 جديد** `#sc-s7` · من مستخدم عادي إلى root عبر `/etc/passwd` القابل للكتابة (موضوع 18.3). ثلاثة أسئلة: ليش الكتابة = root فوري وأسبقية هاش حقل passwd على shadow، توليد الهاش بـ `openssl passwd` (الافتراضي مقابل `-1`/`-6`) مع مثال `root2`، والحكم passwd مقابل shadow، مع صندوق «فخ شائع».
 - [x] **سيناريو 8 جديد** `#sc-s8` · NTLM / Net-NTLMv2 / Credential Guard (موضوع 16.3). خمسة أسئلة حكم: PtH قبل كسر NTLM، فخ UAC remote لغير RID 500، فرق هوية psexec مقابل wmiexec، ترحيل Net-NTLMv2 بدل الكسر، وmemssp تحت CredGuard. صندوق «فخ شائع».
   - الروابط: [#sc-s8](https://nuf1i.github.io/pen200-notes/#sc-s8) · [#sc-s8-q1](https://nuf1i.github.io/pen200-notes/#sc-s8-q1) · [#sc-s8-q2](https://nuf1i.github.io/pen200-notes/#sc-s8-q2) · [#sc-s8-q3](https://nuf1i.github.io/pen200-notes/#sc-s8-q3) · [#sc-s8-q4](https://nuf1i.github.io/pen200-notes/#sc-s8-q4) · [#sc-s8-q5](https://nuf1i.github.io/pen200-notes/#sc-s8-q5)
-  - i18n: 1322/1322 · تعليقات `cmt.343`–`cmt.350`
+  - الكومِت: [`aa6fd05`](https://github.com/Nuf1i/pen200-notes/commit/aa6fd0540ebda18e6519f4fc3e462a3c7ab188ce) · i18n: 1322/1322 · تعليقات `cmt.343`–`cmt.350`
 - i18n: 780/780 (parity ok)، التنقّل 31/31، آخر مفتاح `cmt.196`.
 
 ---

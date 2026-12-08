@@ -252,4 +252,10 @@
   - الروابط: [#m22-g1-1](https://nuf1i.github.io/pen200-notes/#m22-g1-1)
   - المصدر: [`sources/module-22.1.1-portal.md`](./sources/module-22.1.1-portal.md) (ملخص بصياغتنا)
   - مفاتيح: `m22.g1_1_*` (8 مفاتيح) · بلا `cmt.*` جديدة (آخر تعليق `cmt.473`) · أُضيف `m22-g1-1` إلى `M22_SUBS_I18N`.
-- [ ] 22.2 وما بعده: لم يُنشر بعد.
+- [x] **22.2 Active Directory - manual enumeration (مقدمة الوحدة)** — البدء بأدوات ويندوز المثبّتة («الثمرة القريبة») ثم `PowerShell` و`.NET` عبر `LDAP` لاحقًا.
+  - الرابط: [#m22-g2](https://nuf1i.github.io/pen200-notes/#m22-g2)
+- [x] **22.2.1 Enumeration using legacy Windows tools** — `RDP` إلى `CLIENT75` بحساب `stephanie`، شرط ذهبي: `RDP` لا `winrm` بسبب `Kerberos Double Hop`، وأوامر `net user /domain` و`net user jeffadmin /domain` و`net group /domain` و`net group "Sales Department" /domain` و`net group "Domain Admins" /domain` مع عينات ناتج و«ركّز على:»، وتلميحات `nxc` و`Pwn3d!`، ونقطة حدود `net.exe`. تمارين البوابة لم تُحلّ ولم تُنشر.
+  - الرابط: [#m22-g2-1](https://nuf1i.github.io/pen200-notes/#m22-g2-1)
+  - المصدر: [`sources/module-22.2.1-portal.md`](./sources/module-22.2.1-portal.md) (ملخص بصياغة الوكيل)
+  - مفاتيح: `m22.g2_*` (20 مفتاحًا) · تعليقات الأوامر `cmt.474`–`cmt.480` (آخر تعليق `cmt.480`) · أُضيف `m22-g2` و`m22-g2-1` إلى `M22_SUBS_I18N`.
+- [ ] 22.2.2 وما بعده: لم يُنشر بعد.

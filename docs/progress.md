@@ -206,5 +206,8 @@
   - الروابط: [#m19-g3](https://nuf1i.github.io/pen200-notes/#m19-g3) · [#m19-3-1](https://nuf1i.github.io/pen200-notes/#m19-3-1) · [#m19-3-2](https://nuf1i.github.io/pen200-notes/#m19-3-2) · [#m19-3-3](https://nuf1i.github.io/pen200-notes/#m19-3-3) · [#m19-3-4](https://nuf1i.github.io/pen200-notes/#m19-3-4) · [#m19-3-5](https://nuf1i.github.io/pen200-notes/#m19-3-5)
   - المصدر: [`docs/sources/module-19.3-portal.md`](./sources/module-19.3-portal.md)
   - الكومِت: [`f18a67d`](https://github.com/Nuf1i/pen200-notes/commit/f18a67d677647fbf2e17cb476694a626562083f8) · i18n: 1454/1454 · تعليقات `cmt.373`–`cmt.390`
+- [x] **مقارنة طرق إعادة التوجيه والنفق (Port forwarding & tunneling cheat sheet)** — جدول واحد يجمع ست طرق (Socat، و`SSH -L`، و`SSH -D`، و`SSH -R` بهدف، و`SSH -R` بورت فقط، و`sshuttle`): من يستمع ومن يبدأ الاتصال، هدف واحد أو متعدد، التشفير، متى تستخدم كل طريقة، ومثال أمر؛ وتحته دليل قرار سريع
+  - الرابط: [#m19-compare](https://nuf1i.github.io/pen200-notes/#m19-compare)
+  - i18n: 1504/1504 · بلا تعليقات أوامر جديدة (آخر تعليق `cmt.390`)
 - [ ] **19.4+** — لم يُقرأ / لم يُنشر بعد
 

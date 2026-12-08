@@ -213,5 +213,9 @@
   - الروابط: [#m19-g4](https://nuf1i.github.io/pen200-notes/#m19-g4) · [#m19-4-1](https://nuf1i.github.io/pen200-notes/#m19-4-1) · [#m19-4-2](https://nuf1i.github.io/pen200-notes/#m19-4-2) · [#m19-4-3](https://nuf1i.github.io/pen200-notes/#m19-4-3)
   - المصدر: [`docs/sources/module-19.4-portal.md`](./sources/module-19.4-portal.md)
   - الكومِت: [`75820bd`](https://github.com/Nuf1i/pen200-notes/commit/75820bd) · i18n: 1566/1566 · تعليقات `cmt.391`–`cmt.416`
-- [ ] **19.5 Wrapping up** — لم يُنشر بعد
+- [x] **19.5 Wrapping up** — خلاصة قصيرة لفقرة البوابة، مع ملخص لأدوات الموديول وتقنياته التسع (كل بند رابط لقسمه) وإشارة إلى قسم المقارنة كمرجع سريع
+  - الرابط: [#m19-g5](https://nuf1i.github.io/pen200-notes/#m19-g5) (بعد 19.4.3 وقبل قسم المقارنة)
+  - المصدر: [`docs/sources/module-19.5-portal.md`](./sources/module-19.5-portal.md)
+  - i18n: 1579/1579 · بلا تعليقات أوامر جديدة (آخر تعليق `cmt.416`)
+- [x] **إغلاق موديول 19:** 19.1 إلى 19.5 منشورة، مع قسم المقارنة.
 

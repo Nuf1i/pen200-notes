@@ -212,6 +212,6 @@
 - [x] **19.4 Port forwarding with Windows tools** (19.4.1–19.4.3): `ssh.exe` (ديناميكي عكسي من ويندوز إلى `Kali`)، و`Plink` (عكسي إلى `RDP` عبر `web shell` و`nc.exe`)، و`Netsh` (`portproxy` + قاعدة فايروول + التنظيف)
   - الروابط: [#m19-g4](https://nuf1i.github.io/pen200-notes/#m19-g4) · [#m19-4-1](https://nuf1i.github.io/pen200-notes/#m19-4-1) · [#m19-4-2](https://nuf1i.github.io/pen200-notes/#m19-4-2) · [#m19-4-3](https://nuf1i.github.io/pen200-notes/#m19-4-3)
   - المصدر: [`docs/sources/module-19.4-portal.md`](./sources/module-19.4-portal.md)
-  - i18n: 1566/1566 · تعليقات `cmt.391`–`cmt.416`
+  - الكومِت: [`75820bd`](https://github.com/Nuf1i/pen200-notes/commit/75820bd) · i18n: 1566/1566 · تعليقات `cmt.391`–`cmt.416`
 - [ ] **19.5 Wrapping up** — لم يُنشر بعد
 

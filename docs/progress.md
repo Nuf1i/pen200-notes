@@ -100,7 +100,7 @@
   - الكومِت: [`aa6fd05`](https://github.com/Nuf1i/pen200-notes/commit/aa6fd0540ebda18e6519f4fc3e462a3c7ab188ce) · i18n: 1322/1322 · تعليقات `cmt.343`–`cmt.350`
 - [x] **سيناريو 9 جديد** `#sc-s9` · شروط ذهبية لتحويل البورت والنفق (موضوع موديول 19). خمسة أسئلة حكم: `-L` مقابل `-R` عند حجب الداخل، ديناميكي عكسي لمسح سابنت، القفزة عبر `DB02` إلى `FILES03`/`sshuttle`، `Netsh` مقابل `Plink` على ويندوز، وجدول شروط→تقنية. كل إجابة تبدأ بالقرار ثم صندوق «الشرط الذهبي» بصيغة إذا توفّر X و Y → تقدر تسوي Z، مع صندوق «فخ شائع».
   - الروابط: [#sc-s9](https://nuf1i.github.io/pen200-notes/#sc-s9) · [#sc-s9-q1](https://nuf1i.github.io/pen200-notes/#sc-s9-q1) · [#sc-s9-q2](https://nuf1i.github.io/pen200-notes/#sc-s9-q2) · [#sc-s9-q3](https://nuf1i.github.io/pen200-notes/#sc-s9-q3) · [#sc-s9-q4](https://nuf1i.github.io/pen200-notes/#sc-s9-q4) · [#sc-s9-q5](https://nuf1i.github.io/pen200-notes/#sc-s9-q5)
-  - i18n: 1633/1633 · تعليقات `cmt.417`–`cmt.431`
+  - الكومِت: [`d60685f`](https://github.com/Nuf1i/pen200-notes/commit/d60685f) · i18n: 1633/1633 · تعليقات `cmt.417`–`cmt.431`
 - i18n: 780/780 (parity ok)، التنقّل 31/31، آخر مفتاح `cmt.196`.
 
 ---

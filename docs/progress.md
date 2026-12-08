@@ -121,6 +121,7 @@
 - [x] **17.1.3** أُضيفت منهجية البحث الرسمية تحت `#m17-1-3` قبل الإضافات الموجودة: عقلية البحث في home/public، و`Get-ChildItem` بـ `-Include/-File/-Recurse/-ErrorAction SilentlyContinue` (`.kdbx` وconfigs ومستندات)، وقراءة الملفات بـ `type`/`cat` (aliases لـ `Get-Content`) وإشارة Access denied، ومثال dave→steve→backupadmin، وقواعد `runas` (يحتاج GUI؛ بدائل WinRM/RDP/مهمة مجدولة/PsExec)، والعقلية الدورية بعد كل pivot، وإعادة استخدام الباسورد. بقيت cmdkey/Autologon/Unattend/findstr/netsh كما هي تحت عنوان «إضافات».
 - [x] **17.1.3 bidi** لُفّت التوكنات اللاتينية في مفاتيح قسم `#m17-1-3` بـ `<code>` (AR + نص الجسم) بلا حذف محتوى؛ EN والعنوان كما هما.
 - [x] **17.1.4** PowerShell: Transcription وScript Block Logging، `Clear-History` مقابل PSReadline، `evil-winrm`.
+- [x] **17.1.4 bidi** لُفّت التوكنات اللاتينية في مفاتيح `m17.gold_*` (AR، وما في الجسم الافتراضي حيث وُجد نص) بـ `<code>` بلا حذف محتوى؛ EN والعنوان كما هما.
 - [x] **17.1.5** أُضيف تحت `#m17-1-5` بعد قائمة الأدوات الموجودة (winPEAS/PowerUp/SharpUp/accesschk) وتلميح ثبات الامتحان: سبب الأتمتة (مكمّلة لليدوي لا بديل)، وتنبيه AV (Antivirus Evasion أو Seatbelt/JAWS أو اليدوي)، ونقل winPEAS من حزمة `peass` عبر `python3 -m http.server 80` و`iwr`، وما يغطيه التقرير، وجدول ألوان winPEAS، ودرس «لا تثق بالأداة عمياناً» (Windows 10 Pro مقابل Windows 11 Build 22621، وفوات `asdf.txt` وسجل PSReadline و`transcript01.txt`).
 
 **القسم 17.1 (Enumerating Windows) مكتمل: 17.1.1 إلى 17.1.5 كلها من البوابة.**

@@ -101,7 +101,7 @@
 - [x] **سيناريو 9 جديد** `#sc-s9` · شروط ذهبية لتحويل البورت والنفق (موضوع موديول 19). خمسة أسئلة حكم: `-L` مقابل `-R` عند حجب الداخل، ديناميكي عكسي لمسح سابنت، القفزة عبر `DB02` إلى `FILES03`/`sshuttle`، `Netsh` مقابل `Plink` على ويندوز، وجدول شروط→تقنية. كل إجابة تبدأ بالقرار ثم صندوق «الشرط الذهبي» بصيغة إذا توفّر X و Y → تقدر تسوي Z، مع صندوق «فخ شائع».
   - الروابط: [#sc-s9](https://nuf1i.github.io/pen200-notes/#sc-s9) · [#sc-s9-q1](https://nuf1i.github.io/pen200-notes/#sc-s9-q1) · [#sc-s9-q2](https://nuf1i.github.io/pen200-notes/#sc-s9-q2) · [#sc-s9-q3](https://nuf1i.github.io/pen200-notes/#sc-s9-q3) · [#sc-s9-q4](https://nuf1i.github.io/pen200-notes/#sc-s9-q4) · [#sc-s9-q5](https://nuf1i.github.io/pen200-notes/#sc-s9-q5)
   - الكومِت: [`d60685f`](https://github.com/Nuf1i/pen200-notes/commit/d60685f) · i18n: 1633/1633 · تعليقات `cmt.417`–`cmt.431`
-  - تحديث: مسارات <code>Ligolo-ng</code> بديلة داخل إجابات س1–س4 (تفاصيل قابلة للطي)، وصف رابع في جدول س5، وتوسيع صندوق الفخ (نسيان <code>ip route add</code>/<code>start</code>). i18n: 1670/1670 · تعليقات `cmt.432`–`cmt.446`
+  - تحديث: مسارات <code>Ligolo-ng</code> بديلة داخل إجابات س1–س4 (تفاصيل قابلة للطي)، وصف رابع في جدول س5، وتوسيع صندوق الفخ (نسيان <code>ip route add</code>/<code>start</code>). الكومِت [`31af703`](https://github.com/Nuf1i/pen200-notes/commit/31af703) · i18n: 1670/1670 · تعليقات `cmt.432`–`cmt.446`
 - i18n: 780/780 (parity ok)، التنقّل 31/31، آخر مفتاح `cmt.196`.
 
 ---

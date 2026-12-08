@@ -134,6 +134,7 @@
 - [x] **17.2.2** أُثري تحت `#m17-2-2` مع الإبقاء على فقرة `el87` المختصرة: تعريف الـ DLL وطريقتا الاستبدال/اختطاف ترتيب البحث، ترتيب البحث الستّة مع Safe DLL Search Mode وحالة الـ DLL المفقود، مثال FileZilla 3.63.1 و`TextShaping.dll` (`Get-ItemProperty` + فحص الكتابة)، سير عمل Procmon (فلاتر CreateFile وNAME NOT FOUND)، آلية `DllMain` مع الشيفرة الكاملة، الترجمة بـ `x86_64-w64-mingw32-gcc --shared` والزراعة بـ `iwr`، وتنبيه أن الـ DLL يشتغل بصلاحية من يشغّل التطبيق والتحقق بـ `net user` / `net localgroup administrators` (dave3).
 - [x] **17.2.2 bidi** لُفّت التوكنات اللاتينية في مفاتيح `#m17-2-2` بـ `<code>` (AR + الجسم الافتراضي) بلا حذف محتوى؛ EN والعنوان كما هما.
 - [x] **17.2.3** أُثري تحت `#m17-2-3` مع الإبقاء على الفقرة المختصرة والمثال العام وقاعدة التسمية و`wmic` و`sc stop/start`: متى ينطبق المسار، آلية `CreateProcess`/`lpApplicationName`، أي مرشّح واقعي، مسارات GammaService المفسَّرة، تعداد `Get-CimInstance`، مشي `icacls` حتى `Enterprise Apps` (Users:W)، زراعة `Current.exe` من `adduser.exe`، خطأ `Start-Service` مع تحقق `dave2`، واستعادة الملف، وأتمتة PowerUp (`Get-UnquotedService` / `Write-ServiceBinary` → `john`). **Module 17.2 كامل.**
+- [x] **17.2.3 bidi** لُفّت التوكنات اللاتينية في مفاتيح `#m17-2-3` بـ `<code>` (AR + الجسم الافتراضي) بلا حذف محتوى؛ EN والعنوان كما هما.
 
 - i18n بعد 17.2.3: 1067/1067 (parity ok)، مفاتيح التعليق `cmt.260`–`cmt.277`.
 

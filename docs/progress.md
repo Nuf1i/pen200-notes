@@ -105,7 +105,7 @@
 
 - [x] **سيناريو 10 جديد** `#sc-s10` · Pivot بـ Ligolo-ng (معاينة نظيفة منفصلة عن سيناريو 9). خمسة أسئلة حكم Ligolo-أولًا: `-L` لا ينفع والحل قفزة واحدة، مسح `10.10.20.0/24` بلا proxychains، `FILES03:445` مباشرة بعد route/start مقابل شروط `sshuttle`، `JUMP04` بـ `agent.exe` مع بدائل Netsh/Plink، وجدول مطابقة يشمل Ligolo. صندوق «فخ شائع».
   - الروابط: [#sc-s10](https://nuf1i.github.io/pen200-notes/#sc-s10) · [#sc-s10-q1](https://nuf1i.github.io/pen200-notes/#sc-s10-q1) · [#sc-s10-q2](https://nuf1i.github.io/pen200-notes/#sc-s10-q2) · [#sc-s10-q3](https://nuf1i.github.io/pen200-notes/#sc-s10-q3) · [#sc-s10-q4](https://nuf1i.github.io/pen200-notes/#sc-s10-q4) · [#sc-s10-q5](https://nuf1i.github.io/pen200-notes/#sc-s10-q5)
-  - i18n: 1725/1725 · تعليقات `cmt.447`–`cmt.462`
+  - الكومِت: [`070d97c`](https://github.com/Nuf1i/pen200-notes/commit/070d97c) · i18n: 1725/1725 · تعليقات `cmt.447`–`cmt.462`
 - i18n: 780/780 (parity ok)، التنقّل 31/31، آخر مفتاح `cmt.196`.
 
 ---

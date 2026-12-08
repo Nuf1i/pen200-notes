@@ -102,6 +102,10 @@
   - الروابط: [#sc-s9](https://nuf1i.github.io/pen200-notes/#sc-s9) · [#sc-s9-q1](https://nuf1i.github.io/pen200-notes/#sc-s9-q1) · [#sc-s9-q2](https://nuf1i.github.io/pen200-notes/#sc-s9-q2) · [#sc-s9-q3](https://nuf1i.github.io/pen200-notes/#sc-s9-q3) · [#sc-s9-q4](https://nuf1i.github.io/pen200-notes/#sc-s9-q4) · [#sc-s9-q5](https://nuf1i.github.io/pen200-notes/#sc-s9-q5)
   - الكومِت: [`d60685f`](https://github.com/Nuf1i/pen200-notes/commit/d60685f) · i18n: 1633/1633 · تعليقات `cmt.417`–`cmt.431`
   - تحديث: مسارات <code>Ligolo-ng</code> بديلة داخل إجابات س1–س4 (تفاصيل قابلة للطي)، وصف رابع في جدول س5، وتوسيع صندوق الفخ (نسيان <code>ip route add</code>/<code>start</code>). الكومِت [`31af703`](https://github.com/Nuf1i/pen200-notes/commit/31af703) · i18n: 1670/1670 · تعليقات `cmt.432`–`cmt.446`
+
+- [x] **سيناريو 10 جديد** `#sc-s10` · Pivot بـ Ligolo-ng (معاينة نظيفة منفصلة عن سيناريو 9). خمسة أسئلة حكم Ligolo-أولًا: `-L` لا ينفع والحل قفزة واحدة، مسح `10.10.20.0/24` بلا proxychains، `FILES03:445` مباشرة بعد route/start مقابل شروط `sshuttle`، `JUMP04` بـ `agent.exe` مع بدائل Netsh/Plink، وجدول مطابقة يشمل Ligolo. صندوق «فخ شائع».
+  - الروابط: [#sc-s10](https://nuf1i.github.io/pen200-notes/#sc-s10) · [#sc-s10-q1](https://nuf1i.github.io/pen200-notes/#sc-s10-q1) · [#sc-s10-q2](https://nuf1i.github.io/pen200-notes/#sc-s10-q2) · [#sc-s10-q3](https://nuf1i.github.io/pen200-notes/#sc-s10-q3) · [#sc-s10-q4](https://nuf1i.github.io/pen200-notes/#sc-s10-q4) · [#sc-s10-q5](https://nuf1i.github.io/pen200-notes/#sc-s10-q5)
+  - i18n: 1725/1725 · تعليقات `cmt.447`–`cmt.462`
 - i18n: 780/780 (parity ok)، التنقّل 31/31، آخر مفتاح `cmt.196`.
 
 ---

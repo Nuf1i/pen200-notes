@@ -202,5 +202,9 @@
   - المصدر: [`docs/sources/module-19.2-portal.md`](./sources/module-19.2-portal.md)
   - الكومِت: [`6bcde78`](https://github.com/Nuf1i/pen200-notes/commit/6bcde789d2c991182846a9cea735c8c622fb3e27) · i18n: 1370/1370 · تعليقات `cmt.351`–`cmt.359`
   - مسارات الحل (Socat / Ligolo-ng): [#m19-2-paths](https://nuf1i.github.io/pen200-notes/#m19-2-paths) · الكومِت [`623c0e6`](https://github.com/Nuf1i/pen200-notes/commit/623c0e607354f2416ac206b69a2a6bac465e81fb) · تعليقات `cmt.360`–`cmt.372` · i18n: 1407/1407
-- [ ] **19.3+** — لم يُقرأ / لم يُنشر بعد
+- [x] **19.3 SSH tunneling** (19.3.1–19.3.5) — local `-L`، dynamic `-D`، remote `-R`، remote dynamic، و`sshuttle`
+  - الروابط: [#m19-g3](https://nuf1i.github.io/pen200-notes/#m19-g3) · [#m19-3-1](https://nuf1i.github.io/pen200-notes/#m19-3-1) · [#m19-3-2](https://nuf1i.github.io/pen200-notes/#m19-3-2) · [#m19-3-3](https://nuf1i.github.io/pen200-notes/#m19-3-3) · [#m19-3-4](https://nuf1i.github.io/pen200-notes/#m19-3-4) · [#m19-3-5](https://nuf1i.github.io/pen200-notes/#m19-3-5)
+  - المصدر: [`docs/sources/module-19.3-portal.md`](./sources/module-19.3-portal.md)
+  - i18n: 1454/1454 · تعليقات `cmt.373`–`cmt.390`
+- [ ] **19.4+** — لم يُقرأ / لم يُنشر بعد
 

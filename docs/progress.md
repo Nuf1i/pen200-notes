@@ -205,6 +205,6 @@
 - [x] **19.3 SSH tunneling** (19.3.1–19.3.5) — local `-L`، dynamic `-D`، remote `-R`، remote dynamic، و`sshuttle`
   - الروابط: [#m19-g3](https://nuf1i.github.io/pen200-notes/#m19-g3) · [#m19-3-1](https://nuf1i.github.io/pen200-notes/#m19-3-1) · [#m19-3-2](https://nuf1i.github.io/pen200-notes/#m19-3-2) · [#m19-3-3](https://nuf1i.github.io/pen200-notes/#m19-3-3) · [#m19-3-4](https://nuf1i.github.io/pen200-notes/#m19-3-4) · [#m19-3-5](https://nuf1i.github.io/pen200-notes/#m19-3-5)
   - المصدر: [`docs/sources/module-19.3-portal.md`](./sources/module-19.3-portal.md)
-  - i18n: 1454/1454 · تعليقات `cmt.373`–`cmt.390`
+  - الكومِت: [`f18a67d`](https://github.com/Nuf1i/pen200-notes/commit/f18a67d677647fbf2e17cb476694a626562083f8) · i18n: 1454/1454 · تعليقات `cmt.373`–`cmt.390`
 - [ ] **19.4+** — لم يُقرأ / لم يُنشر بعد
 

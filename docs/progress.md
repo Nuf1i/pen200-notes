@@ -209,5 +209,9 @@
 - [x] **مقارنة طرق إعادة التوجيه والنفق (Port forwarding & tunneling cheat sheet)** — جدول واحد يجمع ست طرق (Socat، و`SSH -L`، و`SSH -D`، و`SSH -R` بهدف، و`SSH -R` بورت فقط، و`sshuttle`): من يستمع ومن يبدأ الاتصال، هدف واحد أو متعدد، التشفير، متى تستخدم كل طريقة، ومثال أمر؛ وتحته دليل قرار سريع
   - الرابط: [#m19-compare](https://nuf1i.github.io/pen200-notes/#m19-compare)
   - الكومِت: [`79632f5`](https://github.com/Nuf1i/pen200-notes/commit/79632f5) · i18n: 1504/1504 · بلا تعليقات أوامر جديدة (آخر تعليق `cmt.390`)
-- [ ] **19.4+** — لم يُقرأ / لم يُنشر بعد
+- [x] **19.4 Port forwarding with Windows tools** (19.4.1–19.4.3): `ssh.exe` (ديناميكي عكسي من ويندوز إلى `Kali`)، و`Plink` (عكسي إلى `RDP` عبر `web shell` و`nc.exe`)، و`Netsh` (`portproxy` + قاعدة فايروول + التنظيف)
+  - الروابط: [#m19-g4](https://nuf1i.github.io/pen200-notes/#m19-g4) · [#m19-4-1](https://nuf1i.github.io/pen200-notes/#m19-4-1) · [#m19-4-2](https://nuf1i.github.io/pen200-notes/#m19-4-2) · [#m19-4-3](https://nuf1i.github.io/pen200-notes/#m19-4-3)
+  - المصدر: [`docs/sources/module-19.4-portal.md`](./sources/module-19.4-portal.md)
+  - i18n: 1566/1566 · تعليقات `cmt.391`–`cmt.416`
+- [ ] **19.5 Wrapping up** — لم يُنشر بعد
 

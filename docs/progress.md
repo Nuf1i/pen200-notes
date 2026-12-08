@@ -239,3 +239,13 @@
   - الكومِت: [`d65393f`](https://github.com/Nuf1i/pen200-notes/commit/d65393f) · i18n: 1579/1579 · بلا تعليقات أوامر جديدة (آخر تعليق `cmt.416`)
 - [x] **إغلاق موديول 19:** 19.1 إلى 19.5 منشورة، مع قسم المقارنة.
 
+---
+
+## موديول 22 · Active Directory Introduction and Enumeration
+
+المصدر: [`sources/module-22.1-portal.md`](./sources/module-22.1-portal.md) (قراءة 22.1 من البوابة).
+
+- [x] **22.1 Active Directory - introduction** — الـ AD كخدمة دليل وطبقة إدارة، الكائنات والخصائص، اسم الدومين، الاعتماد على DNS، الـ OU (وليست مجموعة صلاحيات: صندوق تحذير)، الـ DC كمركز الدومين، المجموعات، الشرطان الذهبيان لـ Domain Admins مقابل Enterprise Admins، الشجرة والغابة، وLDAP كأساس التعداد. وأوامر `nufe.app` الثلاثة (`dig ANY` · `nmap dns-srv-enum` · `ldapsearch -s base`) مع مثال شكل الناتج و«ركّز على:» لكل أمر.
+  - الروابط: [#m22](https://nuf1i.github.io/pen200-notes/#m22) · [#m22-g1](https://nuf1i.github.io/pen200-notes/#m22-g1)
+  - تعليقات الأوامر: `cmt.471`–`cmt.473` (آخر تعليق `cmt.473`) · تذييل الصفحة يذكر الموديول 22 · أُضيف `M22_SUBS_I18N` و`22` في `currentSubs`، ووُحّد موجّه الـ hash عند التحميل ليفتح أي `#mNN`.
+- [ ] 22.2 وما بعده: لم يُنشر بعد.

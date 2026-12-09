@@ -280,4 +280,8 @@
   - الرابط: [#m22-g3-2](https://nuf1i.github.io/pen200-notes/#m22-g3-2)
   - المصدر: [`sources/module-22.3.2-portal.md`](./sources/module-22.3.2-portal.md) (ملخص بصياغة الوكيل)
   - مفاتيح: `m22.g3_2_*` · تعليقات الأوامر `cmt.521`–`cmt.532` (المفتاح التالي `cmt.533`) · أُضيف `m22-g3-2` إلى `M22_SUBS_I18N`.
-- [ ] 22.3.3 وما بعده: لم يُنشر بعد.
+- [x] **22.3.3 Enumeration through Service Principal Names** — حسابات الخدمة و`SPN`، ملاحظة `MSA` / `gMSA`، شرط ذهبي، `setspn -L iis_service` مع خطوات التأكد، `Get-NetUser -SPN` والاسم الجديد `Get-DomainUser -SPN` مع فحص `Get-Command`، `nslookup.exe web04.corp.com`، `GetUserSPNs.py` من `nufe.app`، صندوق قرار ذهبي، وإشارة إلى 22.3.4.
+  - الرابط: [#m22-g3-3](https://nuf1i.github.io/pen200-notes/#m22-g3-3)
+  - المصدر: [`sources/module-22.3.3-portal.md`](./sources/module-22.3.3-portal.md) (ملخص بصياغة الوكيل)
+  - مفاتيح: `m22.g3_3_*` · تعليقات الأوامر `cmt.533`–`cmt.538` (المفتاح التالي `cmt.539`) · أُضيف `m22-g3-3` إلى `M22_SUBS_I18N`.
+- [ ] 22.3.4 وما بعده: لم يُنشر بعد.

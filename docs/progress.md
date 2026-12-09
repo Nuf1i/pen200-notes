@@ -292,4 +292,8 @@
   - الرابط: [#m22-g3-5](https://nuf1i.github.io/pen200-notes/#m22-g3-5)
   - المصدر: [`sources/module-22.3.5-portal.md`](./sources/module-22.3.5-portal.md) (ملخص بصياغة الوكيل)
   - مفاتيح: `m22.g3_5_*` · تعليقات الأوامر `cmt.549`–`cmt.559` (المفتاح التالي `cmt.560`) · أُضيف `m22-g3-5` إلى `M22_SUBS_I18N`.
-- [ ] 22.4 وما بعده: لم يُنشر بعد.
+- [x] **22.4 Automated enumeration (intro) + 22.4.1 Collecting data with SharpHound** — ضجيج الأدوات الآلية، `PingCastle` المدفوع مقابل `BloodHound` المجاني، الجامع مقابل المحلّل، `Invoke-BloodHound -CollectionMethod All`، `Loop`، `bloodhound-python`، شروط مسبقة، اختبار ذاتي (5).
+  - الرابط: [#m22-g4](https://nuf1i.github.io/pen200-notes/#m22-g4) · [#m22-g4-1](https://nuf1i.github.io/pen200-notes/#m22-g4-1)
+  - المصدر: [`sources/module-22.4.1-portal.md`](./sources/module-22.4.1-portal.md) (ملخص بصياغة الوكيل)
+  - مفاتيح: `m22.g4_*` · `m22.g4_1_*` · تعليقات الأوامر `cmt.560`–`cmt.567` (المفتاح التالي `cmt.568`) · أُضيف `m22-g4` و`m22-g4-1` إلى `M22_SUBS_I18N`.
+- [ ] 22.4.2 وما بعده: لم يُنشر بعد.

@@ -266,4 +266,8 @@
   - الرابط: [#m22-g2-3](https://nuf1i.github.io/pen200-notes/#m22-g2-3)
   - المصدر: [`sources/module-22.2.3-portal.md`](./sources/module-22.2.3-portal.md) (ملخص بصياغة الوكيل)
   - مفاتيح: `m22.g2_3_*` · تعليقات الأوامر `cmt.486`–`cmt.499` (المفتاح التالي `cmt.500`) · أُضيف `m22-g2-3` إلى `M22_SUBS_I18N`.
-- [ ] 22.2.4 وما بعده: لم يُنشر بعد.
+- [x] **22.2.4 AD enumeration with PowerView** — `PowerView` أداة جاهزة بنفس أسلوب `.NET` / `LDAP`، شرط ذهبي، خطوات التأكد أن `PowerView` محمّل (جدول النتائج الثلاثة وفحصان إضافيان)، ملاحظة الأسماء القديمة والجديدة، `Get-NetDomain` و`Get-NetUser` و`select cn,pwdlastset,lastlogon` (معنى `12/31/1600`) و`Get-NetGroup` مع عينات ناتج و«ركّز على»، أمرا `nufe.app` (`-Recurse` و`-SPN`)، بديل `LDAP` الصِرف لفك التداخل، مقارنة ذهبية بين الأدوات، وثلاثة تلميحات لتصحيحات الأسئلة.
+  - الرابط: [#m22-g2-4](https://nuf1i.github.io/pen200-notes/#m22-g2-4)
+  - المصدر: [`sources/module-22.2.4-portal.md`](./sources/module-22.2.4-portal.md) (ملخص بصياغة الوكيل)
+  - مفاتيح: `m22.g2_4_*` · تعليقات الأوامر `cmt.500`–`cmt.513` (المفتاح التالي `cmt.514`) · أُضيف `m22-g2-4` إلى `M22_SUBS_I18N`.
+- [ ] 22.3 وما بعده: لم يُنشر بعد.

@@ -276,4 +276,8 @@
   - الرابط: [#m22-g3-1](https://nuf1i.github.io/pen200-notes/#m22-g3-1)
   - المصدر: [`sources/module-22.3.1-portal.md`](./sources/module-22.3.1-portal.md) (ملخص بصياغة الوكيل)
   - مفاتيح: `m22.g3_*` · تعليقات الأوامر `cmt.514`–`cmt.520` (المفتاح التالي `cmt.521`) · أُضيف `m22-g3` و`m22-g3-1` إلى `M22_SUBS_I18N`.
-- [ ] 22.3.2 وما بعده: لم يُنشر بعد.
+- [x] **22.3.2 Getting an overview - permissions and logged on users** — عقلية العلاقات وموطئ القدم و«الجوهرة» و`chained compromise`، `Find-LocalAdminAccess` (`OpenServiceW` / `SC_MANAGER_ALL_ACCESS`) وناتج `client74.corp.com` مع جدول التأكد، `Get-NetSession` وفشل `Access is denied` وسبب صلاحيات `SrvsvcSessionInfo` (`Get-Acl`)، جدول النسخ واستثناء `CLIENT76`، `PsLoggedOn` وشرط `Remote Registry` مع فحص `sc.exe`، أمر `nxc --loggedon-users` من `nufe.app`، تلميح مسار الهجوم، وخمسة تلميحات لتصحيحات الأسئلة.
+  - الرابط: [#m22-g3-2](https://nuf1i.github.io/pen200-notes/#m22-g3-2)
+  - المصدر: [`sources/module-22.3.2-portal.md`](./sources/module-22.3.2-portal.md) (ملخص بصياغة الوكيل)
+  - مفاتيح: `m22.g3_2_*` · تعليقات الأوامر `cmt.521`–`cmt.532` (المفتاح التالي `cmt.533`) · أُضيف `m22-g3-2` إلى `M22_SUBS_I18N`.
+- [ ] 22.3.3 وما بعده: لم يُنشر بعد.

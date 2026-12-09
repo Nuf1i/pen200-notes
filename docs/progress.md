@@ -284,4 +284,8 @@
   - الرابط: [#m22-g3-3](https://nuf1i.github.io/pen200-notes/#m22-g3-3)
   - المصدر: [`sources/module-22.3.3-portal.md`](./sources/module-22.3.3-portal.md) (ملخص بصياغة الوكيل)
   - مفاتيح: `m22.g3_3_*` · تعليقات الأوامر `cmt.533`–`cmt.538` (المفتاح التالي `cmt.539`) · أُضيف `m22-g3-3` إلى `M22_SUBS_I18N`.
-- [ ] 22.3.4 وما بعده: لم يُنشر بعد.
+- [x] **22.3.4 Enumerating object permissions** — `ACL` و`ACE` والـ `access token`، جدول الصلاحيات المهمة للمهاجم، شرط ذهبي، `Get-ObjectAcl -Identity stephanie` والتركيز على `ActiveDirectoryRights` و`SecurityIdentifier`، `Convert-SidToName`، فلتر `GenericAll` على `Management Department` وتحويل الـ `SID`، فحص `Get-Command` والأسماء الجديدة، تجربة الإضافة بـ `net group /add` والتنظيف بـ `/del`، ملاحظة `nufe.app`، صندوق قرار ذهبي، وإشارة إلى 22.3.5.
+  - الرابط: [#m22-g3-4](https://nuf1i.github.io/pen200-notes/#m22-g3-4)
+  - المصدر: [`sources/module-22.3.4-portal.md`](./sources/module-22.3.4-portal.md) (ملخص بصياغة الوكيل)
+  - مفاتيح: `m22.g3_4_*` · تعليقات الأوامر `cmt.539`–`cmt.548` (المفتاح التالي `cmt.549`) · أُضيف `m22-g3-4` إلى `M22_SUBS_I18N`.
+- [ ] 22.3.5 وما بعده: لم يُنشر بعد.

@@ -1,6 +1,6 @@
 
 - [x] **مهارة وكلاء: write-pen200-notes-summaries** · قالب الملخصات السريعة في `.cursor/skills/write-pen200-notes-summaries/SKILL.md` + إشارة في `docs/agent-guide.md`.
-  - الكومِت: (يُحدَّث بعد الدفع)
+  - الكومِت: [`0d53e0e`](https://github.com/Nuf1i/pen200-notes/commit/0d53e0e4d73516ef10a6612ea234cc726af55335)
 
 # تقدّم موديول 18 والسيناريوهات
 

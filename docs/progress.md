@@ -326,4 +326,9 @@
 - [x] **ملخص 22 · إضافة المفاهيم الأساسية** `#sum-m22-concepts` · بطاقات مصطلحات AD بعد الخلاصة وقبل الشروط الذهبية (إعادة ترقيم 3–7)، وإضافتها لـ `SUMMARIES_SUBS_I18N` وقالب الملخصات.
   - الكومِت: [`cf0aa2d`](https://github.com/Nuf1i/pen200-notes/commit/cf0aa2d2d83fc6254cb4c7b45fde0e9191535a11) · i18n: 2511/2511
 
+
+- [x] **ملخص سريع للوحدة 16** `#sum-m16` · سبعة أقسام (خلاصة، مفاهيم، 12 شرطًا ذهبيًا، 8 خطوات تفكير، 8 أوامر، 5 فخوخ، روابط) + رابط `m16.sum_link` في آخر الوحدة + إدخال في `SUMMARIES_SUBS_I18N`.
+  - المفاتيح: `sum.m16*` · `cmt.600`–`cmt.609` · المصدر: [`sources/summaries-m16.md`](./sources/summaries-m16.md)
+  - الروابط: [#sum-m16](https://nuf1i.github.io/pen200-notes/#sum-m16) · [#sum-m16-gold](https://nuf1i.github.io/pen200-notes/#sum-m16-gold) · [#sum-m16-concepts](https://nuf1i.github.io/pen200-notes/#sum-m16-concepts)
+  - لقطات تحقق: `/workspace/pen200-summaries-mobile/sum-m16-375-*.png`
 - [ ] الوحدة 23 وما بعدها: لم تُنشر بعد.

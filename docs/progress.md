@@ -331,4 +331,6 @@
   - المفاتيح: `sum.m16*` · `cmt.600`–`cmt.609` · المصدر: [`sources/summaries-m16.md`](./sources/summaries-m16.md)
   - الروابط: [#sum-m16](https://nuf1i.github.io/pen200-notes/#sum-m16) · [#sum-m16-gold](https://nuf1i.github.io/pen200-notes/#sum-m16-gold) · [#sum-m16-concepts](https://nuf1i.github.io/pen200-notes/#sum-m16-concepts)
   - لقطات تحقق: `/workspace/pen200-summaries-mobile/sum-m16-375-*.png`
+- [x] **فصل ملخص 16 عن ملخص 22** `#summaries` · كل ملخص داخل `<article class="sum-module">` بإطار وحدّ علوي أخضر، وبينهما فاصل `.sum-mod-sep` بخطين برتقاليين وشارة «الوحدة التالية» / «Next module» (`sum.mod_sep_lbl`). القائمة الفرعية للملخصات تميّز جذر كل وحدة بصنف `sum-sub-root`. حُدّثت المهارة `.cursor/skills/write-pen200-notes-summaries/SKILL.md` لتُبقي هذا الفصل في الملخصات القادمة.
+  - لقطة تحقق: `/workspace/pen200-summaries-mobile/sum-sep-375-ar.png` · لا overflow أفقي عند 375/414/1280 بالعربي والإنجليزي.
 - [ ] الوحدة 23 وما بعدها: لم تُنشر بعد.

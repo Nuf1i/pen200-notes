@@ -71,6 +71,19 @@ Ordered step cards: question title → what you gather → **result → next ste
 - Section: `<section class="section" id="summaries">` (sibling of `#scenarios`, before `#placeholder`).
 - Section chrome already exists: `sum.el0`, `sum.el1`, `sum.box_intro`, `badge-study`, nav label `sum.nav_label`.
 - Append the new module’s `h2#sum-mNN` **after** the previous module summary, still inside `#summaries`.
+- **Keep each module summary in its own block, with a clear break between modules.** Wrap every module summary (from its `h2#sum-mNN` through its links part) in:
+  ```html
+  <article class="sum-module" data-sum-module="NN">
+  <h2 id="sum-mNN" …>…</h2>
+  … 7 parts …
+  </article>
+  ```
+- **Between** two module blocks (never inside one) put the separator. It carries a short bilingual label, `sum.mod_sep_lbl` (AR «الوحدة التالية» / EN «Next module»):
+  ```html
+  <div class="sum-mod-sep" role="separator" aria-orientation="horizontal"><span class="sum-mod-sep-lbl" data-i18n="sum.mod_sep_lbl">الوحدة التالية</span></div>
+  ```
+- The CSS for `.sum-module` (framed block with an accent top border) and `.sum-mod-sep` (spaced orange lines + pill label) is already scoped under `#summaries`; reuse it, don't duplicate it.
+- Subnav: the summaries subnav builder adds `class="sum-sub-root"` to entries whose id matches `/^sum-m\d+$/`, so module roots stand out from their sub-parts. New modules need no extra nav work.
 - CSS for cards is already scoped under `#summaries` in `index.html` — **reuse it**; only extend if a new card type is required.
 
 ## Markup to reuse (copy these patterns)
@@ -173,6 +186,7 @@ If `#summaries` or the JS wiring is ever missing (fresh fork), copy the Module 2
 ## Publish checklist
 - [ ] Module fully published
 - [ ] 7-part summary + end-of-module `mNN.sum_link`
+- [ ] Wrapped in `<article class="sum-module">` + `.sum-mod-sep` break before it (if not the first module)
 - [ ] `SUMMARIES_SUBS_I18N` ar+en
 - [ ] i18n parity / `check-i18n.mjs` 0
 - [ ] Mobile overflow check

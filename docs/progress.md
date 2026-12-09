@@ -313,6 +313,6 @@
 
 - [x] **قسم الملخصات السريعة** `#summaries` (تجربة وحدة 22) · قسم مستقل بمرآة بنية السيناريوهات (`SUMMARIES_SUBS_I18N` + رابط في الشريط + `badge-study`) وملخص قرار لوحدة 22: خلاصة، شروط ذهبية (12 صفًا)، تفكير اللاب (11 خطوة)، 8 أوامر مختارة، 5 فخوخ، روابط للدروس وسيناريو 11. رابط في آخر الوحدة `#m22-g5` → `#sum-m22`.
   - الروابط: [#summaries](https://nuf1i.github.io/pen200-notes/#summaries) · [#sum-m22](https://nuf1i.github.io/pen200-notes/#sum-m22) · [#sum-m22-gold](https://nuf1i.github.io/pen200-notes/#sum-m22-gold)
-  - الكومِت: (يُحدَّث بعد الدفع) · i18n: 2442/2442 · تعليقات `cmt.590`–`cmt.599`
+  - الكومِت: [`2229cc5`](https://github.com/Nuf1i/pen200-notes/commit/2229cc5f0a77aaece125fde53a03897d17729fbd) · i18n: 2442/2442 · تعليقات `cmt.590`–`cmt.599`
 
 - [ ] الوحدة 23 وما بعدها: لم تُنشر بعد.

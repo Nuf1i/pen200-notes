@@ -270,4 +270,10 @@
   - الرابط: [#m22-g2-4](https://nuf1i.github.io/pen200-notes/#m22-g2-4)
   - المصدر: [`sources/module-22.2.4-portal.md`](./sources/module-22.2.4-portal.md) (ملخص بصياغة الوكيل)
   - مفاتيح: `m22.g2_4_*` · تعليقات الأوامر `cmt.500`–`cmt.513` (المفتاح التالي `cmt.514`) · أُضيف `m22-g2-4` إلى `M22_SUBS_I18N`.
-- [ ] 22.3 وما بعده: لم يُنشر بعد.
+- [x] **22.3 Manual enumeration - expanding our repertoire (مقدمة الوحدة)** — الأهداف التعليمية الخمسة (أنظمة التشغيل، الصلاحيات والمستخدمون المسجّلون، `SPN`، صلاحيات الكائنات، مشاركات الدومين) وهدف بناء خريطة ذهنية للدومين.
+  - الرابط: [#m22-g3](https://nuf1i.github.io/pen200-notes/#m22-g3)
+- [x] **22.3.1 Enumerating operating systems** — قراءة النظام من كائنات الأجهزة في `AD` بلا مسح، شرط ذهبي، جدول خطوات التأكد من وجود الأمر (`Get-NetComputer` ثم `Get-DomainComputer` ثم `LDAP`)، `Get-NetComputer` بعينة `DC1`، `Get-NetComputer | select operatingsystem,dnshostname` بجدول الأجهزة الستة، النسخة الدقيقة بـ `operatingsystemversion`، `Get-DomainComputer -Unconstrained` من `nufe.app`، وثلاثة تلميحات لتصحيحات الأسئلة. تمارين اللاب لم تُحلّ ولم تُنشر.
+  - الرابط: [#m22-g3-1](https://nuf1i.github.io/pen200-notes/#m22-g3-1)
+  - المصدر: [`sources/module-22.3.1-portal.md`](./sources/module-22.3.1-portal.md) (ملخص بصياغة الوكيل)
+  - مفاتيح: `m22.g3_*` · تعليقات الأوامر `cmt.514`–`cmt.520` (المفتاح التالي `cmt.521`) · أُضيف `m22-g3` و`m22-g3-1` إلى `M22_SUBS_I18N`.
+- [ ] 22.3.2 وما بعده: لم يُنشر بعد.

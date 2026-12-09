@@ -262,4 +262,8 @@
   - الرابط: [#m22-g2-2](https://nuf1i.github.io/pen200-notes/#m22-g2-2)
   - المصدر: [`sources/module-22.2.2-portal.md`](./sources/module-22.2.2-portal.md) (ملخص بصياغة الوكيل)
   - مفاتيح: `m22.g2_2_*` (23 مفتاحًا) · تعليقات الأوامر `cmt.481`–`cmt.485` (المفتاح التالي `cmt.486`) · أُضيف `m22-g2-2` إلى `M22_SUBS_I18N`.
-- [ ] 22.2.3 وما بعده: لم يُنشر بعد.
+- [x] **22.2.3 Adding search functionality to our script** — `DirectoryEntry` و`DirectorySearcher` و`FindAll()`، بحث بلا فلتر، فلتر `samAccountType=805306368`، قراءة الخصائص بحلقتين (`memberof` و`admincount`)، فلتر `name=jeffadmin`، دالة `LDAPSearch` مع `Import-Module`، القروبات المتداخلة (`Sales` ← `Development` ← `Management` ← `jen`) وحدود `net.exe`، جدول خطوات التأكد من التداخل، أمرا `ldapsearch` من `nufe.app`، وتلميحا فلتر قروب واحد و`memberof` والقروب الأساسي. إشارة إلى `PowerView` في القسم التالي.
+  - الرابط: [#m22-g2-3](https://nuf1i.github.io/pen200-notes/#m22-g2-3)
+  - المصدر: [`sources/module-22.2.3-portal.md`](./sources/module-22.2.3-portal.md) (ملخص بصياغة الوكيل)
+  - مفاتيح: `m22.g2_3_*` · تعليقات الأوامر `cmt.486`–`cmt.499` (المفتاح التالي `cmt.500`) · أُضيف `m22-g2-3` إلى `M22_SUBS_I18N`.
+- [ ] 22.2.4 وما بعده: لم يُنشر بعد.

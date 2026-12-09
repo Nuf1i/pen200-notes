@@ -109,7 +109,7 @@
 
 - [x] **سيناريو 11 جديد** `#sc-s11` · تعداد Active Directory من موطئ قدم (Module 22). سبعة أسئلة حكم: Get-NetSession الفارغ على جهاز حديث، GenericAll على قروب والتنظيف، cpassword/GPP، Loop في SharpHound، Owned فارغ في BloodHound، تأكيد AdminTo يدويًا، القروبات المتداخلة.
   - الروابط: [#sc-s11](https://nuf1i.github.io/pen200-notes/#sc-s11) · [#sc-s11-q1](https://nuf1i.github.io/pen200-notes/#sc-s11-q1) · [#sc-s11-q2](https://nuf1i.github.io/pen200-notes/#sc-s11-q2) · [#sc-s11-q3](https://nuf1i.github.io/pen200-notes/#sc-s11-q3) · [#sc-s11-q4](https://nuf1i.github.io/pen200-notes/#sc-s11-q4) · [#sc-s11-q5](https://nuf1i.github.io/pen200-notes/#sc-s11-q5) · [#sc-s11-q6](https://nuf1i.github.io/pen200-notes/#sc-s11-q6) · [#sc-s11-q7](https://nuf1i.github.io/pen200-notes/#sc-s11-q7)
-  - الكومِت: (يُحدَّث بعد الدفع) · i18n: 2327/2327 · تعليقات `cmt.577`–`cmt.589`
+  - الكومِت: [`bbe87fd`](https://github.com/Nuf1i/pen200-notes/commit/bbe87fdac9835266457bea71021183d07a3056ac) · i18n: 2327/2327 · تعليقات `cmt.577`–`cmt.589`
 
 - i18n: 780/780 (parity ok)، التنقّل 31/31، آخر مفتاح `cmt.196`.
 

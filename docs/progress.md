@@ -343,3 +343,4 @@
   - لقطات تحقق: `/workspace/pen200-summaries-mobile/sum-m18-375-*.png` · لا overflow أفقي عند 375/414/1280 بالعربي والإنجليزي.
 - [ ] الوحدة 23 وما بعدها: لم تُنشر بعد.
 - Summary Module 19 (Port Redirection & SSH Tunneling): `#sum-m19` (7 parts, Najdi), order `16→17→18→19→22`, `cmt.626`–`cmt.633`, `m19.sum_link`, source doc `docs/sources/summaries-m19.md`, screenshots `/workspace/pen200-summaries-mobile/sum-m19-375-*.png`.
+- Recall cards (`#cards`): new study section, flashcards from all golden conditions (M16 `12`, M17 `10`, M18 `9`, M19 `9`, M22 `12` = `52`), spaced-repetition lite in `localStorage` (`pen200-cards-v1`), filter chips per module, nav entry `C`, link from summaries intro. Doc: `docs/sources/cards.md`. Screenshots `/workspace/pen200-summaries-mobile/cards-375-*.png`.

@@ -192,3 +192,7 @@ If `#summaries` or the JS wiring is ever missing (fresh fork), copy the Module 2
 - [ ] Mobile overflow check
 - [ ] `docs/progress.md` + `docs/sources/summaries-mNN.md`
 - [ ] Push `main` + report
+
+## Recall cards (`#cards`) stay in sync
+
+When you publish a new module summary, its golden conditions also become recall cards. The card text is read from the same I18N keys (`sum.mNN_gNa` front, `sum.mNN_gNb` what you do, `sum.mNN_gNc` blocker), so add nothing new to I18N. Just add `NN: <count>` to the count map in `CARD_DECK` (search `Recall cards engine` in `index.html`), add a chip `<button type="button" class="fc-chip" data-mod="NN"><code>NN</code></button>` in `#cards .fc-filters`, and keep the `a/b/c` triplet complete for every gold card. See `docs/sources/cards.md`.

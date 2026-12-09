@@ -288,4 +288,8 @@
   - الرابط: [#m22-g3-4](https://nuf1i.github.io/pen200-notes/#m22-g3-4)
   - المصدر: [`sources/module-22.3.4-portal.md`](./sources/module-22.3.4-portal.md) (ملخص بصياغة الوكيل)
   - مفاتيح: `m22.g3_4_*` · تعليقات الأوامر `cmt.539`–`cmt.548` (المفتاح التالي `cmt.549`) · أُضيف `m22-g3-4` إلى `M22_SUBS_I18N`.
-- [ ] 22.3.5 وما بعده: لم يُنشر بعد.
+- [x] **22.3.5 Enumerating domain shares** — ختام التعداد اليدوي، شرط ذهبي (`SYSVOL` و`GPP`)، `Find-DomainShare` وقائمة المشاركات، فحص `Get-Command`، `nxc --shares` من `nufe.app`، استعراض `SYSVOL` و`oldpolicy` و`old-policy-backup.xml` (`cpassword` مخفي)، `gpp-decrypt`، `findstr` للبحث عن `cpassword`، `docshare` و`do-not-share/start-email.txt`، صندوق قرار ذهبي، وإشارة إلى 22.4 (`SharpHound` / `BloodHound`).
+  - الرابط: [#m22-g3-5](https://nuf1i.github.io/pen200-notes/#m22-g3-5)
+  - المصدر: [`sources/module-22.3.5-portal.md`](./sources/module-22.3.5-portal.md) (ملخص بصياغة الوكيل)
+  - مفاتيح: `m22.g3_5_*` · تعليقات الأوامر `cmt.549`–`cmt.559` (المفتاح التالي `cmt.560`) · أُضيف `m22-g3-5` إلى `M22_SUBS_I18N`.
+- [ ] 22.4 وما بعده: لم يُنشر بعد.

@@ -315,4 +315,8 @@
   - الروابط: [#summaries](https://nuf1i.github.io/pen200-notes/#summaries) · [#sum-m22](https://nuf1i.github.io/pen200-notes/#sum-m22) · [#sum-m22-gold](https://nuf1i.github.io/pen200-notes/#sum-m22-gold)
   - الكومِت: [`2229cc5`](https://github.com/Nuf1i/pen200-notes/commit/2229cc5f0a77aaece125fde53a03897d17729fbd) · i18n: 2442/2442 · تعليقات `cmt.590`–`cmt.599`
 
+- [x] **الملخصات السريعة · تحسين جوال** `#summaries` / `#sum-m22` · استبدال الجداول ببطاقات قرار وخطوات عمودية، وتحسين أوامر/نواتج/فخوخ للمسّ والشاشات الضيقة (CSS مخصّص للقسم وقابل لإعادة الاستخدام).
+  - لقطات تحقق: `/workspace/pen200-summaries-mobile/sum-m22-375-ar-*.png` · لا overflow أفقي للمستند عند 375/414/1280.
+  - الكومِت: (يُحدَّث بعد الدفع)
+
 - [ ] الوحدة 23 وما بعدها: لم تُنشر بعد.

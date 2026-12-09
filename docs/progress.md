@@ -337,4 +337,8 @@
   - المفاتيح: `sum.m17*` · `cmt.610`–`cmt.617` · المصدر: [`sources/summaries-m17.md`](./sources/summaries-m17.md)
   - الروابط: [#sum-m17](https://nuf1i.github.io/pen200-notes/#sum-m17) · [#sum-m17-gold](https://nuf1i.github.io/pen200-notes/#sum-m17-gold) · [#sum-m17-concepts](https://nuf1i.github.io/pen200-notes/#sum-m17-concepts)
   - لقطات تحقق: `/workspace/pen200-summaries-mobile/sum-m17-375-*.png` · لا overflow أفقي عند 375/414/1280 بالعربي والإنجليزي.
+- [x] **ملخص سريع للوحدة 18** `#sum-m18` · تصعيد صلاحيات لينكس، بلهجة نجدية مطابقة لملخص 17 و22. سبعة أقسام (خلاصة، مفاهيم بثلاث مجموعات، 9 شروط ذهبية، 8 خطوات تفكير، 8 أوامر، 5 فخوخ، روابط) داخل `<article class="sum-module">` بالترتيب `m16←m17←m18←m22` + رابط `m18.sum_link` آخر الوحدة + إدخال في `SUMMARIES_SUBS_I18N`.
+  - المفاتيح: `sum.m18*` · `cmt.618`–`cmt.625` · المصدر: [`sources/summaries-m18.md`](./sources/summaries-m18.md)
+  - الروابط: [#sum-m18](https://nuf1i.github.io/pen200-notes/#sum-m18) · [#sum-m18-gold](https://nuf1i.github.io/pen200-notes/#sum-m18-gold) · [#sum-m18-concepts](https://nuf1i.github.io/pen200-notes/#sum-m18-concepts)
+  - لقطات تحقق: `/workspace/pen200-summaries-mobile/sum-m18-375-*.png` · لا overflow أفقي عند 375/414/1280 بالعربي والإنجليزي.
 - [ ] الوحدة 23 وما بعدها: لم تُنشر بعد.

@@ -106,6 +106,11 @@
 - [x] **سيناريو 10 جديد** `#sc-s10` · Pivot بـ Ligolo-ng (معاينة نظيفة منفصلة عن سيناريو 9). خمسة أسئلة حكم Ligolo-أولًا: `-L` لا ينفع والحل قفزة واحدة، مسح `10.10.20.0/24` بلا proxychains، `FILES03:445` مباشرة بعد route/start مقابل شروط `sshuttle`، `JUMP04` بـ `agent.exe` مع بدائل Netsh/Plink، وجدول مطابقة يشمل Ligolo. صندوق «فخ شائع».
   - الروابط: [#sc-s10](https://nuf1i.github.io/pen200-notes/#sc-s10) · [#sc-s10-q1](https://nuf1i.github.io/pen200-notes/#sc-s10-q1) · [#sc-s10-q2](https://nuf1i.github.io/pen200-notes/#sc-s10-q2) · [#sc-s10-q3](https://nuf1i.github.io/pen200-notes/#sc-s10-q3) · [#sc-s10-q4](https://nuf1i.github.io/pen200-notes/#sc-s10-q4) · [#sc-s10-q5](https://nuf1i.github.io/pen200-notes/#sc-s10-q5)
   - الكومِت: [`070d97c`](https://github.com/Nuf1i/pen200-notes/commit/070d97c) · i18n: 1725/1725 · تعليقات `cmt.447`–`cmt.462`
+
+- [x] **سيناريو 11 جديد** `#sc-s11` · تعداد Active Directory من موطئ قدم (Module 22). سبعة أسئلة حكم: Get-NetSession الفارغ على جهاز حديث، GenericAll على قروب والتنظيف، cpassword/GPP، Loop في SharpHound، Owned فارغ في BloodHound، تأكيد AdminTo يدويًا، القروبات المتداخلة.
+  - الروابط: [#sc-s11](https://nuf1i.github.io/pen200-notes/#sc-s11) · [#sc-s11-q1](https://nuf1i.github.io/pen200-notes/#sc-s11-q1) · [#sc-s11-q2](https://nuf1i.github.io/pen200-notes/#sc-s11-q2) · [#sc-s11-q3](https://nuf1i.github.io/pen200-notes/#sc-s11-q3) · [#sc-s11-q4](https://nuf1i.github.io/pen200-notes/#sc-s11-q4) · [#sc-s11-q5](https://nuf1i.github.io/pen200-notes/#sc-s11-q5) · [#sc-s11-q6](https://nuf1i.github.io/pen200-notes/#sc-s11-q6) · [#sc-s11-q7](https://nuf1i.github.io/pen200-notes/#sc-s11-q7)
+  - الكومِت: (يُحدَّث بعد الدفع) · i18n: 2327/2327 · تعليقات `cmt.577`–`cmt.589`
+
 - i18n: 780/780 (parity ok)، التنقّل 31/31، آخر مفتاح `cmt.196`.
 
 ---

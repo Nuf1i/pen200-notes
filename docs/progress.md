@@ -258,4 +258,8 @@
   - الرابط: [#m22-g2-1](https://nuf1i.github.io/pen200-notes/#m22-g2-1)
   - المصدر: [`sources/module-22.2.1-portal.md`](./sources/module-22.2.1-portal.md) (ملخص بصياغة الوكيل)
   - مفاتيح: `m22.g2_*` (20 مفتاحًا) · تعليقات الأوامر `cmt.474`–`cmt.480` (آخر تعليق `cmt.480`) · أُضيف `m22-g2` و`m22-g2-1` إلى `M22_SUBS_I18N`.
-- [ ] 22.2.2 وما بعده: لم يُنشر بعد.
+- [x] **22.2.2 Enumerating Active Directory using PowerShell and .NET classes** — لماذا لا `Get-ADUser` (`RSAT`، أدمن)، شرط ذهبي: التعداد بـ `PowerShell` و`.NET` و`ADSI` بلا تثبيت، صيغة مسار `LDAP`، لماذا الـ `PDC` (`PdcRoleOwner`)، تفكيك الـ `DN` (القراءة من اليمين، `DC` = `Domain Component`)، والأوامر `GetCurrentDomain()` و`powershell -ep bypass` و`([adsi]'').distinguishedName` وسكربت `enumeration.ps1` مع عينات ناتج و«ركّز على»، وأمر علاقات الثقة من `nufe.app`، وأربعة تلميحات لتصحيحات الأسئلة.
+  - الرابط: [#m22-g2-2](https://nuf1i.github.io/pen200-notes/#m22-g2-2)
+  - المصدر: [`sources/module-22.2.2-portal.md`](./sources/module-22.2.2-portal.md) (ملخص بصياغة الوكيل)
+  - مفاتيح: `m22.g2_2_*` (23 مفتاحًا) · تعليقات الأوامر `cmt.481`–`cmt.485` (المفتاح التالي `cmt.486`) · أُضيف `m22-g2-2` إلى `M22_SUBS_I18N`.
+- [ ] 22.2.3 وما بعده: لم يُنشر بعد.

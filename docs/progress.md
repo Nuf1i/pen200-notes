@@ -342,3 +342,4 @@
   - الروابط: [#sum-m18](https://nuf1i.github.io/pen200-notes/#sum-m18) · [#sum-m18-gold](https://nuf1i.github.io/pen200-notes/#sum-m18-gold) · [#sum-m18-concepts](https://nuf1i.github.io/pen200-notes/#sum-m18-concepts)
   - لقطات تحقق: `/workspace/pen200-summaries-mobile/sum-m18-375-*.png` · لا overflow أفقي عند 375/414/1280 بالعربي والإنجليزي.
 - [ ] الوحدة 23 وما بعدها: لم تُنشر بعد.
+- Summary Module 19 (Port Redirection & SSH Tunneling): `#sum-m19` (7 parts, Najdi), order `16→17→18→19→22`, `cmt.626`–`cmt.633`, `m19.sum_link`, source doc `docs/sources/summaries-m19.md`, screenshots `/workspace/pen200-summaries-mobile/sum-m19-375-*.png`.

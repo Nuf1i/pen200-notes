@@ -1,9 +1,31 @@
-# Recall cards (`#cards`)
+# MCQ scenarios (`#cards`)
 
-- Study section, sibling of `#summaries` and `#scenarios`; nav entry `C` (`cards.nav_label`). Entry link also in the summaries intro (`sum.cards_link`).
-- Deck: every golden-condition card in the published summaries. No duplicated text: `CARD_DECK` lists `{id:'mNN-gN', mod, n, key:'sum.mNN_gN'}` and the UI reads `key+'a'` (front: condition), `key+'b'` (what you do), `key+'c'` (blocker / note) from `I18N[currentLang]`. AR/EN parity is covered by `scripts/check-i18n.mjs`.
-- Counts at launch: M16 `12`, M17 `10`, M18 `9`, M19 `9`, M22 `12` = `52`.
-- Adding a module: bump the count map inside `CARD_DECK` (search `Recall cards engine`) when a new summary with golden conditions is published.
-- Session: `5` cards. Order: missed (due) → due by date → unseen (shuffled) → not-yet-due. Filter chips: All / 16 / 17 / 18 / 19 / 22.
-- Storage: `localStorage['pen200-cards-v1']` = `{ "<id>": {box, due, seen, last} }`. Knew → `box+1`, due in `1/3/7/14/30` days; Missed → `box=0`, due now. Reset button clears it.
-- UI strings: `cards.*` keys in I18N (Najdi Arabic + English).
+Study section, sibling of `#summaries` and `#scenarios`. Nav entry `C` (`cards.nav_label`). Entry link also in the summaries intro (`sum.cards_link`).
+
+## Purpose
+Realistic **multiple-choice scenarios**. They test the path, the command and the next step — not memorizing. Wrong choices are tempting distractors that expose memorizing without understanding.
+
+This replaces the earlier front/back flashcard model. Do **not** rebuild flashcards (front/back, صح/غلط spaced repetition) here.
+
+## Scenario shape
+Each scenario in `QUIZ.scen` (search `MCQ scenario engine` in `index.html`):
+- `title` / `setup` bilingual (AR+EN). Setup = foothold + concrete recon in a `.cmd` sample-output block so the correct path is discoverable from evidence.
+- `q[]`: 3–5 questions, difficulty rising. Each question:
+  - `stem` bilingual — forces a path / command / next-step decision.
+  - `ch[4]` bilingual choices (A–D). Exactly one correct (`correct` index 0–3).
+  - `why` bilingual — why the right path wins.
+  - `d` map of wrong-index → bilingual one-liner explaining why that distractor fails.
+- `trap` bilingual exam-trap callout, shown after the last question.
+
+## UI / storage
+- Modes: per-scenario chips, **جلسة مخلوطة** (shuffle all questions), **أعد الغلط** (retry misses).
+- After pick: choices disable, correct highlighted green, wrong pick red; feedback panel with why + distractor note.
+- `localStorage['pen200-cards-mcq-v1']` = `{ missed: { "<qid>": true } }` only. Correct answers clear a miss.
+
+## Authoring rules
+- Ground in published module content (16/17/18/19/22) and existing `#scenarios` traps — do not invent techniques not on the site.
+- Setup must make the correct path discoverable from the given evidence.
+- Distractors must be attractive, not silly (wrong tool for hash type, Potato when Spooler stopped, PtH on Net-NTLMv2, -L when inbound blocked, kernel before enum…).
+- No real passwords (`****`). No lab exercise answer keys. No OffSec verbatim.
+- Najdi/Gulf teaching tone; ux-araby hard rules; Latin tokens in `<code>`.
+- Prefer **2–3 excellent scenarios** over a flood of mediocre ones. Add new scenarios to `QUIZ.order` + `QUIZ.scen` and a chip.

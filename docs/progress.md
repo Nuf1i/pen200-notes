@@ -333,4 +333,8 @@
   - لقطات تحقق: `/workspace/pen200-summaries-mobile/sum-m16-375-*.png`
 - [x] **فصل ملخص 16 عن ملخص 22** `#summaries` · كل ملخص داخل `<article class="sum-module">` بإطار وحدّ علوي أخضر، وبينهما فاصل `.sum-mod-sep` بخطين برتقاليين وشارة «الوحدة التالية» / «Next module» (`sum.mod_sep_lbl`). القائمة الفرعية للملخصات تميّز جذر كل وحدة بصنف `sum-sub-root`. حُدّثت المهارة `.cursor/skills/write-pen200-notes-summaries/SKILL.md` لتُبقي هذا الفصل في الملخصات القادمة.
   - لقطة تحقق: `/workspace/pen200-summaries-mobile/sum-sep-375-ar.png` · لا overflow أفقي عند 375/414/1280 بالعربي والإنجليزي.
+- [x] **ملخص سريع للوحدة 17** `#sum-m17` · تصعيد صلاحيات ويندوز، بلهجة نجدية مطابقة لملخص 22. سبعة أقسام (خلاصة، مفاهيم بثلاث مجموعات، 10 شروط ذهبية، 8 خطوات تفكير، 8 أوامر، 5 فخوخ، روابط) داخل `<article class="sum-module">` بين فاصلين (`m16←m17←m22`) + رابط `m17.sum_link` آخر الوحدة + إدخال في `SUMMARIES_SUBS_I18N`.
+  - المفاتيح: `sum.m17*` · `cmt.610`–`cmt.617` · المصدر: [`sources/summaries-m17.md`](./sources/summaries-m17.md)
+  - الروابط: [#sum-m17](https://nuf1i.github.io/pen200-notes/#sum-m17) · [#sum-m17-gold](https://nuf1i.github.io/pen200-notes/#sum-m17-gold) · [#sum-m17-concepts](https://nuf1i.github.io/pen200-notes/#sum-m17-concepts)
+  - لقطات تحقق: `/workspace/pen200-summaries-mobile/sum-m17-375-*.png` · لا overflow أفقي عند 375/414/1280 بالعربي والإنجليزي.
 - [ ] الوحدة 23 وما بعدها: لم تُنشر بعد.

@@ -114,7 +114,7 @@ const i18n = parseJsonObject(extractObjectLiteral(html, 'I18N'), 'I18N');
 if (!i18n.ar || !i18n.en) throw new Error('I18N is missing ar or en');
 reportObject('I18N', Object.keys(i18n.ar), Object.keys(i18n.en));
 
-for (const name of ['M18_SUBS_I18N', 'SCENARIOS_SUBS_I18N']) {
+for (const name of ['M18_SUBS_I18N', 'SCENARIOS_SUBS_I18N', 'SUMMARIES_SUBS_I18N']) {
   const obj = parseJsSubs(extractObjectLiteral(html, name), name);
   reportObject(name, navIds(obj.ar, name, 'ar'), navIds(obj.en, name, 'en'));
 }

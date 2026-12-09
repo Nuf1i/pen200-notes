@@ -45,3 +45,18 @@ npm install ux-araby
 5. ترتيب التدريس: الفكرة الأساسية، الشرط الذهبي، نقطة مهمة، الخطوات العملية، تلميحات الامتحان، مع خلفية «نبني الصورة» وأمثلة عملية.
 6. شغّل `node scripts/check-i18n.mjs` (لازم يخرج 0) قبل الكومِت، وادفع مباشرة على `main` بلا Pull Request، وحدّث [progress.md](./progress.md).
 7. الجودة أهم من السرعة.
+
+
+---
+
+## 3. مهارة الملخصات السريعة (write-pen200-notes-summaries)
+
+بعد اكتمال نشر وحدة على الموقع، أضف ملخص قرار سريع لها في قسم `#summaries` (بطاقة مفاهيم + شروط ذهبية + تفكير اللاب + أوامر مختارة). القسم مخصّص للجوال.
+
+المهارة الكاملة (قالب الأجزاء السبعة، أصناف الـ CSS، `SUMMARIES_SUBS_I18N`، والتحقق):
+
+- في الريبو: [`.cursor/skills/write-pen200-notes-summaries/SKILL.md`](../.cursor/skills/write-pen200-notes-summaries/SKILL.md)
+- مثال مرجعي: [#sum-m22](https://nuf1i.github.io/pen200-notes/#sum-m22)
+
+حمّل أيضاً `publish-to-pen200-notes-2` و`ux-araby` وقاعدة الـ bidi قبل الكتابة.
+

@@ -1160,7 +1160,7 @@ Administrator:500:aad3b...:5f4dcc3b5aa765d61d8327deb882cf99:::</code></pre></div
 <p data-i18n="m17.hp_cycle" data-i18n-html="1"><strong>عقلية دورية:</strong> كل انتقال إلى مستخدم جديد يعني صلاحيات ملفات مختلفة، فإعادة بحث المعلومات الحساسة تبدأ من جديد بعد كل <code>pivot</code>. هذا ينطبق على الاختبار كله، لا على هذا القسم فقط.</p>
 <p data-i18n="m17.hp_reuse" data-i18n-html="1"><strong>إعادة الاستخدام:</strong> جرّب أي باسورد تجده على كل المستخدمين والخدمات. إعادة استخدام كلمات المرور شائعة، وكثيرًا ما تفتح أبوابًا لم تتوقعها.</p>
 <h3 data-i18n="m17.hp_extras_t" data-i18n-html="1">إضافات · تقنيات إضافية</h3>
-<h3 data-i18n="m17.h3_cmdkey"><code>cmdkey</code> / <code>Credential Manager</code></h3>
+<h3 data-i18n="m17.h3_cmdkey" data-i18n-html="1"><code>cmdkey</code> / <code>Credential Manager</code></h3>
 <div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">cmdkey</span> <span class="tok-flag">/list</span>        <span class="tok-cmt" data-i18n="cmt.19"># بيانات محفوظة؟</span>
 <span class="tok-cmt" data-i18n="cmt.20"># استخدمها بلا معرفة الباسورد:</span>
 <span class="tok-cmd">runas</span> <span class="tok-flag">/savecred</span> <span class="tok-flag">/user:</span>ADMIN <span class="tok-str">"C:\Users\Public\rev.exe"</span></code></pre></div>
@@ -1170,7 +1170,7 @@ Administrator:500:aad3b...:5f4dcc3b5aa765d61d8327deb882cf99:::</code></pre></div
 <p data-i18n="m17.el102" data-i18n-html="1"><code>DefaultPassword</code> يظهر أحيانًا كنص واضح (<code>plaintext</code>):</p>
 <div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">reg</span> query <span class="tok-str">"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon"</span> <span class="tok-flag">/v</span> DefaultPassword
 <span class="tok-cmd">reg</span> query <span class="tok-str">"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon"</span> <span class="tok-flag">/v</span> DefaultUserName</code></pre></div>
-<h3 data-i18n="m17.h3_unattend"><code>Unattend</code> / <code>Sysprep</code></h3>
+<h3 data-i18n="m17.h3_unattend" data-i18n-html="1"><code>Unattend</code> / <code>Sysprep</code></h3>
 <p data-i18n="m17.el103" data-i18n-html="1">باسورد التثبيت قد يكون <code>base64</code> داخل الملفات:</p>
 <div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code>C:\Windows\Panther\Unattend.xml
 C:\Windows\Panther\Autounattend.xml
@@ -1183,7 +1183,7 @@ C:\Windows\System32\sysprep\sysprep.inf
 <h3 id="m17-1-4" data-i18n="m17.s114" data-i18n-html="1">17.1.4 · منجم المعلومات: PowerShell</h3>
 <p data-i18n="m17.gold_intro" data-i18n-html="1">تاريخ أوامر <code>PowerShell</code> منجم: كثيرًا ما يحتوي باسوردات أو مسارات حسّاسة كُتبت بالخطأ.</p>
 <div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">type</span> %APPDATA%\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt</code></pre></div>
-<h3 data-i18n="m17.gold_h3_log">تسجيل <code>PowerShell</code> · آليتان</h3>
+<h3 data-i18n="m17.gold_h3_log" data-i18n-html="1">تسجيل <code>PowerShell</code> · آليتان</h3>
 <p data-i18n="m17.gold_log_p" data-i18n-html="1"><strong>الفكرة الأساسية:</strong> المدافعون صاروا يسجّلون أكثر.</p>
 <ul>
 <li data-i18n="m17.gold_log_li1" data-i18n-html="1"></li>
@@ -1196,7 +1196,7 @@ C:\Windows\System32\sysprep\sysprep.inf
 (<span class="tok-cmd">Get-PSReadlineOption</span>).HistorySavePath       <span class="tok-cmt" data-i18n="cmt.223"># مسار ملف سجل PSReadline</span>
 <span class="tok-cmd">type</span> C:\Users\dave\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadLine\ConsoleHost_history.txt   <span class="tok-cmt" data-i18n="cmt.224"># اقرأ محتوى الملف</span></code></pre></div>
 <div class="box tip" data-i18n="m17.gold_hist_box" data-i18n-html="1"></div>
-<h3 data-i18n="m17.gold_h3_ex">مثال عملي · ماذا يكشف السجل والـ <code>transcript</code></h3>
+<h3 data-i18n="m17.gold_h3_ex" data-i18n-html="1">مثال عملي · ماذا يكشف السجل والـ <code>transcript</code></h3>
 <p data-i18n="m17.gold_ex_p" data-i18n-html="1"></p>
 <div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">$PSVersionTable</span>
 <span class="tok-cmd">Set-Secret</span> <span class="tok-flag">-Name</span> <span class="tok-str">"Server02 Admin PW"</span> <span class="tok-flag">-Secret</span> <span class="tok-str">"paperEarMonitor33@"</span> <span class="tok-flag">-Vault</span> pwmanager   <span class="tok-cmt" data-i18n="cmt.225"># باسورد مكتوب بالخطأ في السجل</span>

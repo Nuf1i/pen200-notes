@@ -169,6 +169,30 @@
     }
   }
 
+
+  /* Mobile-first row cards: replace wide module tables (no horizontal scroll) */
+  .m-cards{display:flex;flex-direction:column;gap:10px;margin:14px 0 22px;max-width:100%;min-width:0}
+  .m-card{
+    border:1px solid var(--border);border-radius:12px;background:var(--panel);
+    padding:12px 14px;border-inline-start:4px solid var(--accent);
+    box-shadow:0 1px 0 rgba(0,0,0,.15);min-width:0;
+    overflow-wrap:anywhere;word-wrap:break-word;
+  }
+  .m-card-row{margin:0 0 10px;min-width:0}
+  .m-card-row:last-child{margin-bottom:0}
+  .m-card-lbl{
+    display:block;font-family:var(--mono);font-size:.72rem;font-weight:700;
+    letter-spacing:.3px;text-transform:uppercase;color:var(--accent);margin-bottom:3px;
+  }
+  .m-card-body{font-size:.98rem;line-height:1.7;min-width:0}
+  .m-card-body code{unicode-bidi:isolate;white-space:normal;word-break:break-word;overflow-wrap:anywhere}
+  .m-card-key .m-card-body{font-weight:700;font-size:1.02rem}
+  @media (min-width:900px){
+    .m-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  }
+  /* long unbroken inline code (paths, .NET type names) must wrap on phones */
+  .content p code,.content li code,.content .box code,.content h3 code{overflow-wrap:anywhere}
+
   /* key-term pill */
   .pill{display:inline-block;font-family:var(--mono);font-size:.78rem;background:var(--bg2);
     border:1px solid var(--border);border-radius:20px;padding:2px 10px;margin:2px;color:var(--link)}
@@ -972,33 +996,78 @@ Administrator:500:aad3b...:5f4dcc3b5aa765d61d8327deb882cf99:::</code></pre></div
 <div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code>S-1-5-21-1336799502-1441772794-948155058-1001   <span class="tok-cmt" data-i18n="cmt.197"># S · R=1 · X=5 (NT Authority) · معرّف الجهاز · RID=1001</span></code></pre></div>
 <p data-i18n="m17.f1_sid_rid" data-i18n-html="1">الـ RID هنا <code>1001</code>. يبدأ الـ RID من <code>1000</code> لأغلب الكيانات، إذن هذا <strong>ثاني مستخدم محلي</strong> أُنشئ على الجهاز (الأول <code>1000</code>). وأي RID أقل من <code>1000</code> يدل على <strong>well-known SID</strong>، أي كيان عام أو مدمج.</p>
 <p data-i18n="m17.f1_wk_p" data-i18n-html="1">أشهر الـ <strong>well-known SIDs</strong>:</p>
-<div class="tablewrap"><table>
-<thead><tr><th>SID</th><th data-i18n="m17.f1_wk_th" data-i18n-html="1">الكيان (principal)</th></tr></thead>
-<tbody>
-<tr><td><code>S-1-0-0</code></td><td>Nobody</td></tr>
-<tr><td><code>S-1-1-0</code></td><td>Everybody</td></tr>
-<tr><td><code>S-1-5-11</code></td><td>Authenticated Users</td></tr>
-<tr><td><code>S-1-5-18</code></td><td>Local System</td></tr>
-<tr><td><code>S-1-5-&lt;domain identifier&gt;-500</code></td><td>Administrator</td></tr>
-</tbody>
-</table></div>
+<div class="m-cards" role="list">
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl">SID</span><div class="m-card-body"><code>S-1-0-0</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_wk_th" data-i18n-html="1">الكيان (principal)</span><div class="m-card-body">Nobody</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl">SID</span><div class="m-card-body"><code>S-1-1-0</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_wk_th" data-i18n-html="1">الكيان (principal)</span><div class="m-card-body">Everybody</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl">SID</span><div class="m-card-body"><code>S-1-5-11</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_wk_th" data-i18n-html="1">الكيان (principal)</span><div class="m-card-body">Authenticated Users</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl">SID</span><div class="m-card-body"><code>S-1-5-18</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_wk_th" data-i18n-html="1">الكيان (principal)</span><div class="m-card-body">Local System</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl">SID</span><div class="m-card-body"><code>S-1-5-&lt;domain identifier&gt;-500</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_wk_th" data-i18n-html="1">الكيان (principal)</span><div class="m-card-body">Administrator</div></div>
+</article>
+</div>
 <p id="m17-1-1-rids" data-i18n="m17.f1_exam_t" data-i18n-html="1"><strong>ما يهمك من الأرقام في الاختبار (SIDs &amp; RIDs that matter)</strong></p>
 <div class="box warn" data-i18n="m17.f1_exam_warn" data-i18n-html="1"><span class="tag">تنبيه</span> <code>S-1-5-18</code> هو <strong>Local System</strong> (<code>NT AUTHORITY\SYSTEM</code>)، <strong>ليس</strong> أدمن محلي، وهو أعلى من الأدمن. الأرقام ثابتة من Microsoft (well-known)، وليست ترتيبًا. <code>Administrator</code> = SID الجهاز أو الدومين + RID <code>500</code>، حتى لو تغيّر اسم الحساب.</div>
 <p data-i18n="m17.f1_exam_tbl_p" data-i18n-html="1">احفظ هذا الجدول؛ يختصر ما تبحث عنه في اللاب والامتحان:</p>
-<div class="tablewrap"><table>
-<thead><tr><th data-i18n="m17.f1_exam_th1" data-i18n-html="1">الرقم</th><th data-i18n="m17.f1_exam_th2" data-i18n-html="1">الكيان</th><th data-i18n="m17.f1_exam_th3" data-i18n-html="1">ليش يهمك</th></tr></thead>
-<tbody>
-<tr><td><code>500</code></td><td><code>Administrator</code></td><td data-i18n="m17.f1_exam_r500" data-i18n-html="1">أدمن مدمج؛ هدف PtH؛ يتجاوز remote UAC على الشبكة</td></tr>
-<tr><td><code>501</code></td><td><code>Guest</code></td><td data-i18n="m17.f1_exam_r501" data-i18n-html="1">ضيف مدمج؛ غالبًا معطّل، لكن RID ثابت للتعرّف</td></tr>
-<tr><td><code>502</code></td><td><code>krbtgt</code></td><td data-i18n="m17.f1_exam_r502" data-i18n-html="1">دومين فقط؛ هاشه أساس Golden Ticket</td></tr>
-<tr><td><code>512</code></td><td><code>Domain Admins</code></td><td data-i18n="m17.f1_exam_r512" data-i18n-html="1">مجموعة أدمن الدومين</td></tr>
-<tr><td><code>519</code></td><td><code>Enterprise Admins</code></td><td data-i18n="m17.f1_exam_r519" data-i18n-html="1">أعلى صلاحية عبر الـ forest</td></tr>
-<tr><td><code>S-1-5-32-544</code></td><td><code>BUILTIN\Administrators</code></td><td data-i18n="m17.f1_exam_r544" data-i18n-html="1">مجموعة الأدمن المحليين؛ إن كنت فيها فأنت أدمن محلي</td></tr>
-<tr><td><code>S-1-16-12288</code></td><td>High Mandatory Level</td><td data-i18n="m17.f1_exam_r12288" data-i18n-html="1">في <code>whoami /groups</code> = شِل مرفوع (elevated)</td></tr>
-<tr><td><code>S-1-16-8192</code></td><td>Medium Mandatory Level</td><td data-i18n="m17.f1_exam_r8192" data-i18n-html="1">أدمن لكن مفلتر بـ UAC (غير elevated)</td></tr>
-<tr><td><code>1000+</code></td><td data-i18n="m17.f1_exam_r1000e" data-i18n-html="1">مستخدمون/مجموعات مُنشأة</td><td data-i18n="m17.f1_exam_r1000" data-i18n-html="1">الأهداف الحقيقية بعد الحسابات المدمجة</td></tr>
-</tbody>
-</table></div>
+<div class="m-cards" role="list">
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_exam_th1" data-i18n-html="1">الرقم</span><div class="m-card-body"><code>500</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th2" data-i18n-html="1">الكيان</span><div class="m-card-body"><code>Administrator</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th3" data-i18n-html="1">ليش يهمك</span><div class="m-card-body" data-i18n="m17.f1_exam_r500" data-i18n-html="1">أدمن مدمج؛ هدف PtH؛ يتجاوز remote UAC على الشبكة</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_exam_th1" data-i18n-html="1">الرقم</span><div class="m-card-body"><code>501</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th2" data-i18n-html="1">الكيان</span><div class="m-card-body"><code>Guest</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th3" data-i18n-html="1">ليش يهمك</span><div class="m-card-body" data-i18n="m17.f1_exam_r501" data-i18n-html="1">ضيف مدمج؛ غالبًا معطّل، لكن RID ثابت للتعرّف</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_exam_th1" data-i18n-html="1">الرقم</span><div class="m-card-body"><code>502</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th2" data-i18n-html="1">الكيان</span><div class="m-card-body"><code>krbtgt</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th3" data-i18n-html="1">ليش يهمك</span><div class="m-card-body" data-i18n="m17.f1_exam_r502" data-i18n-html="1">دومين فقط؛ هاشه أساس Golden Ticket</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_exam_th1" data-i18n-html="1">الرقم</span><div class="m-card-body"><code>512</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th2" data-i18n-html="1">الكيان</span><div class="m-card-body"><code>Domain Admins</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th3" data-i18n-html="1">ليش يهمك</span><div class="m-card-body" data-i18n="m17.f1_exam_r512" data-i18n-html="1">مجموعة أدمن الدومين</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_exam_th1" data-i18n-html="1">الرقم</span><div class="m-card-body"><code>519</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th2" data-i18n-html="1">الكيان</span><div class="m-card-body"><code>Enterprise Admins</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th3" data-i18n-html="1">ليش يهمك</span><div class="m-card-body" data-i18n="m17.f1_exam_r519" data-i18n-html="1">أعلى صلاحية عبر الـ forest</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_exam_th1" data-i18n-html="1">الرقم</span><div class="m-card-body"><code>S-1-5-32-544</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th2" data-i18n-html="1">الكيان</span><div class="m-card-body"><code>BUILTIN\Administrators</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th3" data-i18n-html="1">ليش يهمك</span><div class="m-card-body" data-i18n="m17.f1_exam_r544" data-i18n-html="1">مجموعة الأدمن المحليين؛ إن كنت فيها فأنت أدمن محلي</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_exam_th1" data-i18n-html="1">الرقم</span><div class="m-card-body"><code>S-1-16-12288</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th2" data-i18n-html="1">الكيان</span><div class="m-card-body">High Mandatory Level</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th3" data-i18n-html="1">ليش يهمك</span><div class="m-card-body" data-i18n="m17.f1_exam_r12288" data-i18n-html="1">في <code>whoami /groups</code> = شِل مرفوع (elevated)</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_exam_th1" data-i18n-html="1">الرقم</span><div class="m-card-body"><code>S-1-16-8192</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th2" data-i18n-html="1">الكيان</span><div class="m-card-body">Medium Mandatory Level</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th3" data-i18n-html="1">ليش يهمك</span><div class="m-card-body" data-i18n="m17.f1_exam_r8192" data-i18n-html="1">أدمن لكن مفلتر بـ UAC (غير elevated)</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_exam_th1" data-i18n-html="1">الرقم</span><div class="m-card-body"><code>1000+</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th2" data-i18n-html="1">الكيان</span><div class="m-card-body" data-i18n="m17.f1_exam_r1000e" data-i18n-html="1">مستخدمون/مجموعات مُنشأة</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_exam_th3" data-i18n-html="1">ليش يهمك</span><div class="m-card-body" data-i18n="m17.f1_exam_r1000" data-i18n-html="1">الأهداف الحقيقية بعد الحسابات المدمجة</div></div>
+</article>
+</div>
 <p data-i18n="m17.f1_exam_cmds" data-i18n-html="1"><strong>الخطوات العملية · أوامر تُظهر المهم فقط:</strong></p>
 <div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">whoami</span> <span class="tok-flag">/groups</span> <span class="tok-flag">|</span> <span class="tok-cmd">findstr</span> <span class="tok-flag">/i</span> <span class="tok-str">"S-1-5-32-544 S-1-16"</span>   <span class="tok-cmt" data-i18n="cmt.463"># أدمن محلي؟ ومستوى السلامة High أم Medium؟</span>
 <span class="tok-cmd">whoami</span> <span class="tok-flag">/user</span>   <span class="tok-cmt" data-i18n="cmt.464"># SIDك الكامل؛ انظر الـ RID في نهايته</span></code></pre></div>
@@ -1021,16 +1090,28 @@ Administrator:500:aad3b...:5f4dcc3b5aa765d61d8327deb882cf99:::</code></pre></div
 <p data-i18n="m17.f1_mic_t" data-i18n-html="1"><strong>3 · Mandatory Integrity Control (MIC)</strong></p>
 <p data-i18n="m17.f1_mic_p" data-i18n-html="1">يقيّد الـ MIC الوصول حسب <strong>مستوى النزاهة (integrity level)</strong>. العملية الأدنى نزاهةً لا تعدّل عملية أعلى منها، والمستخدم الأدنى نزاهةً لا يعدّل كائنًا أعلى منه حتى لو امتلك الصلاحيات الكافية. ترث العمليات والكائنات مستوى نزاهة من أنشأها، والاستثناء الملف التنفيذي منخفض النزاهة: كل عملية يشغّلها ترث مستواه المنخفض.</p>
 <p data-i18n="m17.f1_mic_lv" data-i18n-html="1">خمسة مستويات منذ Windows Vista، من الأعلى إلى الأدنى:</p>
-<div class="tablewrap"><table>
-<thead><tr><th data-i18n="m17.f1_mic_th1" data-i18n-html="1">المستوى</th><th data-i18n="m17.f1_mic_th2" data-i18n-html="1">ما يعمل عليه</th></tr></thead>
-<tbody>
-<tr><td>System</td><td data-i18n="m17.f1_mic_c1" data-i18n-html="1">عمليات النظام الموثوقة في وضع المستخدم (user mode)، مثل Winlogon وLSASS</td></tr>
-<tr><td>High</td><td data-i18n="m17.f1_mic_c2" data-i18n-html="1">العمليات المرفوعة بصلاحيات الأدمن (elevated)</td></tr>
-<tr><td>Medium</td><td data-i18n="m17.f1_mic_c3" data-i18n-html="1">عمليات المستخدم العادي، وهو <strong>المستوى الافتراضي</strong></td></tr>
-<tr><td>Low</td><td data-i18n="m17.f1_mic_c4" data-i18n-html="1">العمليات المعزولة أو المقيّدة (sandboxed)، مثل المتصفحات</td></tr>
-<tr><td>Untrusted</td><td data-i18n="m17.f1_mic_c5" data-i18n-html="1">نادر ومقيّد جدًا، للعمليات القادمة من مصادر غير موثّقة</td></tr>
-</tbody>
-</table></div>
+<div class="m-cards" role="list">
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_mic_th1" data-i18n-html="1">المستوى</span><div class="m-card-body">System</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_mic_th2" data-i18n-html="1">ما يعمل عليه</span><div class="m-card-body" data-i18n="m17.f1_mic_c1" data-i18n-html="1">عمليات النظام الموثوقة في وضع المستخدم (user mode)، مثل Winlogon وLSASS</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_mic_th1" data-i18n-html="1">المستوى</span><div class="m-card-body">High</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_mic_th2" data-i18n-html="1">ما يعمل عليه</span><div class="m-card-body" data-i18n="m17.f1_mic_c2" data-i18n-html="1">العمليات المرفوعة بصلاحيات الأدمن (elevated)</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_mic_th1" data-i18n-html="1">المستوى</span><div class="m-card-body">Medium</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_mic_th2" data-i18n-html="1">ما يعمل عليه</span><div class="m-card-body" data-i18n="m17.f1_mic_c3" data-i18n-html="1">عمليات المستخدم العادي، وهو <strong>المستوى الافتراضي</strong></div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_mic_th1" data-i18n-html="1">المستوى</span><div class="m-card-body">Low</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_mic_th2" data-i18n-html="1">ما يعمل عليه</span><div class="m-card-body" data-i18n="m17.f1_mic_c4" data-i18n-html="1">العمليات المعزولة أو المقيّدة (sandboxed)، مثل المتصفحات</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.f1_mic_th1" data-i18n-html="1">المستوى</span><div class="m-card-body">Untrusted</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.f1_mic_th2" data-i18n-html="1">ما يعمل عليه</span><div class="m-card-body" data-i18n="m17.f1_mic_c5" data-i18n-html="1">نادر ومقيّد جدًا، للعمليات القادمة من مصادر غير موثّقة</div></div>
+</article>
+</div>
 <p data-i18n="m17.f1_mic_chk" data-i18n-html="1"><strong>كيف تتحقق:</strong> مستوى نزاهة المستخدم بـ <code>whoami /groups</code>، ومستوى نزاهة الملفات بـ <code>icacls</code>، ومستوى العمليات بأداة Process Explorer.</p>
 <div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">whoami</span> <span class="tok-flag">/groups</span>          <span class="tok-cmt" data-i18n="cmt.198"># مستوى نزاهة المستخدم الحالي</span>
 <span class="tok-cmd">icacls</span> <span class="tok-var">&lt;path&gt;</span>           <span class="tok-cmt" data-i18n="cmt.199"># مستوى نزاهة الملف ضمن صلاحياته</span></code></pre></div>
@@ -1047,18 +1128,43 @@ Administrator:500:aad3b...:5f4dcc3b5aa765d61d8327deb882cf99:::</code></pre></div
 <p data-i18n="m17.el63" data-i18n-html="1">عائلة Potato تعمل إذا كانت <code>SeImpersonatePrivilege</code> أو <code>SeAssignPrimaryTokenPrivilege</code> مفعّلة. الفكرة: سرقة أو انتحال توكن SYSTEM.</p>
 <div class="box tip" data-i18n="m17.box64" data-i18n-html="1"><span class="tag">مرجع الـbuild</span>
 <code>9600</code> = 2012R2 · <code>14393</code> = Server 2016 · <code>17763</code> = Server 2019</div>
-<div class="tablewrap"><table>
-<thead><tr><th data-i18n="m17.cell65" data-i18n-html="1">الأداة</th><th data-i18n="m17.cell66" data-i18n-html="1">الشرط</th><th data-i18n="m17.cell67" data-i18n-html="1">العلم</th></tr></thead>
-<tbody>
-<tr><td><code>PrintSpoofer</code></td><td data-i18n="m17.cell68" data-i18n-html="1">build ≥ 14393 + spooler شغّال</td><td><code>-c</code></td></tr>
-<tr><td><code>GodPotato</code></td><td>build ≥ 9600 + .NET 4.8</td><td><code>-cmd</code></td></tr>
-<tr><td><code>JuicyPotato</code></td><td>build &lt; 17763</td><td><code>-p</code></td></tr>
-<tr><td><code>RoguePotato</code></td><td data-i18n="m17.cell69" data-i18n-html="1">build ≥ 17763 (يحتاج socat على 135)</td><td><code>-e</code></td></tr>
-<tr><td><code>SweetPotato</code></td><td data-i18n="m17.cell70" data-i18n-html="1">أي نسخة (تقنية تلقائية)</td><td><code>-p</code></td></tr>
-<tr><td><code>EfsPotato</code></td><td data-i18n="m17.cell71" data-i18n-html="1">build ≥ 17763 (عمليًا من 2016+)</td><td>positional</td></tr>
-<tr><td><code>HotPotato</code></td><td data-i18n="m17.cell72" data-i18n-html="1">قديم &lt; 2016</td><td><code>-cmd</code></td></tr>
-</tbody>
-</table></div>
+<div class="m-cards" role="list">
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell65" data-i18n-html="1">الأداة</span><div class="m-card-body"><code>PrintSpoofer</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell66" data-i18n-html="1">الشرط</span><div class="m-card-body" data-i18n="m17.cell68" data-i18n-html="1">build ≥ 14393 + spooler شغّال</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell67" data-i18n-html="1">العلم</span><div class="m-card-body"><code>-c</code></div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell65" data-i18n-html="1">الأداة</span><div class="m-card-body"><code>GodPotato</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell66" data-i18n-html="1">الشرط</span><div class="m-card-body">build ≥ 9600 + .NET 4.8</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell67" data-i18n-html="1">العلم</span><div class="m-card-body"><code>-cmd</code></div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell65" data-i18n-html="1">الأداة</span><div class="m-card-body"><code>JuicyPotato</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell66" data-i18n-html="1">الشرط</span><div class="m-card-body">build &lt; 17763</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell67" data-i18n-html="1">العلم</span><div class="m-card-body"><code>-p</code></div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell65" data-i18n-html="1">الأداة</span><div class="m-card-body"><code>RoguePotato</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell66" data-i18n-html="1">الشرط</span><div class="m-card-body" data-i18n="m17.cell69" data-i18n-html="1">build ≥ 17763 (يحتاج socat على 135)</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell67" data-i18n-html="1">العلم</span><div class="m-card-body"><code>-e</code></div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell65" data-i18n-html="1">الأداة</span><div class="m-card-body"><code>SweetPotato</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell66" data-i18n-html="1">الشرط</span><div class="m-card-body" data-i18n="m17.cell70" data-i18n-html="1">أي نسخة (تقنية تلقائية)</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell67" data-i18n-html="1">العلم</span><div class="m-card-body"><code>-p</code></div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell65" data-i18n-html="1">الأداة</span><div class="m-card-body"><code>EfsPotato</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell66" data-i18n-html="1">الشرط</span><div class="m-card-body" data-i18n="m17.cell71" data-i18n-html="1">build ≥ 17763 (عمليًا من 2016+)</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell67" data-i18n-html="1">العلم</span><div class="m-card-body">positional</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell65" data-i18n-html="1">الأداة</span><div class="m-card-body"><code>HotPotato</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell66" data-i18n-html="1">الشرط</span><div class="m-card-body" data-i18n="m17.cell72" data-i18n-html="1">قديم &lt; 2016</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell67" data-i18n-html="1">العلم</span><div class="m-card-body"><code>-cmd</code></div></div>
+</article>
+</div>
 <h3 data-i18n="m17.el73" data-i18n-html="1">قرار Server 2019 / 2022 (build ≥ 17763)</h3>
 <ol>
 <li data-i18n="m17.li74" data-i18n-html="1"><strong>PrintSpoofer أولًا</strong> إذا كانت خدمة Print Spooler شغّالة — أنظف وأسرع.</li>
@@ -1115,15 +1221,24 @@ Administrator:500:aad3b...:5f4dcc3b5aa765d61d8327deb882cf99:::</code></pre></div
 <li data-i18n="m17.sa_users_li3" data-i18n-html="1"><code>Administrator</code> المدمج معطّل هنا، فلا تبنِ خطتك عليه وانظر إلى بقية أعضاء <code>Administrators</code>.</li>
 </ul>
 <p data-i18n="m17.sa_grp" data-i18n-html="1">المجموعات غير القياسية في المثال: <code>adminteam</code> (وصفها: أدمن لكل أجهزة الطابق الثاني) و<code>BackupUsers</code> و<code>helpdesk</code>. أما المجموعات المدمجة فافحص هذه دائمًا:</p>
-<div class="tablewrap"><table>
-<thead><tr><th data-i18n="m17.sa_grp_th1" data-i18n-html="1">المجموعة</th><th data-i18n="m17.sa_grp_th2" data-i18n-html="1">لماذا تهمّك</th></tr></thead>
-<tbody>
-<tr><td><code>Administrators</code></td><td data-i18n="m17.sa_grp_c1" data-i18n-html="1">تحكّم كامل بالجهاز</td></tr>
-<tr><td><code>Backup Operators</code></td><td data-i18n="m17.sa_grp_c2" data-i18n-html="1">نسخ <strong>كل</strong> الملفات واستعادتها حتى دون صلاحيات عليها</td></tr>
-<tr><td><code>Remote Desktop Users</code></td><td data-i18n="m17.sa_grp_c3" data-i18n-html="1">الدخول عبر <code>RDP</code></td></tr>
-<tr><td><code>Remote Management Users</code></td><td data-i18n="m17.sa_grp_c4" data-i18n-html="1">الدخول عبر <code>WinRM</code></td></tr>
-</tbody>
-</table></div>
+<div class="m-cards" role="list">
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.sa_grp_th1" data-i18n-html="1">المجموعة</span><div class="m-card-body"><code>Administrators</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.sa_grp_th2" data-i18n-html="1">لماذا تهمّك</span><div class="m-card-body" data-i18n="m17.sa_grp_c1" data-i18n-html="1">تحكّم كامل بالجهاز</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.sa_grp_th1" data-i18n-html="1">المجموعة</span><div class="m-card-body"><code>Backup Operators</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.sa_grp_th2" data-i18n-html="1">لماذا تهمّك</span><div class="m-card-body" data-i18n="m17.sa_grp_c2" data-i18n-html="1">نسخ <strong>كل</strong> الملفات واستعادتها حتى دون صلاحيات عليها</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.sa_grp_th1" data-i18n-html="1">المجموعة</span><div class="m-card-body"><code>Remote Desktop Users</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.sa_grp_th2" data-i18n-html="1">لماذا تهمّك</span><div class="m-card-body" data-i18n="m17.sa_grp_c3" data-i18n-html="1">الدخول عبر <code>RDP</code></div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.sa_grp_th1" data-i18n-html="1">المجموعة</span><div class="m-card-body"><code>Remote Management Users</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.sa_grp_th2" data-i18n-html="1">لماذا تهمّك</span><div class="m-card-body" data-i18n="m17.sa_grp_c4" data-i18n-html="1">الدخول عبر <code>WinRM</code></div></div>
+</article>
+</div>
 <div class="box tip" data-i18n="m17.sa_bo_tip" data-i18n-html="1"><span class="tag">نقطة مهمة</span> لا تخلط بين <code>Backup Operators</code> المدمجة ومجموعة مخصّصة مثل <code>BackupUsers</code>. الأولى تمنح أعضاءها نسخ كل الملفات واستعادتها حتى بلا صلاحيات عليها، أما المخصّصة فلا تملك إلا ما منحها الأدمن. اقرأ الاسم بدقة قبل أن تبني عليه.</div>
 <p data-i18n="m17.sa_members" data-i18n-html="1">النتيجة: <code>adminteam</code> لا تضم إلا <code>daveadmin</code>، وأعضاء <code>Administrators</code> هم <code>Administrator</code> و<code>daveadmin</code> و<code>backupadmin</code> و<code>offsec</code>. وبما أن <code>adminteam</code> ليست ضمن <code>Administrators</code> المحلية، فصلاحياتها على أجهزة الطابق الثاني لا تفيدنا على هذا الجهاز حاليًا. ومعرفة من يملك <code>RDP</code> مهمة لأنها تعني وصولًا بواجهة رسومية (<code>GUI</code>).</p>
 <p data-i18n="m17.sa_os_t" data-i18n-html="1"><strong>3 · النظام والمعمارية</strong></p>
@@ -1132,14 +1247,20 @@ Administrator:500:aad3b...:5f4dcc3b5aa765d61d8327deb882cf99:::</code></pre></div
 <p data-i18n="m17.sa_net" data-i18n-html="1">الهدف: الواجهات والمسارات والاتصالات النشطة، لتحديد أجهزة قد يقودك اختراقها إلى أبعد. يعطيك <code>ipconfig /all</code> أعلاه الواجهات (في المثال <code>IP</code> ثابت <code>192.168.50.220/24</code>، والبوابة <code>.254</code>، و<code>DNS</code> <code>8.8.8.8</code>). أكمل بجدول التوجيه والاتصالات:</p>
 <div class="cmd"><button class="copy" data-i18n="ui.copy">نسخ</button><pre><code><span class="tok-cmd">route</span> print        <span class="tok-cmt" data-i18n="cmt.209"># جدول التوجيه: البوابة الافتراضية والشبكات المتصلة</span>
 <span class="tok-cmd">netstat</span> <span class="tok-flag">-ano</span>       <span class="tok-cmt" data-i18n="cmt.210"># الاتصالات النشطة والمنافذ المستمعة مع الـ PID</span></code></pre></div>
-<div class="tablewrap"><table>
-<thead><tr><th data-i18n="m17.sa_ns_th1" data-i18n-html="1">الخيار</th><th data-i18n="m17.sa_ns_th2" data-i18n-html="1">وظيفته</th></tr></thead>
-<tbody>
-<tr><td><code>-a</code></td><td data-i18n="m17.sa_ns_c1" data-i18n-html="1">كل اتصالات <code>TCP</code> النشطة، ومنافذ <code>TCP</code> و<code>UDP</code> المستمعة</td></tr>
-<tr><td><code>-n</code></td><td data-i18n="m17.sa_ns_c2" data-i18n-html="1">لا تحليل للأسماء: عناوين وأرقام منافذ فقط</td></tr>
-<tr><td><code>-o</code></td><td data-i18n="m17.sa_ns_c3" data-i18n-html="1">يعرض الـ <code>PID</code> الذي يملك كل اتصال</td></tr>
-</tbody>
-</table></div>
+<div class="m-cards" role="list">
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.sa_ns_th1" data-i18n-html="1">الخيار</span><div class="m-card-body"><code>-a</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.sa_ns_th2" data-i18n-html="1">وظيفته</span><div class="m-card-body" data-i18n="m17.sa_ns_c1" data-i18n-html="1">كل اتصالات <code>TCP</code> النشطة، ومنافذ <code>TCP</code> و<code>UDP</code> المستمعة</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.sa_ns_th1" data-i18n-html="1">الخيار</span><div class="m-card-body"><code>-n</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.sa_ns_th2" data-i18n-html="1">وظيفته</span><div class="m-card-body" data-i18n="m17.sa_ns_c2" data-i18n-html="1">لا تحليل للأسماء: عناوين وأرقام منافذ فقط</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.sa_ns_th1" data-i18n-html="1">الخيار</span><div class="m-card-body"><code>-o</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.sa_ns_th2" data-i18n-html="1">وظيفته</span><div class="m-card-body" data-i18n="m17.sa_ns_c3" data-i18n-html="1">يعرض الـ <code>PID</code> الذي يملك كل اتصال</div></div>
+</article>
+</div>
 <p data-i18n="m17.sa_ns_read" data-i18n-html="1"><strong>مثال عملي · قراءة الناتج:</strong></p>
 <ul>
 <li data-i18n="m17.sa_ns_li1" data-i18n-html="1"><code>80</code> و<code>443</code> تستمع: خادم ويب.</li>
@@ -1266,16 +1387,28 @@ C:\Windows\System32\sysprep\sysprep.inf
 <p data-i18n="m17.auto_cover_p" data-i18n-html="1">يغطي التقرير معلومات النظام، والمستخدمين ومجموعاتهم (قائمة سهلة لكل مستخدم)، والعمليات، والخدمات، والمهام المجدولة، والشبكة، والتطبيقات المثبّتة، وملفات قد تحوي كلمات مرور.</p>
 <h3 data-i18n="m17.auto_h3_colors" data-i18n-html="1">دليل ألوان <code>winPEAS</code></h3>
 <p data-i18n="m17.auto_colors_p" data-i18n-html="1">يلوّن <code>winPEAS</code> مخرجاته ليسهل المسح السريع:</p>
-<div class="tablewrap"><table>
-<thead><tr><th data-i18n="m17.auto_col_th1" data-i18n-html="1">اللون</th><th data-i18n="m17.auto_col_th2" data-i18n-html="1">المعنى</th></tr></thead>
-<tbody>
-<tr><td data-i18n="m17.auto_col_n1" data-i18n-html="1"><span style="color:#e5534b">أحمر (<code>Red</code>)</span></td><td data-i18n="m17.auto_col_c1" data-i18n-html="1">صلاحية خاصة على كائن، أو إعداد خاطئ (<code>misconfiguration</code>)</td></tr>
-<tr><td data-i18n="m17.auto_col_n2" data-i18n-html="1"><span style="color:#57ab5a">أخضر (<code>Green</code>)</span></td><td data-i18n="m17.auto_col_c2" data-i18n-html="1">حماية مفعّلة أو إعداد سليم</td></tr>
-<tr><td data-i18n="m17.auto_col_n3" data-i18n-html="1"><span style="color:#39c5cf">سماوي (<code>Cyan</code>)</span></td><td data-i18n="m17.auto_col_c3" data-i18n-html="1">مستخدمون نشطون</td></tr>
-<tr><td data-i18n="m17.auto_col_n4" data-i18n-html="1"><span style="color:#539bf5">أزرق (<code>Blue</code>)</span></td><td data-i18n="m17.auto_col_c4" data-i18n-html="1">مستخدمون معطّلون</td></tr>
-<tr><td data-i18n="m17.auto_col_n5" data-i18n-html="1"><span style="color:#f0e68c">أصفر فاتح (<code>LightYellow</code>)</span></td><td data-i18n="m17.auto_col_c5" data-i18n-html="1">روابط (<code>links</code>)</td></tr>
-</tbody>
-</table></div>
+<div class="m-cards" role="list">
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.auto_col_th1" data-i18n-html="1">اللون</span><div class="m-card-body" data-i18n="m17.auto_col_n1" data-i18n-html="1"><span style="color:#e5534b">أحمر (<code>Red</code>)</span></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.auto_col_th2" data-i18n-html="1">المعنى</span><div class="m-card-body" data-i18n="m17.auto_col_c1" data-i18n-html="1">صلاحية خاصة على كائن، أو إعداد خاطئ (<code>misconfiguration</code>)</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.auto_col_th1" data-i18n-html="1">اللون</span><div class="m-card-body" data-i18n="m17.auto_col_n2" data-i18n-html="1"><span style="color:#57ab5a">أخضر (<code>Green</code>)</span></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.auto_col_th2" data-i18n-html="1">المعنى</span><div class="m-card-body" data-i18n="m17.auto_col_c2" data-i18n-html="1">حماية مفعّلة أو إعداد سليم</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.auto_col_th1" data-i18n-html="1">اللون</span><div class="m-card-body" data-i18n="m17.auto_col_n3" data-i18n-html="1"><span style="color:#39c5cf">سماوي (<code>Cyan</code>)</span></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.auto_col_th2" data-i18n-html="1">المعنى</span><div class="m-card-body" data-i18n="m17.auto_col_c3" data-i18n-html="1">مستخدمون نشطون</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.auto_col_th1" data-i18n-html="1">اللون</span><div class="m-card-body" data-i18n="m17.auto_col_n4" data-i18n-html="1"><span style="color:#539bf5">أزرق (<code>Blue</code>)</span></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.auto_col_th2" data-i18n-html="1">المعنى</span><div class="m-card-body" data-i18n="m17.auto_col_c4" data-i18n-html="1">مستخدمون معطّلون</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.auto_col_th1" data-i18n-html="1">اللون</span><div class="m-card-body" data-i18n="m17.auto_col_n5" data-i18n-html="1"><span style="color:#f0e68c">أصفر فاتح (<code>LightYellow</code>)</span></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.auto_col_th2" data-i18n-html="1">المعنى</span><div class="m-card-body" data-i18n="m17.auto_col_c5" data-i18n-html="1">روابط (<code>links</code>)</div></div>
+</article>
+</div>
 <h3 data-i18n="m17.auto_h3_trust" data-i18n-html="1">نقطة مهمة · لا تثق بمخرجات الأداة عمياناً</h3>
 <p data-i18n="m17.auto_os_p" data-i18n-html="1"><strong>مثال عملي من الدرس:</strong> في قسم <code>Basic System Info</code> عرض <code>winPEAS</code> النظام على أنه <code>Windows 10 Pro</code> (<code>ProductName</code>، و<code>CurrentVersion</code> 6.3)، والجهاز في الحقيقة <strong><code>Windows 11 (Build 22621)</code></strong> كما أظهر التعداد اليدوي. خطأ واحد في تحديد النظام يكفي ليوجّهك إلى استغلال أو مسار خاطئ.</p>
 <p data-i18n="m17.auto_miss_p" data-i18n-html="1">وفاتته أيضًا ثلاثة اكتشافات وجدناها يدويًا:</p>
@@ -1669,17 +1802,32 @@ C:\Users\Public\exploit.exe</code></pre></div>
 <p data-i18n="m17.wrap_p2" data-i18n-html="1">هذه من أكثر طرق تصعيد الصلاحيات شيوعًا على ويندوز، لكن المسارات لا تقتصر عليها: منها مثلًا الكتابة في ملفات ذات صلاحية مرتفعة. المشهد يتغيّر باستمرار، وتُكتشف مسارات جديدة بلا انقطاع. وأحيانًا يفشل التصعيد لأن الحماية محكمة أو لأن تقنية دفاعية تصدّ المسار؛ عندها استفد من الموديولات الأخرى وهاجم أنظمة أو خدمات أخرى.</p>
 <div class="box tip" data-i18n="m17.box112" data-i18n-html="1"><span class="tag">ترتيب عملي للامتحان</span>
         تعداد → <code>SeImpersonate/Potato</code> → سوء إعداد الخدمات → <code>AlwaysInstallElevated</code> → بيانات محفوظة → <code>Kernel</code> (أخيرًا).</div>
-<div class="tablewrap"><table>
-<thead><tr><th data-i18n="m17.cell113" data-i18n-html="1">عندك</th><th data-i18n="m17.cell114" data-i18n-html="1">الإجراء</th></tr></thead>
-<tbody>
-<tr><td><code>SeImpersonate</code> Enabled</td><td data-i18n="m17.cell115" data-i18n-html="1"><code>PrintSpoofer</code> / <code>GodPotato</code> حسب الـ <code>build</code> والخدمة</td></tr>
-<tr><td data-i18n="m17.cell116" data-i18n-html="1">خدمة قابلة للتعديل / <code>unquoted</code></td><td data-i18n="m17.cell117" data-i18n-html="1"><code>sc config</code> أو إسقاط <code>exe</code> بالمقطع المقطوع</td></tr>
-<tr><td data-i18n="m17.cell123" data-i18n-html="1">مهمة مجدولة بصلاحية أعلى + <code>write</code> على السكربت أو المجلد</td><td data-i18n="m17.cell124" data-i18n-html="1">استبدال السكربت، أو إسقاط <code>exe</code> على مسار غير مقتبس</td></tr>
-<tr><td data-i18n="m17.cell118" data-i18n-html="1"><code>AlwaysInstallElevated</code> = <code>0x1</code> في المفتاحين</td><td data-i18n="m17.cell119" data-i18n-html="1"><code>msfvenom -f msi</code> + <code>msiexec</code> (أو <code>Write-UserAddMSI</code>)</td></tr>
-<tr><td data-i18n="m17.cell120" data-i18n-html="1"><code>cmdkey /list</code> يعرض <code>Admin</code></td><td><code>runas /savecred</code></td></tr>
-<tr><td data-i18n="m17.cell121" data-i18n-html="1">لا شيء مما سبق</td><td data-i18n="m17.cell122" data-i18n-html="1"><code>systeminfo</code> → <code>wesng</code> → <code>kernel exploit</code> بحذر</td></tr>
-</tbody>
-</table></div>
+<div class="m-cards" role="list">
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell113" data-i18n-html="1">عندك</span><div class="m-card-body"><code>SeImpersonate</code> Enabled</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell114" data-i18n-html="1">الإجراء</span><div class="m-card-body" data-i18n="m17.cell115" data-i18n-html="1"><code>PrintSpoofer</code> / <code>GodPotato</code> حسب الـ <code>build</code> والخدمة</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell113" data-i18n-html="1">عندك</span><div class="m-card-body" data-i18n="m17.cell116" data-i18n-html="1">خدمة قابلة للتعديل / <code>unquoted</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell114" data-i18n-html="1">الإجراء</span><div class="m-card-body" data-i18n="m17.cell117" data-i18n-html="1"><code>sc config</code> أو إسقاط <code>exe</code> بالمقطع المقطوع</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell113" data-i18n-html="1">عندك</span><div class="m-card-body" data-i18n="m17.cell123" data-i18n-html="1">مهمة مجدولة بصلاحية أعلى + <code>write</code> على السكربت أو المجلد</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell114" data-i18n-html="1">الإجراء</span><div class="m-card-body" data-i18n="m17.cell124" data-i18n-html="1">استبدال السكربت، أو إسقاط <code>exe</code> على مسار غير مقتبس</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell113" data-i18n-html="1">عندك</span><div class="m-card-body" data-i18n="m17.cell118" data-i18n-html="1"><code>AlwaysInstallElevated</code> = <code>0x1</code> في المفتاحين</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell114" data-i18n-html="1">الإجراء</span><div class="m-card-body" data-i18n="m17.cell119" data-i18n-html="1"><code>msfvenom -f msi</code> + <code>msiexec</code> (أو <code>Write-UserAddMSI</code>)</div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell113" data-i18n-html="1">عندك</span><div class="m-card-body" data-i18n="m17.cell120" data-i18n-html="1"><code>cmdkey /list</code> يعرض <code>Admin</code></div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell114" data-i18n-html="1">الإجراء</span><div class="m-card-body"><code>runas /savecred</code></div></div>
+</article>
+<article class="m-card" role="listitem">
+<div class="m-card-row m-card-key"><span class="m-card-lbl" data-i18n="m17.cell113" data-i18n-html="1">عندك</span><div class="m-card-body" data-i18n="m17.cell121" data-i18n-html="1">لا شيء مما سبق</div></div>
+<div class="m-card-row"><span class="m-card-lbl" data-i18n="m17.cell114" data-i18n-html="1">الإجراء</span><div class="m-card-body" data-i18n="m17.cell122" data-i18n-html="1"><code>systeminfo</code> → <code>wesng</code> → <code>kernel exploit</code> بحذر</div></div>
+</article>
+</div>
 <div class="box study sum-jump" data-i18n="m17.sum_link" data-i18n-html="1"><span class="tag">ملخص سريع</span> قبل اللاب اقرأ <a href="#sum-m17">الملخص السريع للوحدة 17</a> (مفاهيم + شروط ذهبية + ترتيب التفكير + أوامر مختارة).</div>
 <footer>
 <p data-i18n="ui.footer_playbook" data-i18n-html="1"><a href="https://nufe.app" rel="noopener" target="_blank">nufe.app</a></p>

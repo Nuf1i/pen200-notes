@@ -350,3 +350,4 @@
   - المفاتيح الجديدة: `m17.sa_app_out_note` · `m17.sa_app_noise` · `m17.sa_app_focus` (AR/EN) · لا `cmt` جديد.
   - تحقق: `check-i18n` نظيف، `scrollWidth` = 375 بالعربي والإنجليزي، لا عناصر خارج العرض في `#m17`. لقطات: `/workspace/pen200-summaries-mobile/m17-apps-out-375-{ar,en}.png`
 - M17 FileZilla 3.63.1 DLL hijacking worked example added under #m17-1-2 (Procmon filter + CLI, sample-output card, ركّز على, icacls verification). cmt.634-637, m17.dll_* keys.
+- M17 correction: Procmon sample-output card + ركّز على + CLI capture + icacls check now live in DLL-hijacking section 17.2.2 (before DllMain), commit 64a0dca; the earlier 17.1.2 version was removed as misplaced/duplicate.

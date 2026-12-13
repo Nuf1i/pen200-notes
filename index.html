@@ -193,17 +193,23 @@
     font-family:var(--mono);border-radius:8px;padding:8px 12px;cursor:pointer;
     font-size:.82rem;line-height:1.2;white-space:nowrap}
   .lang-toggle-mobile{
-    flex-shrink:0;min-width:42px;padding:8px 10px;margin-top:0;
-    font-size:.78rem;border-radius:8px}
+    flex-shrink:0;min-width:44px;margin-top:0;border-radius:8px}
   .overlay{display:none}
   @media(max-width:860px){
     .mobile-top-bar{
-      display:flex;align-items:center;gap:8px;
+      display:flex;align-items:stretch;gap:8px;
       position:fixed;top:12px;inset-inline-start:12px;inset-inline-end:12px;
       z-index:50;max-width:calc(100vw - 24px);pointer-events:none
     }
     .mobile-top-bar .menu-btn,
-    .mobile-top-bar .lang-toggle-mobile{pointer-events:auto}
+    .mobile-top-bar .lang-toggle-mobile{
+      pointer-events:auto;
+      display:inline-flex;align-items:center;justify-content:center;
+      box-sizing:border-box;
+      padding:8px 12px;
+      font-size:.82rem;line-height:1.2;font-weight:700;
+      min-height:40px;
+    }
     .mobile-top-bar .menu-btn{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
     .sidebar .lang-toggle{display:none}
     .sidebar{position:fixed;inset-inline-start:0;top:0;z-index:40;transition:transform .25s}

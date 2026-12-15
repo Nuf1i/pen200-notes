@@ -179,6 +179,15 @@
   - الروابط: [#sc-s17](https://nuf1i.github.io/pen200-notes/#sc-s17) · [#sc-s17-q1](https://nuf1i.github.io/pen200-notes/#sc-s17-q1) · [#sc-s17-q2](https://nuf1i.github.io/pen200-notes/#sc-s17-q2) · [#sc-s17-q3](https://nuf1i.github.io/pen200-notes/#sc-s17-q3)
   - الكومِت: [`a70dd22`](https://github.com/Nuf1i/pen200-notes/commit/a70dd22695ae0f8ff9e6037dc5458926741b8188) · i18n: 3945/3945 · تعليقات `cmt.789`–`cmt.800`
 
+- [x] **سيناريو 18 جديد** `#sc-s18` · اكتشاف حقن SQL واختيار المسار (Module 10). أربعة أسئلة حكم: bypass/error قبل UNION على الدخول، ORDER BY وشروط UNION، boolean مقابل time-based، وعمود واحد داخل IN.
+  - الروابط: [#sc-s18](https://nuf1i.github.io/pen200-notes/#sc-s18) · [#sc-s18-q1](https://nuf1i.github.io/pen200-notes/#sc-s18-q1) · [#sc-s18-q2](https://nuf1i.github.io/pen200-notes/#sc-s18-q2) · [#sc-s18-q3](https://nuf1i.github.io/pen200-notes/#sc-s18-q3) · [#sc-s18-q4](https://nuf1i.github.io/pen200-notes/#sc-s18-q4)
+- [x] **سيناريو 19 جديد** `#sc-s19` · UNION و information_schema (Module 10). ثلاثة أسئلة: وضع version() في عمود ظاهر، تسلسل schemata→tables→columns→rows، والهاشات ≠ RCE قبل INTO OUTFILE.
+  - الروابط: [#sc-s19](https://nuf1i.github.io/pen200-notes/#sc-s19) · [#sc-s19-q1](https://nuf1i.github.io/pen200-notes/#sc-s19-q1) · [#sc-s19-q2](https://nuf1i.github.io/pen200-notes/#sc-s19-q2) · [#sc-s19-q3](https://nuf1i.github.io/pen200-notes/#sc-s19-q3)
+- [x] **سيناريو 20 جديد** `#sc-s20` · تنفيذ أوامر و sqlmap (Module 10). أربعة أسئلة: تفعيل xp_cmdshell+RECONFIGURE، INTO OUTFILE رغم خطأ النوع، --dump مقابل --os-shell --web-root، وعدم os-shell أولًا على الأعمى الزمني.
+  - الروابط: [#sc-s20](https://nuf1i.github.io/pen200-notes/#sc-s20) · [#sc-s20-q1](https://nuf1i.github.io/pen200-notes/#sc-s20-q1) · [#sc-s20-q2](https://nuf1i.github.io/pen200-notes/#sc-s20-q2) · [#sc-s20-q3](https://nuf1i.github.io/pen200-notes/#sc-s20-q3) · [#sc-s20-q4](https://nuf1i.github.io/pen200-notes/#sc-s20-q4)
+  - الكومِت: [`112843e`](https://github.com/Nuf1i/pen200-notes/commit/112843e4ebc535966b59831b062a48833381ac2f) · i18n: 4196/4196 · تعليقات `cmt.840`–`cmt.851`
+
+
 
 
 - i18n: 780/780 (parity ok)، التنقّل 31/31، آخر مفتاح `cmt.196`.

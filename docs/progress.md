@@ -419,3 +419,7 @@
 - [x] **هيكل الوحدة 24 + 24.1 Active Directory lateral movement techniques + 24.1.1 WMI and WinRM** — مقدمة الوحدة وربطها باعتمادات الوحدة 23، أهداف 24.1، الفكرة الأساسية للحركة الجانبية (إعادة استخدام حساب أو مادة مصادقة)، خريطة الأقسام الستة. 24.1.1: WMI ينشئ عملية عبر Win32_Process.Create فوق RPC 135، شرط أدمن محلي على الهدف، عدم انطباق قيود UAC عن بُعد على مستخدم الدومين، session 0، wmic المهجور، PowerShell عبر CIM/DCOM وInvoke-CimMethod، شِل عكسي base64 بترميز UTF-16LE، WinRM (5985/5986) عبر winrs وNew-PSSession/Enter-PSSession.
   - الروابط: [#m24](https://nuf1i.github.io/pen200-notes/#m24) · [#m24-g1](https://nuf1i.github.io/pen200-notes/#m24-g1) · [#m24-g1-1](https://nuf1i.github.io/pen200-notes/#m24-g1-1)
   - مفاتيح: `m24.el*` + `m24.g1*` + `m24.g1_1_*` + `cmt.727`–`cmt.736` · أُضيف `M24_SUBS_I18N` و`24` في `currentSubs` · التذييل يذكر الموديول 24.
+- [x] **24.1.2 PsExec** — أداة Sysinternals لتنفيذ عن بُعد وجلسة تفاعلية مباشرة؛ ثلاثة متطلبات (أدمن محلي + ADMIN$ + File/Printer Sharing، الأخيران افتراضيان)؛ داخليًا: كتابة psexesvc.exe في C:\\Windows ثم إنشاء خدمة ثم تشغيل الأمر كعملية ابنة؛ RDP كـ offsec (كلمة lab) ثم PsExec64.exe -i \\\\FILES04 -u corp\\jen -p Nexus123! cmd؛ شِل تفاعلي بلا شِل عكسي، والأثر ملف+خدمة.
+  - الرابط: [#m24-g1-2](https://nuf1i.github.io/pen200-notes/#m24-g1-2)
+  - المصدر: [`sources/module-24.1.2-portal.md`](./sources/module-24.1.2-portal.md)
+  - مفاتيح: `m24.g1_2_*` + `cmt.737`–`cmt.738` · أُضيف `m24-g1-2` إلى `M24_SUBS_I18N`.

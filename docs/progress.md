@@ -381,4 +381,8 @@
   - الرابط: [#m23-g1-3](https://nuf1i.github.io/pen200-notes/#m23-g1-3)
   - المصدر: [`sources/module-23.1.3-portal.md`](./sources/module-23.1.3-portal.md)
   - مفاتيح: `m23.g1_3_*` + `cmt.679`–`cmt.683` · أُضيف `m23-g1-3` إلى `M23_SUBS_I18N`.
-  - المتبقي: 23.2.* (هجمات المصادقة) · 23.3 Wrapping up · ملخص `#sum-m23`. · 23.2.* (هجمات المصادقة) · 23.3 Wrapping up · ملخص `#sum-m23`. · 23.1.3 Cached AD credentials · 23.2.* (هجمات المصادقة) · 23.3 Wrapping up · ملخص `#sum-m23`.
+- [x] **23.2 + 23.2.1 Password attacks** — مقدمة هجمات مصادقة AD، سياسة القفل أولًا (net accounts: عتبة 5 → 4 محاولات آمنة)، ثلاثة رشّات: LDAP/ADSI Spray-Passwords.ps1، SMB crackmapexec/nxc مع Pwn3d!، Kerberos kerbrute AS-REQ، تحذير أن crackmapexec لا يفحص القفل، تلميح ANSI لـ kerbrute.
+  - الروابط: [#m23-g2](https://nuf1i.github.io/pen200-notes/#m23-g2) · [#m23-g2-1](https://nuf1i.github.io/pen200-notes/#m23-g2-1)
+  - المصدر: [`sources/module-23.2.1-portal.md`](./sources/module-23.2.1-portal.md)
+  - مفاتيح: `m23.g2_*` + `m23.g2_1_*` + `cmt.684`–`cmt.689` · أُضيف `m23-g2` و`m23-g2-1` إلى `M23_SUBS_I18N`.
+  - المتبقي: 23.2.2 AS-REP Roasting · 23.2.3 Kerberoasting · 23.2.4 Silver Tickets · 23.2.5 DC sync · 23.3 Wrapping up · ملخص `#sum-m23`.

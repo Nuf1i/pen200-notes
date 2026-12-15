@@ -48,6 +48,11 @@
   - الروابط: [#m10-g4](https://nuf1i.github.io/pen200-notes/#m10-g4)  
   - المصدر: [`docs/sources/module-10.4-portal.md`](./sources/module-10.4-portal.md)
 
+- [x] **#sum-m10 ملخص سريع** (7 أجزاء)  
+  - الروابط: [#sum-m10](https://nuf1i.github.io/pen200-notes/#sum-m10)  
+  - المصدر: [`docs/sources/summaries-m10.md`](./sources/summaries-m10.md)
+
+
 
 
 

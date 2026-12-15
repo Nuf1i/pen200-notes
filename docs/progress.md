@@ -401,4 +401,12 @@
   - الرابط: [#m23-g2-5](https://nuf1i.github.io/pen200-notes/#m23-g2-5)
   - المصدر: [`sources/module-23.2.5-portal.md`](./sources/module-23.2.5-portal.md)
   - مفاتيح: `m23.g2_5_*` + `cmt.708`–`cmt.711` · أُضيف `m23-g2-5` إلى `M23_SUBS_I18N` · حُدّثت خريطة 23.2 برابط `#m23-g2-5`.
-  - المتبقي: 23.3 Wrapping up · ملخص `#sum-m23`.
+- [x] **23.3 Wrapping up** — خاتمة الوحدة: فهم `NTLM`/`Kerberos` أساس الهجمات؛ الاعتمادات والوصول؛ التالي الحركة الجانبية (`24`). قائمة مراجعة بروابط `23.1.1`–`23.2.5` + قفزة للملخص السريع.
+  - الرابط: [#m23-g3](https://nuf1i.github.io/pen200-notes/#m23-g3)
+  - المصدر: [`sources/module-23.3-portal.md`](./sources/module-23.3-portal.md)
+  - مفاتيح: `m23.g3_*` + `m23.sum_link` · أُضيف `m23-g3` إلى `M23_SUBS_I18N`.
+- [x] **ملخص سريع `#sum-m23`** — 7 أجزاء (خلاصة · مفاهيم · شروط ذهبية · تفكير اللاب · أوامر · فخوخ · روابط). `cmt.712`–`cmt.726`.
+  - الرابط: [#sum-m23](https://nuf1i.github.io/pen200-notes/#sum-m23)
+  - المصدر: [`sources/summaries-m23.md`](./sources/summaries-m23.md)
+  - مفاتيح: `sum.m23_*` · أُضيف `sum-m23` وفروعه إلى `SUMMARIES_SUBS_I18N`.
+  - **الوحدة 23 مكتملة** على الموقع.

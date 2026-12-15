@@ -373,4 +373,8 @@
 - [x] **هيكل الوحدة 23 + 23.1 Understanding Active Directory authentication + 23.1.1 NTLM authentication** — مقدمة الوحدة وربطها بتعداد الوحدة 22، أهداف 23.1 (NTLM / Kerberos / الكاش)، شرط ذهبي لمتى يُستخدم NTLM، مسار التحدي/الاستجابة بسبع خطوات والتحقق عبر الـ DC، سرعة كسر الهاش بـ Hashcat، ولماذا يبقى NTLM مفعّلًا. بلا أوامر (قسم مفاهيمي).
   - الروابط: [#m23](https://nuf1i.github.io/pen200-notes/#m23) · [#m23-g1](https://nuf1i.github.io/pen200-notes/#m23-g1) · [#m23-g1-1](https://nuf1i.github.io/pen200-notes/#m23-g1-1)
   - مفاتيح: `m23.*` (23 مفتاحًا) · بلا `cmt.*` جديدة · أُضيف `M23_SUBS_I18N` و`23` في `currentSubs` · التذييل يذكر الموديول 23.
-  - المتبقي: 23.1.2 Kerberos · 23.1.3 Cached AD credentials · 23.2.* (هجمات المصادقة) · 23.3 Wrapping up · ملخص `#sum-m23`.
+- [x] **23.1.2 Kerberos authentication** — نظام التذاكر مقابل تحدي/استجابة، البدء مع الـ KDC لا خادم التطبيق، مراحل AS / TGS / AP، تشفير TGT بمفتاح krbtgt وتذكرة الخدمة بهاش حساب الخدمة، صلاحية TGT الافتراضية 10 ساعات، وشرط ذهبي Kerberos مقابل NTLM.
+  - الرابط: [#m23-g1-2](https://nuf1i.github.io/pen200-notes/#m23-g1-2)
+  - المصدر: [`sources/module-23.1.2-portal.md`](./sources/module-23.1.2-portal.md)
+  - مفاتيح: `m23.g1_2_*` (12) · أُضيف `m23-g1-2` إلى `M23_SUBS_I18N` · حُدّثت خريطة 23.1.
+  - المتبقي: 23.1.3 Cached AD credentials · 23.2.* (هجمات المصادقة) · 23.3 Wrapping up · ملخص `#sum-m23`. · 23.1.3 Cached AD credentials · 23.2.* (هجمات المصادقة) · 23.3 Wrapping up · ملخص `#sum-m23`.

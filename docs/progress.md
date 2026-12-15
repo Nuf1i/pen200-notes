@@ -397,4 +397,8 @@
   - الرابط: [#m23-g2-4](https://nuf1i.github.io/pen200-notes/#m23-g2-4)
   - المصدر: [`sources/module-23.2.4-portal.md`](./sources/module-23.2.4-portal.md)
   - مفاتيح: `m23.g2_4_*` + `cmt.702`–`cmt.707` · أُضيف `m23-g2-4` إلى `M23_SUBS_I18N` · حُدّثت خريطة 23.2 برابط `#m23-g2-4`.
-  - المتبقي: 23.2.5 DC sync · 23.3 Wrapping up · ملخص `#sum-m23`.
+- [x] **23.2.5 Domain controller synchronization (DCSync)** — `DRS` / `IDL_DRSGetNCChanges`؛ المتحكّم يتحقق من صلاحيات الـ `SID` لا من هوية المتحكّم. ثلاث صلاحيات نسخ (افتراضيًا `DA`/`EA`/`Administrators`). مختبر: `jeffadmin` على `CLIENT75` → Mimikatz `lsadump::dcsync /user:corp\dave` → `08d7a47a…` → Hashcat `1000` → `Flowers1`؛ و`Administrator` أيضًا. كالي: `impacket-secretsdump -just-dc-user` عبر `DRSUAPI` مع تهريب `!`. الحركة الجانبية بالهاشات في موديول لاحق.
+  - الرابط: [#m23-g2-5](https://nuf1i.github.io/pen200-notes/#m23-g2-5)
+  - المصدر: [`sources/module-23.2.5-portal.md`](./sources/module-23.2.5-portal.md)
+  - مفاتيح: `m23.g2_5_*` + `cmt.708`–`cmt.711` · أُضيف `m23-g2-5` إلى `M23_SUBS_I18N` · حُدّثت خريطة 23.2 برابط `#m23-g2-5`.
+  - المتبقي: 23.3 Wrapping up · ملخص `#sum-m23`.

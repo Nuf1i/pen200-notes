@@ -95,6 +95,11 @@
 - [x] **21.4 + 21.4.1 + 21.5** resource scripts + wrapping up  
   - الروابط: [#m21-g4](https://nuf1i.github.io/pen200-notes/#m21-g4) · [#m21-4-1](https://nuf1i.github.io/pen200-notes/#m21-4-1) · [#m21-g5](https://nuf1i.github.io/pen200-notes/#m21-g5)
 
+- [x] **#sum-m21 ملخص سريع** (7 أجزاء)  
+  - الروابط: [#sum-m21](https://nuf1i.github.io/pen200-notes/#sum-m21)  
+  - المصدر: [docs/sources/summaries-m21.md](./sources/summaries-m21.md)
+  - الكومِت: PLACEHOLDER_SUM_SHA
+
 - [x] **18.1 كامل** (18.1.1–18.1.3) من نص البوابة الرسمي  
   - الروابط: [#m18-g1](https://nuf1i.github.io/pen200-notes/#m18-g1) · [#m18-g1-1](https://nuf1i.github.io/pen200-notes/#m18-g1-1) · [#m18-g1-2](https://nuf1i.github.io/pen200-notes/#m18-g1-2) · [#m18-g1-3](https://nuf1i.github.io/pen200-notes/#m18-g1-3)
 

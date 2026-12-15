@@ -40,6 +40,11 @@
   - الروابط: [#m10-g3](https://nuf1i.github.io/pen200-notes/#m10-g3) · [#m10-3-1](https://nuf1i.github.io/pen200-notes/#m10-3-1)  
   - المصدر: [`docs/sources/module-10.3-intro-portal.md`](./sources/module-10.3-intro-portal.md) · [`module-10.3.1-portal.md`](./sources/module-10.3.1-portal.md)
 
+- [x] **10.3.2 Automating with sqlmap** — detect, --dump, --os-shell  
+  - الروابط: [#m10-3-2](https://nuf1i.github.io/pen200-notes/#m10-3-2)  
+  - المصدر: [`docs/sources/module-10.3.2-portal.md`](./sources/module-10.3.2-portal.md)
+
+
 
 
 

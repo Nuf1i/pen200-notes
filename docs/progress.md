@@ -44,6 +44,11 @@
   - الروابط: [#m10-3-2](https://nuf1i.github.io/pen200-notes/#m10-3-2)  
   - المصدر: [`docs/sources/module-10.3.2-portal.md`](./sources/module-10.3.2-portal.md)
 
+- [x] **10.4 Wrapping up** + jump to #sum-m10  
+  - الروابط: [#m10-g4](https://nuf1i.github.io/pen200-notes/#m10-g4)  
+  - المصدر: [`docs/sources/module-10.4-portal.md`](./sources/module-10.4-portal.md)
+
+
 
 
 

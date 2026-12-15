@@ -32,6 +32,11 @@
   - الروابط: [#m10-2-2](https://nuf1i.github.io/pen200-notes/#m10-2-2)  
   - المصدر: [`docs/sources/module-10.2.2-portal.md`](./sources/module-10.2.2-portal.md)
 
+- [x] **10.2.3 Blind SQLi** — boolean + time-based  
+  - الروابط: [#m10-2-3](https://nuf1i.github.io/pen200-notes/#m10-2-3)  
+  - المصدر: [`docs/sources/module-10.2.3-portal.md`](./sources/module-10.2.3-portal.md)
+
+
 
 
 

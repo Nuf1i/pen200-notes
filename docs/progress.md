@@ -377,4 +377,8 @@
   - الرابط: [#m23-g1-2](https://nuf1i.github.io/pen200-notes/#m23-g1-2)
   - المصدر: [`sources/module-23.1.2-portal.md`](./sources/module-23.1.2-portal.md)
   - مفاتيح: `m23.g1_2_*` (12) · أُضيف `m23-g1-2` إلى `M23_SUBS_I18N` · حُدّثت خريطة 23.1.
-  - المتبقي: 23.1.3 Cached AD credentials · 23.2.* (هجمات المصادقة) · 23.3 Wrapping up · ملخص `#sum-m23`. · 23.1.3 Cached AD credentials · 23.2.* (هجمات المصادقة) · 23.3 Wrapping up · ملخص `#sum-m23`.
+- [x] **23.1.3 Cached AD credentials** — كاش SSO في LSASS، شرط SYSTEM/أدمن، Mimikatz (privilege::debug، sekurlsa::logonpasswords، sekurlsa::tickets)، أنواع الهاش حسب المستوى الوظيفي، LSA Protection، لمحة AD CS.
+  - الرابط: [#m23-g1-3](https://nuf1i.github.io/pen200-notes/#m23-g1-3)
+  - المصدر: [`sources/module-23.1.3-portal.md`](./sources/module-23.1.3-portal.md)
+  - مفاتيح: `m23.g1_3_*` + `cmt.679`–`cmt.683` · أُضيف `m23-g1-3` إلى `M23_SUBS_I18N`.
+  - المتبقي: 23.2.* (هجمات المصادقة) · 23.3 Wrapping up · ملخص `#sum-m23`. · 23.2.* (هجمات المصادقة) · 23.3 Wrapping up · ملخص `#sum-m23`. · 23.1.3 Cached AD credentials · 23.2.* (هجمات المصادقة) · 23.3 Wrapping up · ملخص `#sum-m23`.

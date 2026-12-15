@@ -439,3 +439,7 @@
   - الرابط: [#m24-g1-6](https://nuf1i.github.io/pen200-notes/#m24-g1-6)
   - المصدر: [`sources/module-24.1.6-portal.md`](./sources/module-24.1.6-portal.md)
   - مفاتيح: `m24.g1_6_*` + `cmt.750`–`cmt.753` · أُضيف `m24-g1-6` إلى `M24_SUBS_I18N`.
+- [x] **24.2 Active Directory persistence + 24.2.1 Golden Ticket** — مقدمة وحدة الاستمرارية (تكتيك MITRE للحفاظ على الموطئ، تحذير النطاق/الإذن)؛ Golden Ticket: KDC يشفّر TGT بهاش krbtgt، امتلاكه يزوّر TGT دومين كاملة (golden) مقابل silver لخدمة واحدة؛ krbtgt لا يتغيّر تلقائيًا (إلا بترقية DFL من ما قبل 2008)؛ PsExec \\DC1 كـ jen يفشل → lsadump::lsa /patch كـ jeffadmin (krbtgt RID 502) → kerberos::purge ثم kerberos::golden /user:jen /sid /krbtgt /ptt (تغيير يوليو 2022: حساب موجود + /krbtgt لا /rc4) → PsExec \\dc1 ثم whoami /groups يُظهر Domain/Enterprise/Schema Admins؛ اسم المضيف (Kerberos) لا الـ IP (NTLM يُمنع).
+  - الروابط: [#m24-g2](https://nuf1i.github.io/pen200-notes/#m24-g2) · [#m24-g2-1](https://nuf1i.github.io/pen200-notes/#m24-g2-1)
+  - المصدر: [`sources/module-24.2-portal.md`](./sources/module-24.2-portal.md) · [`sources/module-24.2.1-portal.md`](./sources/module-24.2.1-portal.md)
+  - مفاتيح: `m24.g2_*` + `m24.g2_1_*` + `cmt.754`–`cmt.760` · أُضيف `m24-g2` و`m24-g2-1` إلى `M24_SUBS_I18N`.

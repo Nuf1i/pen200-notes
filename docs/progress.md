@@ -357,3 +357,4 @@
 - 9.2 File Inclusion — pending
 - 9.3 File Upload — pending
 - 9.4 Command Injection — pending
+- 9.2 File Inclusion (9.2.1 LFI + log poisoning, 9.2.2 PHP wrappers php://filter + data://, 9.2.3 RFI) — PUBLISHED. cmt.649–662. Source: docs/sources/module-9.2-portal.md. Password redacted as **** in sample output.

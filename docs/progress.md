@@ -123,6 +123,15 @@
   - الروابط: [#sc-s14](https://nuf1i.github.io/pen200-notes/#sc-s14) · [#sc-s14-q1](https://nuf1i.github.io/pen200-notes/#sc-s14-q1) · [#sc-s14-q2](https://nuf1i.github.io/pen200-notes/#sc-s14-q2) · [#sc-s14-q3](https://nuf1i.github.io/pen200-notes/#sc-s14-q3)
   - الكومِت: [`485ebb9`](https://github.com/Nuf1i/pen200-notes/commit/485ebb9a5d1bb8c001dfcba0020a4cd505de0ca9) · i18n: 3888/3888 · تعليقات `cmt.774`–`cmt.788`
 
+- [x] **سيناريو 15 جديد** `#sc-s15` · رشّ كلمات المرور و AS-REP Roasting (Module 23). ثلاثة أسئلة حكم: net accounts ثم threshold−1، AS-REP + hashcat -m 18200، وإعادة ضبط DONT_REQ_PREAUTH بعد الاختبار الموجّه.
+  - الروابط: [#sc-s15](https://nuf1i.github.io/pen200-notes/#sc-s15) · [#sc-s15-q1](https://nuf1i.github.io/pen200-notes/#sc-s15-q1) · [#sc-s15-q2](https://nuf1i.github.io/pen200-notes/#sc-s15-q2) · [#sc-s15-q3](https://nuf1i.github.io/pen200-notes/#sc-s15-q3)
+- [x] **سيناريو 16 جديد** `#sc-s16` · Kerberoasting والتذكرة الفضية (Module 23). ثلاثة أسئلة: حساب مستخدم بـ SPN + hashcat -m 13100، حذف SPN بعد الزراعة، وSilver (هاش الخدمة) لا Golden.
+  - الروابط: [#sc-s16](https://nuf1i.github.io/pen200-notes/#sc-s16) · [#sc-s16-q1](https://nuf1i.github.io/pen200-notes/#sc-s16-q1) · [#sc-s16-q2](https://nuf1i.github.io/pen200-notes/#sc-s16-q2) · [#sc-s16-q3](https://nuf1i.github.io/pen200-notes/#sc-s16-q3)
+- [x] **سيناريو 17 جديد** `#sc-s17` · DCSync والاعتمادات المخزّنة (Module 23). ثلاثة أسئلة: صلاحيات DCSync، استخدام الهاشات للحركة لا للكسر العشوائي، وLSASS بشرط الأدمن المحلي.
+  - الروابط: [#sc-s17](https://nuf1i.github.io/pen200-notes/#sc-s17) · [#sc-s17-q1](https://nuf1i.github.io/pen200-notes/#sc-s17-q1) · [#sc-s17-q2](https://nuf1i.github.io/pen200-notes/#sc-s17-q2) · [#sc-s17-q3](https://nuf1i.github.io/pen200-notes/#sc-s17-q3)
+  - الكومِت: [`1b16287`](https://github.com/Nuf1i/pen200-notes/commit/1b16287695ae0f8ff9e6037dc5458926741b8188) · i18n: 3945/3945 · تعليقات `cmt.789`–`cmt.800`
+
+
 
 - i18n: 780/780 (parity ok)، التنقّل 31/31، آخر مفتاح `cmt.196`.
 

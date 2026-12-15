@@ -423,3 +423,7 @@
   - الرابط: [#m24-g1-2](https://nuf1i.github.io/pen200-notes/#m24-g1-2)
   - المصدر: [`sources/module-24.1.2-portal.md`](./sources/module-24.1.2-portal.md)
   - مفاتيح: `m24.g1_2_*` + `cmt.737`–`cmt.738` · أُضيف `m24-g1-2` إلى `M24_SUBS_I18N`.
+- [x] **24.1.3 Pass the Hash** — المصادقة بهاش NTLM بدل كلمة المرور الصريحة، لـ NTLM فقط لا Kerberos (MITRE Use Alternate Authentication Material)؛ متطلبات SMB/445 + File/Printer Sharing + ADMIN$ أي أدمن محلي؛ الأدوات (PsExec/Metasploit، pth-toolkit، Impacket) تتصل عبر SMB وتبدأ خدمة عبر SCM وتتواصل بـ Named Pipes؛ impacket-wmiexec -hashes :<NTLM> Administrator@IP؛ حدّ تحديث 2014 (الدومين والأدمن المدمج فقط).
+  - الرابط: [#m24-g1-3](https://nuf1i.github.io/pen200-notes/#m24-g1-3)
+  - المصدر: [`sources/module-24.1.3-portal.md`](./sources/module-24.1.3-portal.md)
+  - مفاتيح: `m24.g1_3_*` + `cmt.739` · أُضيف `m24-g1-3` إلى `M24_SUBS_I18N`.

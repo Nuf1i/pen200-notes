@@ -28,6 +28,11 @@
   - الروابط: [#m10-g2](https://nuf1i.github.io/pen200-notes/#m10-g2) · [#m10-2-1](https://nuf1i.github.io/pen200-notes/#m10-2-1)  
   - المصدر: [`docs/sources/module-10.2-intro-portal.md`](./sources/module-10.2-intro-portal.md) · [`module-10.2.1-portal.md`](./sources/module-10.2.1-portal.md)
 
+- [x] **10.2.2 UNION-based payloads** — ORDER BY, column map, information_schema, dump users  
+  - الروابط: [#m10-2-2](https://nuf1i.github.io/pen200-notes/#m10-2-2)  
+  - المصدر: [`docs/sources/module-10.2.2-portal.md`](./sources/module-10.2.2-portal.md)
+
+
 
 
 

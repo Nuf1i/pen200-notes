@@ -389,4 +389,8 @@
   - الرابط: [#m23-g2-2](https://nuf1i.github.io/pen200-notes/#m23-g2-2)
   - المصدر: [`sources/module-23.2.2-portal.md`](./sources/module-23.2.2-portal.md)
   - مفاتيح: `m23.g2_2_*` + `cmt.690`–`cmt.696` · أُضيف `m23-g2-2` إلى `M23_SUBS_I18N` · حُدّثت خريطة 23.2 برابط `#m23-g2-2`.
-  - المتبقي: 23.2.3 Kerberoasting · 23.2.4 Silver Tickets · 23.2.5 DC sync · 23.3 Wrapping up · ملخص `#sum-m23`.
+- [x] **23.2.3 Kerberoasting** — أي مستخدم دومين يطلب TGS لأي SPN (التحقق لاحقًا عند الخدمة)؛ Windows Rubeus kerberoast /outfile → iis_service؛ Hashcat 13100 + rockyou/best64 → Strawberry1؛ Kali GetUserSPNs -request؛ تلميح faketime لانحراف الساعة؛ استهدف SPN على مستخدمين لا computer/MSA/gMSA/krbtgt؛ Targeted عبر GenericWrite/GenericAll ثم احذف الـ SPN.
+  - الرابط: [#m23-g2-3](https://nuf1i.github.io/pen200-notes/#m23-g2-3)
+  - المصدر: [`sources/module-23.2.3-portal.md`](./sources/module-23.2.3-portal.md)
+  - مفاتيح: `m23.g2_3_*` + `cmt.697`–`cmt.701` · أُضيف `m23-g2-3` إلى `M23_SUBS_I18N` · حُدّثت خريطة 23.2 برابط `#m23-g2-3`.
+  - المتبقي: 23.2.4 Silver Tickets · 23.2.5 DC sync · 23.3 Wrapping up · ملخص `#sum-m23`.

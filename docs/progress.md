@@ -435,3 +435,7 @@
   - الرابط: [#m24-g1-5](https://nuf1i.github.io/pen200-notes/#m24-g1-5)
   - المصدر: [`sources/module-24.1.5-portal.md`](./sources/module-24.1.5-portal.md)
   - مفاتيح: `m24.g1_5_*` + `cmt.745`–`cmt.749` · أُضيف `m24-g1-5` إلى `M24_SUBS_I18N`.
+- [x] **24.1.6 DCOM** — إساءة استخدام Distributed COM للحركة الجانبية عبر MMC20.Application (اكتشفها Matt Nelson)؛ DCOM فوق RPC 135 ويحتاج أدمن محلي؛ MMC Application Class يكشف ExecuteShellCommand تحت Document.ActiveView؛ إنشاء الكائن بـ GetTypeFromProgID("MMC20.Application.1",IP) ثم ExecuteShellCommand("cmd",$null,"/c calc","7")؛ العملية في session 0 (tasklist|findstr)؛ شِل عكسي base64 عبر نفس الدالة. بنهايته تكتمل وحدة 24.1.
+  - الرابط: [#m24-g1-6](https://nuf1i.github.io/pen200-notes/#m24-g1-6)
+  - المصدر: [`sources/module-24.1.6-portal.md`](./sources/module-24.1.6-portal.md)
+  - مفاتيح: `m24.g1_6_*` + `cmt.750`–`cmt.753` · أُضيف `m24-g1-6` إلى `M24_SUBS_I18N`.

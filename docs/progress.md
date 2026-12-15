@@ -82,6 +82,13 @@
 
 ### موديول 18 — الملاحظات
 
+
+- [x] **21.2 + 21.2.1–21.2.3** حمولات staged/Meterpreter/msfvenom — قُرئ ونُشر  
+  - الروابط: [#m21-g2](https://nuf1i.github.io/pen200-notes/#m21-g2) · [#m21-2-1](https://nuf1i.github.io/pen200-notes/#m21-2-1) · [#m21-2-2](https://nuf1i.github.io/pen200-notes/#m21-2-2) · [#m21-2-3](https://nuf1i.github.io/pen200-notes/#m21-2-3)
+
+- [x] **21.3 + 21.3.1** ميزات Meterpreter الأساسية لما بعد الاستغلال  
+  - الروابط: [#m21-g3](https://nuf1i.github.io/pen200-notes/#m21-g3) · [#m21-3-1](https://nuf1i.github.io/pen200-notes/#m21-3-1)
+
 - [x] **18.1 كامل** (18.1.1–18.1.3) من نص البوابة الرسمي  
   - الروابط: [#m18-g1](https://nuf1i.github.io/pen200-notes/#m18-g1) · [#m18-g1-1](https://nuf1i.github.io/pen200-notes/#m18-g1-1) · [#m18-g1-2](https://nuf1i.github.io/pen200-notes/#m18-g1-2) · [#m18-g1-3](https://nuf1i.github.io/pen200-notes/#m18-g1-3)
 

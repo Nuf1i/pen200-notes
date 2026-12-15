@@ -24,6 +24,11 @@
   - الروابط: [#m10-1-2](https://nuf1i.github.io/pen200-notes/#m10-1-2)  
   - المصدر: [`docs/sources/module-10.1.2-portal.md`](./sources/module-10.1.2-portal.md)
 
+- [x] **10.2 + 10.2.1 Error-based payloads** — auth bypass + error-based enum  
+  - الروابط: [#m10-g2](https://nuf1i.github.io/pen200-notes/#m10-g2) · [#m10-2-1](https://nuf1i.github.io/pen200-notes/#m10-2-1)  
+  - المصدر: [`docs/sources/module-10.2-intro-portal.md`](./sources/module-10.2-intro-portal.md) · [`module-10.2.1-portal.md`](./sources/module-10.2.1-portal.md)
+
+
 
 
 ### موديول 18 — الملاحظات

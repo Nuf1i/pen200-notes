@@ -121,7 +121,7 @@
   - الروابط: [#sc-s13](https://nuf1i.github.io/pen200-notes/#sc-s13) · [#sc-s13-q1](https://nuf1i.github.io/pen200-notes/#sc-s13-q1) · [#sc-s13-q2](https://nuf1i.github.io/pen200-notes/#sc-s13-q2) · [#sc-s13-q3](https://nuf1i.github.io/pen200-notes/#sc-s13-q3)
 - [x] **سيناريو 14 جديد** `#sc-s14` · Golden Ticket و Shadow Copies (Module 24 · استمرارية). ثلاثة أسئلة: Golden مقابل Silver، حساب موجود + hostname لا IP، وShadow (NTDS.dit+SYSTEM) مقابل DCSync.
   - الروابط: [#sc-s14](https://nuf1i.github.io/pen200-notes/#sc-s14) · [#sc-s14-q1](https://nuf1i.github.io/pen200-notes/#sc-s14-q1) · [#sc-s14-q2](https://nuf1i.github.io/pen200-notes/#sc-s14-q2) · [#sc-s14-q3](https://nuf1i.github.io/pen200-notes/#sc-s14-q3)
-  - الكومِت: [](https://github.com/Nuf1i/pen200-notes/commit/746d22674234d94c731ca7a9f69ce7c4b90ffb36) · i18n: 3888/3888 · تعليقات –
+  - الكومِت: [`485ebb9`](https://github.com/Nuf1i/pen200-notes/commit/485ebb9a5d1bb8c001dfcba0020a4cd505de0ca9) · i18n: 3888/3888 · تعليقات `cmt.774`–`cmt.788`
 
 
 - i18n: 780/780 (parity ok)، التنقّل 31/31، آخر مفتاح `cmt.196`.

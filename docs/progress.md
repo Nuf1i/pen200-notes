@@ -98,7 +98,7 @@
 - [x] **#sum-m21 ملخص سريع** (7 أجزاء)  
   - الروابط: [#sum-m21](https://nuf1i.github.io/pen200-notes/#sum-m21)  
   - المصدر: [docs/sources/summaries-m21.md](./sources/summaries-m21.md)
-  - الكومِت: [](https://github.com/Nuf1i/pen200-notes/commit/332b7d03ee0c9d7b034bafab968242bb92b6e4a0)
+  - الكومِت: [`332b7d0`](https://github.com/Nuf1i/pen200-notes/commit/332b7d03ee0c9d7b034bafab968242bb92b6e4a0)
 
 - [x] **18.1 كامل** (18.1.1–18.1.3) من نص البوابة الرسمي  
   - الروابط: [#m18-g1](https://nuf1i.github.io/pen200-notes/#m18-g1) · [#m18-g1-1](https://nuf1i.github.io/pen200-notes/#m18-g1-1) · [#m18-g1-2](https://nuf1i.github.io/pen200-notes/#m18-g1-2) · [#m18-g1-3](https://nuf1i.github.io/pen200-notes/#m18-g1-3)

@@ -89,6 +89,12 @@
 - [x] **21.3 + 21.3.1** ميزات Meterpreter الأساسية لما بعد الاستغلال  
   - الروابط: [#m21-g3](https://nuf1i.github.io/pen200-notes/#m21-g3) · [#m21-3-1](https://nuf1i.github.io/pen200-notes/#m21-3-1)
 
+- [x] **21.3.2–21.3.3** post modules (UAC/kiwi) + pivoting (route/SOCKS/portfwd)  
+  - الروابط: [#m21-3-2](https://nuf1i.github.io/pen200-notes/#m21-3-2) · [#m21-3-3](https://nuf1i.github.io/pen200-notes/#m21-3-3)
+
+- [x] **21.4 + 21.4.1 + 21.5** resource scripts + wrapping up  
+  - الروابط: [#m21-g4](https://nuf1i.github.io/pen200-notes/#m21-g4) · [#m21-4-1](https://nuf1i.github.io/pen200-notes/#m21-4-1) · [#m21-g5](https://nuf1i.github.io/pen200-notes/#m21-g5)
+
 - [x] **18.1 كامل** (18.1.1–18.1.3) من نص البوابة الرسمي  
   - الروابط: [#m18-g1](https://nuf1i.github.io/pen200-notes/#m18-g1) · [#m18-g1-1](https://nuf1i.github.io/pen200-notes/#m18-g1-1) · [#m18-g1-2](https://nuf1i.github.io/pen200-notes/#m18-g1-2) · [#m18-g1-3](https://nuf1i.github.io/pen200-notes/#m18-g1-3)
 

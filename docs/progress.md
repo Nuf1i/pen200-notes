@@ -129,7 +129,7 @@
   - الروابط: [#sc-s16](https://nuf1i.github.io/pen200-notes/#sc-s16) · [#sc-s16-q1](https://nuf1i.github.io/pen200-notes/#sc-s16-q1) · [#sc-s16-q2](https://nuf1i.github.io/pen200-notes/#sc-s16-q2) · [#sc-s16-q3](https://nuf1i.github.io/pen200-notes/#sc-s16-q3)
 - [x] **سيناريو 17 جديد** `#sc-s17` · DCSync والاعتمادات المخزّنة (Module 23). ثلاثة أسئلة: صلاحيات DCSync، استخدام الهاشات للحركة لا للكسر العشوائي، وLSASS بشرط الأدمن المحلي.
   - الروابط: [#sc-s17](https://nuf1i.github.io/pen200-notes/#sc-s17) · [#sc-s17-q1](https://nuf1i.github.io/pen200-notes/#sc-s17-q1) · [#sc-s17-q2](https://nuf1i.github.io/pen200-notes/#sc-s17-q2) · [#sc-s17-q3](https://nuf1i.github.io/pen200-notes/#sc-s17-q3)
-  - الكومِت: [`1b16287`](https://github.com/Nuf1i/pen200-notes/commit/1b16287695ae0f8ff9e6037dc5458926741b8188) · i18n: 3945/3945 · تعليقات `cmt.789`–`cmt.800`
+  - الكومِت: [`a70dd22`](https://github.com/Nuf1i/pen200-notes/commit/a70dd22695ae0f8ff9e6037dc5458926741b8188) · i18n: 3945/3945 · تعليقات `cmt.789`–`cmt.800`
 
 
 

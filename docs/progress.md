@@ -36,6 +36,11 @@
   - الروابط: [#m10-2-3](https://nuf1i.github.io/pen200-notes/#m10-2-3)  
   - المصدر: [`docs/sources/module-10.2.3-portal.md`](./sources/module-10.2.3-portal.md)
 
+- [x] **10.3 + 10.3.1 Manual code execution** — xp_cmdshell + INTO OUTFILE webshell  
+  - الروابط: [#m10-g3](https://nuf1i.github.io/pen200-notes/#m10-g3) · [#m10-3-1](https://nuf1i.github.io/pen200-notes/#m10-3-1)  
+  - المصدر: [`docs/sources/module-10.3-intro-portal.md`](./sources/module-10.3-intro-portal.md) · [`module-10.3.1-portal.md`](./sources/module-10.3.1-portal.md)
+
+
 
 
 

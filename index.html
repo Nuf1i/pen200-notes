@@ -6576,6 +6576,23 @@ var M22_SUBS_I18N={
 
   // Apply saved language on load (AR is already the HTML default)
   applyLang(currentLang);
+
+  (function registerOfflineCache() {
+    if (!('serviceWorker' in navigator)) return;
+    window.addEventListener('load', function () {
+      var path = location.pathname;
+      if (/index\.html$/i.test(path)) {
+        path = path.replace(/index\.html$/i, '');
+      }
+      if (!path.endsWith('/')) {
+        var slash = path.lastIndexOf('/');
+        path = slash >= 0 ? path.slice(0, slash + 1) : '/';
+      }
+      navigator.serviceWorker
+        .register(path + 'sw.js', { scope: path })
+        .catch(function () {});
+    });
+  })();
 </script>
 </body>
 </html>

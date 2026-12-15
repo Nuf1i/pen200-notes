@@ -115,6 +115,15 @@
   - الروابط: [#sc-s11](https://nuf1i.github.io/pen200-notes/#sc-s11) · [#sc-s11-q1](https://nuf1i.github.io/pen200-notes/#sc-s11-q1) · [#sc-s11-q2](https://nuf1i.github.io/pen200-notes/#sc-s11-q2) · [#sc-s11-q3](https://nuf1i.github.io/pen200-notes/#sc-s11-q3) · [#sc-s11-q4](https://nuf1i.github.io/pen200-notes/#sc-s11-q4) · [#sc-s11-q5](https://nuf1i.github.io/pen200-notes/#sc-s11-q5) · [#sc-s11-q6](https://nuf1i.github.io/pen200-notes/#sc-s11-q6) · [#sc-s11-q7](https://nuf1i.github.io/pen200-notes/#sc-s11-q7)
   - الكومِت: [`bbe87fd`](https://github.com/Nuf1i/pen200-notes/commit/bbe87fdac9835266457bea71021183d07a3056ac) · i18n: 2327/2327 · تعليقات `cmt.577`–`cmt.589`
 
+- [x] **سيناريو 12 جديد** `#sc-s12` · اختيار تقنية الحركة الجانبية (Module 24 · WMI / WinRM / PsExec / PtH). أربعة أسئلة حكم: FILES04 مع 445/ADMIN$، WEB04 مع WinRM فقط، PtH بهاش RID 500 قبل الكسر، وRPC 135 فقط عبر WMI/DCOM. صندوق «فخ شائع».
+  - الروابط: [#sc-s12](https://nuf1i.github.io/pen200-notes/#sc-s12) · [#sc-s12-q1](https://nuf1i.github.io/pen200-notes/#sc-s12-q1) · [#sc-s12-q2](https://nuf1i.github.io/pen200-notes/#sc-s12-q2) · [#sc-s12-q3](https://nuf1i.github.io/pen200-notes/#sc-s12-q3) · [#sc-s12-q4](https://nuf1i.github.io/pen200-notes/#sc-s12-q4)
+- [x] **سيناريو 13 جديد** `#sc-s13` · Overpass the Hash و Pass the Ticket (Module 24). ثلاثة أسئلة: Overpass مقابل PtH لأدوات Kerberos، بقاء whoami على المستخدم الأصلي بعد Overpass، وTGT مقابل TGS مع فرق التصدير/الحقن وصلاحية الأدمن.
+  - الروابط: [#sc-s13](https://nuf1i.github.io/pen200-notes/#sc-s13) · [#sc-s13-q1](https://nuf1i.github.io/pen200-notes/#sc-s13-q1) · [#sc-s13-q2](https://nuf1i.github.io/pen200-notes/#sc-s13-q2) · [#sc-s13-q3](https://nuf1i.github.io/pen200-notes/#sc-s13-q3)
+- [x] **سيناريو 14 جديد** `#sc-s14` · Golden Ticket و Shadow Copies (Module 24 · استمرارية). ثلاثة أسئلة: Golden مقابل Silver، حساب موجود + hostname لا IP، وShadow (NTDS.dit+SYSTEM) مقابل DCSync.
+  - الروابط: [#sc-s14](https://nuf1i.github.io/pen200-notes/#sc-s14) · [#sc-s14-q1](https://nuf1i.github.io/pen200-notes/#sc-s14-q1) · [#sc-s14-q2](https://nuf1i.github.io/pen200-notes/#sc-s14-q2) · [#sc-s14-q3](https://nuf1i.github.io/pen200-notes/#sc-s14-q3)
+  - الكومِت: [](https://github.com/Nuf1i/pen200-notes/commit/746d22674234d94c731ca7a9f69ce7c4b90ffb36) · i18n: 3888/3888 · تعليقات –
+
+
 - i18n: 780/780 (parity ok)، التنقّل 31/31، آخر مفتاح `cmt.196`.
 
 ---

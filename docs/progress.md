@@ -385,4 +385,8 @@
   - الروابط: [#m23-g2](https://nuf1i.github.io/pen200-notes/#m23-g2) · [#m23-g2-1](https://nuf1i.github.io/pen200-notes/#m23-g2-1)
   - المصدر: [`sources/module-23.2.1-portal.md`](./sources/module-23.2.1-portal.md)
   - مفاتيح: `m23.g2_*` + `m23.g2_1_*` + `cmt.684`–`cmt.689` · أُضيف `m23-g2` و`m23-g2-1` إلى `M23_SUBS_I18N`.
-  - المتبقي: 23.2.2 AS-REP Roasting · 23.2.3 Kerberoasting · 23.2.4 Silver Tickets · 23.2.5 DC sync · 23.3 Wrapping up · ملخص `#sum-m23`.
+- [x] **23.2.2 AS-REP Roasting** — Pre-Auth يمنع التخمين دون اتصال؛ خيار Do not require Kerberos preauthentication يفعّل التحميص؛ Kali GetNPUsers (dave) + Hashcat 18200 → Flowers1؛ Windows Rubeus asreproast /nowrap؛ تعداد PowerView -PreauthNotRequired؛ Targeted عبر GenericWrite/GenericAll على UAC ثم إعادة الضبط.
+  - الرابط: [#m23-g2-2](https://nuf1i.github.io/pen200-notes/#m23-g2-2)
+  - المصدر: [`sources/module-23.2.2-portal.md`](./sources/module-23.2.2-portal.md)
+  - مفاتيح: `m23.g2_2_*` + `cmt.690`–`cmt.696` · أُضيف `m23-g2-2` إلى `M23_SUBS_I18N` · حُدّثت خريطة 23.2 برابط `#m23-g2-2`.
+  - المتبقي: 23.2.3 Kerberoasting · 23.2.4 Silver Tickets · 23.2.5 DC sync · 23.3 Wrapping up · ملخص `#sum-m23`.

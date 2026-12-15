@@ -61,6 +61,14 @@
 
 
 
+
+### موديول 21 — إطار عمل Metasploit (The Metasploit Framework)
+
+- [x] **هيكل الموديول + 21.1 + 21.1.1** الإعداد والعمل مع MSF — قُرئ من البوابة ونُشر  
+  - الروابط: [#m21](https://nuf1i.github.io/pen200-notes/#m21) · [#m21-g1](https://nuf1i.github.io/pen200-notes/#m21-g1) · [#m21-1-1](https://nuf1i.github.io/pen200-notes/#m21-1-1)  
+  - المصدر: [docs/sources/module-21-overview-portal.md](./sources/module-21-overview-portal.md) · [module-21.1.1-portal.md](./sources/module-21.1.1-portal.md)
+  - الكومِت: PLACEHOLDER_SHA
+
 ### موديول 18 — الملاحظات
 
 - [x] **18.1 كامل** (18.1.1–18.1.3) من نص البوابة الرسمي  

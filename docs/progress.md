@@ -427,3 +427,7 @@
   - الرابط: [#m24-g1-3](https://nuf1i.github.io/pen200-notes/#m24-g1-3)
   - المصدر: [`sources/module-24.1.3-portal.md`](./sources/module-24.1.3-portal.md)
   - مفاتيح: `m24.g1_3_*` + `cmt.739` · أُضيف `m24-g1-3` إلى `M24_SUBS_I18N`.
+- [x] **24.1.4 Overpass the Hash** — تحويل هاش NTLM إلى TGT ثم TGS لتجنّب NTLM (يميّزها عن PtH)؛ السيناريو runas لتخزين كاش jen على CLIENT76؛ Mimikatz privilege::debug + sekurlsa::logonpasswords للتأكّد، ثم sekurlsa::pth /user /domain /ntlm /run:powershell؛ تنبيه whoami يُظهر jeff لا jen (رمز العملية)؛ net use \\\\files04 يولّد التذاكر وklist يؤكّد TGT (#0 krbtgt) + TGS cifs/files04؛ إعادة الاستخدام عبر PsExec الرسمي (لا يقبل هاشات).
+  - الرابط: [#m24-g1-4](https://nuf1i.github.io/pen200-notes/#m24-g1-4)
+  - المصدر: [`sources/module-24.1.4-portal.md`](./sources/module-24.1.4-portal.md)
+  - مفاتيح: `m24.g1_4_*` + `cmt.740`–`cmt.744` · أُضيف `m24-g1-4` إلى `M24_SUBS_I18N`.

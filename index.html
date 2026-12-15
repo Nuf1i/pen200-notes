@@ -6848,8 +6848,27 @@ var MODULES=[
     if(!isIosStandalone && !isDisplayStandalone) return;
     document.documentElement.classList.add('is-ios-standalone');
     refreshBtn.hidden = false;
-    refreshBtn.addEventListener('click', function(){ window.location.reload(); });
+    refreshBtn.addEventListener('click', handleAppRefresh);
   })();
+
+  function handleAppRefresh(){
+    if (!('serviceWorker' in navigator)) {
+      window.location.reload();
+      return;
+    }
+    navigator.serviceWorker.getRegistration().then(function(reg){
+      if (!reg) {
+        window.location.reload();
+        return;
+      }
+      if (reg.waiting) {
+        reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+      }
+      return reg.update();
+    }).finally(function(){
+      window.location.reload();
+    });
+  }
 
   // Apply saved language on load (AR is already the HTML default)
   applyLang(currentLang);
@@ -6867,6 +6886,14 @@ var MODULES=[
       }
       navigator.serviceWorker
         .register(path + 'sw.js', { scope: path })
+        .then(function (reg) {
+          reg.update();
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (window.__swReloading) return;
+            window.__swReloading = true;
+            window.location.reload();
+          });
+        })
         .catch(function () {});
     });
   })();

@@ -431,3 +431,7 @@
   - الرابط: [#m24-g1-4](https://nuf1i.github.io/pen200-notes/#m24-g1-4)
   - المصدر: [`sources/module-24.1.4-portal.md`](./sources/module-24.1.4-portal.md)
   - مفاتيح: `m24.g1_4_*` + `cmt.740`–`cmt.744` · أُضيف `m24-g1-4` إلى `M24_SUBS_I18N`.
+- [x] **24.1.5 Pass the Ticket** — تصدير تذاكر Kerberos من الذاكرة وحقن TGS لمستخدم آخر لانتحاله؛ TGT غير مقيّد بمضيف (يُعاد استخدامه ~10 ساعات) وTGS مقيّد بـ SPN/خدمة؛ حقن تذكرتك لا يحتاج أدمن، تصدير تذاكر غيرك من LSASS يحتاجه؛ سيناريو dave→backup على WEB04 بينما jen ممنوعة؛ sekurlsa::tickets /export → dir *.kirbi → kerberos::ptt dave@cifs-web04.kirbi → klist ثم ls \\\\web04\\backup ينجح.
+  - الرابط: [#m24-g1-5](https://nuf1i.github.io/pen200-notes/#m24-g1-5)
+  - المصدر: [`sources/module-24.1.5-portal.md`](./sources/module-24.1.5-portal.md)
+  - مفاتيح: `m24.g1_5_*` + `cmt.745`–`cmt.749` · أُضيف `m24-g1-5` إلى `M24_SUBS_I18N`.

@@ -13,6 +13,13 @@
 
 ## تم · منشور على الموقع
 
+### موديول 10 — هجمات حقن SQL (SQL Injection Attacks)
+
+- [x] **هيكل الموديول + 10.1 + 10.1.1** مراجعة نظرية SQL — قُرئ من البوابة ونُشر  
+  - الروابط: [#m10](https://nuf1i.github.io/pen200-notes/#m10) · [#m10-g1](https://nuf1i.github.io/pen200-notes/#m10-g1) · [#m10-1-1](https://nuf1i.github.io/pen200-notes/#m10-1-1)  
+  - المصدر: [`docs/sources/module-10-overview-portal.md`](./sources/module-10-overview-portal.md) · [`module-10.1.1-portal.md`](./sources/module-10.1.1-portal.md)
+
+
 ### موديول 18 — الملاحظات
 
 - [x] **18.1 كامل** (18.1.1–18.1.3) من نص البوابة الرسمي  

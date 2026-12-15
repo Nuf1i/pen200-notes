@@ -351,3 +351,9 @@
   - تحقق: `check-i18n` نظيف، `scrollWidth` = 375 بالعربي والإنجليزي، لا عناصر خارج العرض في `#m17`. لقطات: `/workspace/pen200-summaries-mobile/m17-apps-out-375-{ar,en}.png`
 - M17 FileZilla 3.63.1 DLL hijacking worked example added under #m17-1-2 (Procmon filter + CLI, sample-output card, ركّز على, icacls verification). cmt.634-637, m17.dll_* keys.
 - M17 correction: Procmon sample-output card + ركّز على + CLI capture + icacls check now live in DLL-hijacking section 17.2.2 (before DllMain), commit 64a0dca; the earlier 17.1.2 version was removed as misplaced/duplicate.
+
+## Module 9 — Common Web Application Attacks (in progress, added 2026-12-15)
+- 9.1 Directory Traversal (9.1.1 absolute/relative, 9.1.2 identify & exploit incl SSH key + Windows, 9.1.3 %2e encoding) — PUBLISHED. New module shell wired in (M9_SUBS_I18N + currentSubs), section #m9 inserted before #m16. cmt.638–648. Source: docs/sources/module-9.1-portal.md.
+- 9.2 File Inclusion — pending
+- 9.3 File Upload — pending
+- 9.4 Command Injection — pending

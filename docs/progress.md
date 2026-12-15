@@ -443,3 +443,7 @@
   - الروابط: [#m24-g2](https://nuf1i.github.io/pen200-notes/#m24-g2) · [#m24-g2-1](https://nuf1i.github.io/pen200-notes/#m24-g2-1)
   - المصدر: [`sources/module-24.2-portal.md`](./sources/module-24.2-portal.md) · [`sources/module-24.2.1-portal.md`](./sources/module-24.2.1-portal.md)
   - مفاتيح: `m24.g2_*` + `m24.g2_1_*` + `cmt.754`–`cmt.760` · أُضيف `m24-g2` و`m24-g2-1` إلى `M24_SUBS_I18N`.
+- [x] **24.2.2 Shadow Copies** — إساءة VSS لأخذ لقطة قرص المتحكّم واستخراج قاعدة AD كاملة؛ NTDS.dit مقفول أثناء التشغيل فنحتاج لقطة ثابتة + خليّة SYSTEM (bootKey)؛ يحتاج Domain Admin وvshadow.exe ثنائي موقّع؛ الوصفة: vshadow -nw -p C: → copy ntds.dit من device name → reg save hklm\\system → نقل للـ Kali ثم impacket-secretsdump -ntds -system LOCAL → هاشات NTLM ومفاتيح Kerberos لكل المستخدمين (بما فيهم krbtgt)؛ بديل أخفى: DCSync عن بُعد. بنهايته تكتمل وحدة 24.2.
+  - الرابط: [#m24-g2-2](https://nuf1i.github.io/pen200-notes/#m24-g2-2)
+  - المصدر: [`sources/module-24.2.2-portal.md`](./sources/module-24.2.2-portal.md)
+  - مفاتيح: `m24.g2_2_*` + `cmt.761`–`cmt.764` · أُضيف `m24-g2-2` إلى `M24_SUBS_I18N`.

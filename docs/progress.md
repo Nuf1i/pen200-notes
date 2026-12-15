@@ -410,3 +410,12 @@
   - المصدر: [`sources/summaries-m23.md`](./sources/summaries-m23.md)
   - مفاتيح: `sum.m23_*` · أُضيف `sum-m23` وفروعه إلى `SUMMARIES_SUBS_I18N`.
   - **الوحدة 23 مكتملة** على الموقع.
+
+
+## موديول 24 · Lateral Movement in Active Directory
+
+المصدر: [`sources/module-24-overview-portal.md`](./sources/module-24-overview-portal.md) · [`sources/module-24.1-portal.md`](./sources/module-24.1-portal.md) · [`sources/module-24.1.1-portal.md`](./sources/module-24.1.1-portal.md) (نص البوابة الحرفي من الاستخراج).
+
+- [x] **هيكل الوحدة 24 + 24.1 Active Directory lateral movement techniques + 24.1.1 WMI and WinRM** — مقدمة الوحدة وربطها باعتمادات الوحدة 23، أهداف 24.1، الفكرة الأساسية للحركة الجانبية (إعادة استخدام حساب أو مادة مصادقة)، خريطة الأقسام الستة. 24.1.1: WMI ينشئ عملية عبر Win32_Process.Create فوق RPC 135، شرط أدمن محلي على الهدف، عدم انطباق قيود UAC عن بُعد على مستخدم الدومين، session 0، wmic المهجور، PowerShell عبر CIM/DCOM وInvoke-CimMethod، شِل عكسي base64 بترميز UTF-16LE، WinRM (5985/5986) عبر winrs وNew-PSSession/Enter-PSSession.
+  - الروابط: [#m24](https://nuf1i.github.io/pen200-notes/#m24) · [#m24-g1](https://nuf1i.github.io/pen200-notes/#m24-g1) · [#m24-g1-1](https://nuf1i.github.io/pen200-notes/#m24-g1-1)
+  - مفاتيح: `m24.el*` + `m24.g1*` + `m24.g1_1_*` + `cmt.727`–`cmt.736` · أُضيف `M24_SUBS_I18N` و`24` في `currentSubs` · التذييل يذكر الموديول 24.

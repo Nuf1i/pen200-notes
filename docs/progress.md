@@ -360,3 +360,17 @@
 - 9.2 File Inclusion (9.2.1 LFI + log poisoning, 9.2.2 PHP wrappers php://filter + data://, 9.2.3 RFI) — PUBLISHED. cmt.649–662. Source: docs/sources/module-9.2-portal.md. Password redacted as **** in sample output.
 - 9.3 File Upload — PUBLISHED
 - 9.4 Command Injection — PUBLISHED
+
+---
+
+
+---
+
+## موديول 23 · Attacking Active Directory Authentication
+
+المصدر: [`sources/module-23-overview-portal.md`](./sources/module-23-overview-portal.md) · [`sources/module-23.1-portal.md`](./sources/module-23.1-portal.md) · [`sources/module-23.1.1-portal.md`](./sources/module-23.1.1-portal.md) (نص البوابة الحرفي من الاستخراج).
+
+- [x] **هيكل الوحدة 23 + 23.1 Understanding Active Directory authentication + 23.1.1 NTLM authentication** — مقدمة الوحدة وربطها بتعداد الوحدة 22، أهداف 23.1 (NTLM / Kerberos / الكاش)، شرط ذهبي لمتى يُستخدم NTLM، مسار التحدي/الاستجابة بسبع خطوات والتحقق عبر الـ DC، سرعة كسر الهاش بـ Hashcat، ولماذا يبقى NTLM مفعّلًا. بلا أوامر (قسم مفاهيمي).
+  - الروابط: [#m23](https://nuf1i.github.io/pen200-notes/#m23) · [#m23-g1](https://nuf1i.github.io/pen200-notes/#m23-g1) · [#m23-g1-1](https://nuf1i.github.io/pen200-notes/#m23-g1-1)
+  - مفاتيح: `m23.*` (23 مفتاحًا) · بلا `cmt.*` جديدة · أُضيف `M23_SUBS_I18N` و`23` في `currentSubs` · التذييل يذكر الموديول 23.
+  - المتبقي: 23.1.2 Kerberos · 23.1.3 Cached AD credentials · 23.2.* (هجمات المصادقة) · 23.3 Wrapping up · ملخص `#sum-m23`.

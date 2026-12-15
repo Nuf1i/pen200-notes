@@ -393,4 +393,8 @@
   - الرابط: [#m23-g2-3](https://nuf1i.github.io/pen200-notes/#m23-g2-3)
   - المصدر: [`sources/module-23.2.3-portal.md`](./sources/module-23.2.3-portal.md)
   - مفاتيح: `m23.g2_3_*` + `cmt.697`–`cmt.701` · أُضيف `m23-g2-3` إلى `M23_SUBS_I18N` · حُدّثت خريطة 23.2 برابط `#m23-g2-3`.
-  - المتبقي: 23.2.4 Silver Tickets · 23.2.5 DC sync · 23.3 Wrapping up · ملخص `#sum-m23`.
+- [x] **23.2.4 Silver tickets** — بعد كسر هاش الـ `SPN`، تزوير تذكرة خدمة (`silver ticket`) بهاش `NTLM`؛ التطبيق يثق بعضويات الـ `PAC` غالبًا. ثلاثة عناصر: هاش + `Domain SID` + الهدف. المختبر: `jeff` على `CLIENT75` → `401` ثم Mimikatz `sekurlsa::logonpasswords` (`iis_service` → `4d28cf…`) و`kerberos::golden /ptt` كـ `jeffadmin` → `klist` ثم `iwr` `200`. رقعة `PAC_REQUESTOR` من `2022-10-11`.
+  - الرابط: [#m23-g2-4](https://nuf1i.github.io/pen200-notes/#m23-g2-4)
+  - المصدر: [`sources/module-23.2.4-portal.md`](./sources/module-23.2.4-portal.md)
+  - مفاتيح: `m23.g2_4_*` + `cmt.702`–`cmt.707` · أُضيف `m23-g2-4` إلى `M23_SUBS_I18N` · حُدّثت خريطة 23.2 برابط `#m23-g2-4`.
+  - المتبقي: 23.2.5 DC sync · 23.3 Wrapping up · ملخص `#sum-m23`.

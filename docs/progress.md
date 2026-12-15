@@ -18,6 +18,12 @@
 - [x] **هيكل الموديول + 10.1 + 10.1.1** مراجعة نظرية SQL — قُرئ من البوابة ونُشر  
   - الروابط: [#m10](https://nuf1i.github.io/pen200-notes/#m10) · [#m10-g1](https://nuf1i.github.io/pen200-notes/#m10-g1) · [#m10-1-1](https://nuf1i.github.io/pen200-notes/#m10-1-1)  
   - المصدر: [`docs/sources/module-10-overview-portal.md`](./sources/module-10-overview-portal.md) · [`module-10.1.1-portal.md`](./sources/module-10.1.1-portal.md)
+  - الكومِت: [`e6a6fe5`](https://github.com/Nuf1i/pen200-notes/commit/e6a6fe5ef1995d9f07ab80624716dce6d929b739)
+
+- [x] **10.1.2 أنواع قواعد البيانات وخصائصها** — MySQL + MSSQL enumeration  
+  - الروابط: [#m10-1-2](https://nuf1i.github.io/pen200-notes/#m10-1-2)  
+  - المصدر: [`docs/sources/module-10.1.2-portal.md`](./sources/module-10.1.2-portal.md)
+
 
 
 ### موديول 18 — الملاحظات

@@ -537,4 +537,14 @@
 - [x] **#sum-m24 · الملخص السريع للوحدة 24** — بطاقة قرار بصياغة الوكيل في قسم `#summaries` (7 أقسام على نمط `#sum-m23`): الخلاصة، المفاهيم (8 بطاقات في 3 مجموعات: تنفيذ عن بُعد/إعادة استخدام الاعتماد/الاستمرارية)، 6 شروط ذهبية (قلب الملخص)، 5 خطوات تفكير اللاب، الأوامر المختارة مع أمثلة ناتج، 5 فخوخ، روابط لدروس الوحدة وتفاصيلها. مُحسّن للقراءة على الجوال.
   - الرابط: [#sum-m24](https://nuf1i.github.io/pen200-notes/#sum-m24)
   - المصدر: [`sources/summaries-m24.md`](./sources/summaries-m24.md)
-  - مفاتيح: `sum.m24_*` + `cmt.765`–`cmt.773` · أُضيف `sum-m24` وفروعه إلى `SUMMARIES_SUBS_I18N` (ar/en).
+  - مفاتيح: `sum.m24_*` + `cmt.765`–`cmt.773` · أُضيف `sum-m24` وفروعه إلى `SUMMARIES_SUBS_I18N` (ar/en).- [x] **21.1.2 وحدات Auxiliary** — smb_version + ssh_login  
+  - الروابط: [#m21-1-2](https://nuf1i.github.io/pen200-notes/#m21-1-2)  
+  - المصدر: [module-21.1.2-portal.md](./sources/module-21.1.2-portal.md)
+  - الكومِت: [](https://github.com/Nuf1i/pen200-notes/commit/a3e281a64395df597670c871f032568ed933de55)
+
+- [x] **21.1.3 وحدات Exploit** — apache_normalize_path_rce + sessions/jobs  
+  - الروابط: [#m21-1-3](https://nuf1i.github.io/pen200-notes/#m21-1-3)  
+  - المصدر: [module-21.1.3-portal.md](./sources/module-21.1.3-portal.md)
+  - الكومِت: [](https://github.com/Nuf1i/pen200-notes/commit/a3e281a64395df597670c871f032568ed933de55)
+
+

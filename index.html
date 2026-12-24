@@ -8938,7 +8938,9 @@ var MODULES=[
     a.addEventListener('click',function(e){
       e.preventDefault();
       showModule(a.dataset.target);
-      history.replaceState(null,'','#'+a.dataset.target);
+      var modHash=a.dataset.target;
+      history.replaceState(null,'','#'+modHash);
+      saveLastRoute(modHash);
       window.scrollTo(0,0);
     });
   });
@@ -9020,8 +9022,46 @@ var MODULES=[
     })();
   })();
 
+  var ROUTE_LS_KEY = 'pen200-last-route';
+  var ROUTE_DEFAULT = 'm16';
+
+  function isValidRouteHash(h){
+    if(!h) return false;
+    if(h==='cards') return !!document.getElementById('cards');
+    if(h==='summaries' || h.indexOf('sum-')===0){
+      if(h==='summaries') return !!document.getElementById('summaries');
+      return !!document.getElementById(h);
+    }
+    if(h==='scenarios' || h.indexOf('sc')===0){
+      if(h==='scenarios') return !!document.getElementById('scenarios');
+      return !!document.getElementById(h);
+    }
+    var mm=/^m(\d+)/.exec(h);
+    return !!(mm && document.getElementById('m'+mm[1]));
+  }
+
+  function getRouteHash(){
+    var fromUrl=(location.hash||'').slice(1);
+    if(fromUrl && isValidRouteHash(fromUrl)) return fromUrl;
+    if(fromUrl && !isValidRouteHash(fromUrl)){
+      var mm=/^m(\d+)/.exec(fromUrl);
+      if(mm && document.getElementById('m'+mm[1])) return 'm'+mm[1];
+    }
+    var saved=null;
+    try{ saved=localStorage.getItem(ROUTE_LS_KEY); }catch(e){}
+    if(saved && isValidRouteHash(saved)) return saved;
+    return ROUTE_DEFAULT;
+  }
+
+  function saveLastRoute(h){
+    if(!h || !isValidRouteHash(h)) return;
+    try{ localStorage.setItem(ROUTE_LS_KEY, h); }catch(e){}
+  }
+
   function routeFromHash(){
-    var h=(location.hash||'#m16').slice(1);
+    var h=getRouteHash();
+    var cur=(location.hash||'').slice(1);
+    if(cur!==h) history.replaceState(null,'','#'+h);
     if(h==='cards'){
       showModule('cards');
       if(window.cardsRender) window.cardsRender();
@@ -9038,6 +9078,7 @@ var MODULES=[
         if(h!=='m'+mm[1]){ var el=document.getElementById(h); if(el) setTimeout(function(){el.scrollIntoView();},50); }
       }
     }
+    saveLastRoute(h);
   }
   routeFromHash();
   window.addEventListener('hashchange', routeFromHash);

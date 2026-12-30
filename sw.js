@@ -1,5 +1,5 @@
 /* Offline cache for single-page pen200-notes (hash routing: #m16, #m17, …) */
-var CACHE_VERSION = '5';
+var CACHE_VERSION = '6';
 var CACHE_NAME = 'pen200-notes-' + CACHE_VERSION;
 
 function scopeUrl(path) {

@@ -659,64 +659,105 @@
   #labs .lab-strengths ul{margin:0;padding-inline-start:20px}
   #labs .lab-strengths li{margin:7px 0}
   @media (max-width:860px){
-    #labs .lab-page{padding-top:8px}
+    #labs .lab-page{padding-top:8px;font-size:16px}
     #labs .lab-back,
     #labs h2.lab-h,
     #labs h3.lab-sub{scroll-margin-top:96px}
-    /* Stack tables as readable cards (labs 01 & 02) */
+    #labs .lab-hero h1{font-size:1.55rem;line-height:1.4}
+    #labs .lab-hero .lab-host{font-size:1.02rem}
+    #labs .lab-hero .lab-lead{font-size:.98rem;line-height:1.65}
+    #labs h2.lab-h{font-size:1.12rem;line-height:1.45;margin:24px 0 12px}
+    #labs h3.lab-sub{font-size:1rem;line-height:1.5;margin:18px 0 10px}
+    #labs .lab-label{font-size:.9rem}
+    #labs ul.lab-notes li{font-size:.98rem;line-height:1.65}
+    #labs .lab-step-text{font-size:.95rem;line-height:1.6}
+    #labs .lab-improve p{font-size:.95rem;line-height:1.65}
+  }
+  /* Mobile tables → vertical cards (labs 01 & 02) */
+  @media (max-width:860px){
     #labs .lab-tablewrap,
     #labs .lab-review{
-      overflow:visible;margin:12px 0 16px;border:0;background:transparent;
+      overflow:visible;margin:14px 0 18px;border:0;background:transparent;
     }
     #labs .lab-tablewrap table,
     #labs .lab-review table{
-      min-width:0;width:100%;border-collapse:separate;border-spacing:0 10px;
+      min-width:0;width:100%;border-collapse:separate;border-spacing:0 12px;
     }
     #labs .lab-tablewrap thead,
     #labs .lab-review thead{display:none}
     #labs .lab-tablewrap tbody tr,
     #labs .lab-review tbody tr{
-      display:block;padding:12px 14px 10px;
-      background:var(--lab-card);border:1px solid var(--lab-border);
-      border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,.25);
+      display:block;position:relative;
+      padding:14px 16px 13px;
+      background:var(--lab-panel);border:1px solid var(--lab-border2);
+      border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.2);
     }
-    #labs .lab-tablewrap tbody tr{border-inline-start:3px solid var(--lab-green)}
-    #labs .lab-review tbody tr{border-inline-start:3px solid var(--lab-head)}
+    #labs .lab-tablewrap tbody tr{border-inline-start:4px solid var(--lab-green)}
+    #labs .lab-review tbody tr{border-inline-start:4px solid var(--lab-head)}
     #labs .lab-tablewrap tbody td,
     #labs .lab-review tbody td{
       display:block;border:0;padding:0;background:transparent !important;
-      font-size:.88rem;line-height:1.55;color:var(--lab-text);
+      font-size:.98rem;line-height:1.65;color:var(--lab-text);
+      overflow-wrap:anywhere;word-break:break-word;
     }
-    #labs .lab-tablewrap tbody td{font-family:var(--mono);font-size:.82rem;color:var(--lab-out)}
-    #labs .lab-review tbody td{font-size:.9rem}
+    #labs .lab-tablewrap tbody td{
+      font-family:var(--mono);font-size:.92rem;color:var(--lab-out);line-height:1.55;
+    }
     #labs .lab-tablewrap tbody td + td,
     #labs .lab-review tbody td + td{
-      margin-top:10px;padding-top:10px;border-top:1px solid var(--lab-border);
+      margin-top:12px;padding-top:12px;border-top:1px solid var(--lab-border);
     }
     #labs .lab-tablewrap tbody td::before,
     #labs .lab-review tbody td::before{
       content:attr(data-label);
-      display:block;margin:0 0 5px;
-      font-family:var(--sans);font-size:.72rem;font-weight:700;
-      letter-spacing:.03em;text-transform:none;color:var(--lab-muted);
-      line-height:1.35;
+      display:block;margin:0 0 6px;
+      font-family:var(--sans);font-size:.8125rem;font-weight:700;
+      letter-spacing:.02em;color:#b1bcc8;line-height:1.4;
     }
-    #labs .lab-review tbody td:nth-child(2)::before{color:var(--lab-green)}
-    #labs .lab-review.lab-cols-3 tbody td:first-child::before{color:var(--lab-title)}
+    #labs .lab-tablewrap tbody td .lab-pill,
+    #labs .lab-review tbody td .lab-pill{
+      font-size:.82rem;line-height:1.55;white-space:normal;
+    }
+    /* 2-column review (situation → correction) */
+    #labs .lab-review.lab-cols-2 tbody td:nth-child(1)::before{color:var(--lab-warn)}
+    #labs .lab-review.lab-cols-2 tbody td:nth-child(2)::before{color:var(--lab-green)}
+    #labs .lab-review.lab-cols-2 tbody td:nth-child(1){font-size:.95rem;color:#d8dee6}
+    #labs .lab-review.lab-cols-2 tbody td:nth-child(2){font-size:1rem}
+    /* 3-column ranked list (user-enum table) */
+    #labs .lab-review.lab-cols-3 tbody tr{padding-inline-start:58px;min-height:3.5rem}
     #labs .lab-review.lab-cols-3 tbody td:first-child{
-      font-family:var(--mono);font-size:1rem;font-weight:700;color:var(--lab-title);
-      margin-bottom:2px;
+      position:absolute;inset-inline-start:14px;top:14px;
+      width:36px;height:36px;margin:0;padding:0;
+      display:flex;align-items:center;justify-content:center;
+      font-family:var(--mono);font-size:1.05rem;font-weight:800;color:var(--lab-title);
+      background:rgba(88,166,255,.12);border:1px solid rgba(88,166,255,.45);
+      border-radius:10px;line-height:1;
     }
-    #labs .lab-review.lab-cols-3 tbody td:first-child + td{margin-top:6px;padding-top:0;border-top:0}
-    #labs .lab-review.lab-cols-2 tbody td:first-child{font-weight:500}
+    #labs .lab-review.lab-cols-3 tbody td:first-child::before{display:none}
+    #labs .lab-review.lab-cols-3 tbody td:first-child + td{
+      margin-top:0;padding-top:0;border-top:0;
+    }
+    #labs .lab-review.lab-cols-3 tbody td:nth-child(2)::before{color:var(--lab-head)}
+    #labs .lab-review.lab-cols-3 tbody td:nth-child(3)::before{color:var(--lab-green)}
+    #labs .lab-review.lab-cols-3 tbody td:nth-child(2){
+      font-size:.95rem;color:#e8edf3;
+    }
+    #labs .lab-review.lab-cols-3 tbody td:nth-child(3){
+      font-size:.98rem;margin-top:14px;padding-top:14px;
+    }
+    /* nmap rows: emphasize port, soften state/service */
+    #labs .lab-tablewrap tbody td:nth-child(1){font-size:1rem;font-weight:700;color:var(--lab-title)}
+    #labs .lab-tablewrap tbody td:nth-child(1)::before{color:var(--lab-green)}
+    #labs .lab-tablewrap tbody td:nth-child(2)::before,
+    #labs .lab-tablewrap tbody td:nth-child(3)::before{color:#b1bcc8}
   }
   @media (max-width:640px){
-    #labs .lab-hero h1{font-size:1.45rem}
+    #labs .lab-hero h1{font-size:1.42rem}
     #labs .lab-step{align-items:flex-start}
     #labs .lab-step-body{flex-direction:column;align-items:flex-start}
-    #labs .lab-cmd pre, #labs .lab-out{font-size:.78rem}
-    #labs .lab-tablewrap tbody td{font-size:.8rem}
-    #labs .lab-review tbody td{font-size:.86rem}
+    #labs .lab-cmd pre, #labs .lab-out{font-size:.84rem;line-height:1.62}
+    #labs .lab-review.lab-cols-3 tbody tr{padding-inline-start:54px}
+    #labs .lab-review.lab-cols-3 tbody td:first-child{width:34px;height:34px;font-size:1rem}
   }
 
 </style>

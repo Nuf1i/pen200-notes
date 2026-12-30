@@ -14,6 +14,14 @@
     --code-bg:#0a0e14; --code-border:#1f2733; --warn:#f0a020; --danger:#f85149;
     --mono:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,'Courier New',monospace;
     --sans:-apple-system,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans Arabic','Tahoma',sans-serif;
+    /* Labs (PDF palette) — on :root so body/.content can use them */
+    --lab-bg:#0d1117; --lab-card:#11161d; --lab-panel:#161b22;
+    --lab-border:#21262d; --lab-border2:#30363d;
+    --lab-title:#79c0ff; --lab-head:#58a6ff; --lab-sub:#d2a8ff;
+    --lab-text:#e6edf3; --lab-muted:#8b949e; --lab-out:#a5d6ff;
+    --lab-orange:#ffa657; --lab-pill:#30363d;
+    --lab-green:#3fb950; --lab-warn-bg:#1f1a10; --lab-warn:#d29922;
+    --lab-fix-bg:#0f1d14;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
@@ -536,15 +544,7 @@
   #cards .qz-done h3{margin-top:0}
   #cards [hidden]{display:none !important}
   /* ===== Labs walkthrough (PDF dark-mode palette) ===== */
-  #labs{
-    --lab-bg:#0d1117; --lab-card:#11161d; --lab-panel:#161b22;
-    --lab-border:#21262d; --lab-border2:#30363d;
-    --lab-title:#79c0ff; --lab-head:#58a6ff; --lab-sub:#d2a8ff;
-    --lab-text:#e6edf3; --lab-muted:#8b949e; --lab-out:#a5d6ff;
-    --lab-orange:#ffa657; --lab-pill:#30363d;
-    --lab-green:#3fb950; --lab-warn-bg:#1f1a10; --lab-warn:#d29922;
-    --lab-fix-bg:#0f1d14;
-  }
+  #labs{color:var(--lab-text)}
   #labs .lab-hub-lead{color:var(--lab-muted);margin:0 0 18px}
   #labs .lab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:8px 0 28px}
   #labs .lab-tile{
@@ -568,10 +568,17 @@
     display:inline-flex;align-items:center;gap:6px;margin:0 0 14px;
     color:var(--lab-head);font-size:.9rem;
   }
-  /* Labs: one flat dark canvas (no nested “content box”) */
-  body:has(#labs.active){background:var(--lab-bg);background-image:none}
-  body:has(#labs.active) .content{background:var(--lab-bg);background-image:none}
-  #labs{background:transparent;padding-bottom:32px}
+  /* Labs: flat dark canvas (vars on :root — body is ancestor of #labs) */
+  body.labs-active,
+  body:has(#labs.active){
+    background:var(--lab-bg);background-image:none;color:var(--lab-text);
+    color-scheme:dark;
+  }
+  body.labs-active .content,
+  body:has(#labs.active) .content{
+    background:var(--lab-bg);background-image:none;
+  }
+  #labs{background:var(--lab-bg);padding-bottom:32px}
   #labs.active{margin-inline:-40px;padding-inline:40px}
   #labs > h1{border:0;padding-bottom:10px;border-bottom:2px solid var(--lab-border2);color:var(--lab-title)}
   #labs .lab-page{color:var(--lab-text);line-height:1.85;font-size:.98rem}
@@ -602,10 +609,13 @@
   #labs h3.lab-sub{color:var(--lab-sub);margin:20px 0 8px;font-size:1.02rem}
   #labs .lab-label{color:var(--lab-muted);font-size:.82rem;margin:12px 0 6px}
   #labs p, #labs li{color:var(--lab-text)}
-  #labs .lab-pill, #labs code.lab-pill{
+  #labs .lab-pill, #labs code.lab-pill,
+  #labs code{
     font-family:var(--mono);font-size:.82em;background:#21262d;color:var(--lab-orange);
     border:1px solid var(--lab-border2);border-radius:4px;padding:0 5px;direction:ltr;unicode-bidi:isolate;
   }
+  #labs .lab-out code,#labs .lab-cmd code{background:transparent;border:0;padding:0;color:inherit}
+  #labs .lab-hero h1 code.lab-pill{background:transparent;border:0;color:var(--lab-title)}
   #labs .lab-chain{
     list-style:none;background:transparent;border:1px solid var(--lab-border2);
     border-radius:8px;padding:10px 14px;margin:8px 0 12px;
@@ -10002,6 +10012,7 @@ var MODULES=[
     var sec=document.getElementById(id);
     if(sec) sec.classList.add('active');
     else document.getElementById('placeholder').classList.add('active');
+    document.body.classList.toggle('labs-active', id === 'labs');
     document.querySelectorAll('#navlist > li > a').forEach(function(a){
       a.classList.toggle('active', a.dataset.target===id);
       var sub=a.parentElement.querySelector('.subnav');
